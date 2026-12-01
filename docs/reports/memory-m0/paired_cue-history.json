@@ -1,0 +1,859 @@
+{
+  "version": 1,
+  "acquisition": "recorded_declared_sensor_history",
+  "protocol_sha256": "7c78fb388edf756841b399f17f038655f982a69876649f6f8ab9e1e887e97faf",
+  "producer_sha256": "7dbfac529717698ea2848ec6318a8812e876c04bf26711775f316dd1a631438c",
+  "e": {
+    "version": 1,
+    "episodes": [
+      {
+        "id": "run-0f6a575da4cc40b4b1f93884eeb52a8d-episode-0",
+        "trigger": {
+          "after": 1,
+          "before": 0,
+          "before_observation_id": "cue-observation-94a4d10804e48a384f5ad3e7016745567196263c07b5dbc765741323c8f2a222",
+          "cue_id": "cue-534e84c916500ff09472c852a5ae9ffcec9a0564e6e764079515848361dcc3f3",
+          "episode_id": "run-0f6a575da4cc40b4b1f93884eeb52a8d-episode-0",
+          "id": "trigger-b7fc29098dce67a1ccdbf7254d400cac6fd495c33c654d4f2b935c9d17d18fb8",
+          "kind": "cue_changed",
+          "observation_id": "cue-observation-0e5cf73b7a6c350b9d97d5883ca135d1c453c9e5804992a9d8a14656e4896cfb",
+          "tick": 300
+        },
+        "checks": [
+          {
+            "subject_id": "subject-23fac06276ef5850b6eb825514b586e728727bfffe559ea4c12cbb887d176171",
+            "relation": "local_cue",
+            "before": {
+              "episode_id": "run-0f6a575da4cc40b4b1f93884eeb52a8d-episode-0",
+              "id": "observation-404b95988da2289f310fd6a5ce7316706fc640dc336c99b538f8a5ccf0e7eb71",
+              "passability": "open",
+              "subject_id": "subject-23fac06276ef5850b6eb825514b586e728727bfffe559ea4c12cbb887d176171",
+              "tick": 299
+            },
+            "after": {
+              "episode_id": "run-0f6a575da4cc40b4b1f93884eeb52a8d-episode-0",
+              "id": "observation-f73c2360e190f1fe199544fe6c8bc6bfc418a9473da2731d69a66285bbf028d1",
+              "passability": "open",
+              "subject_id": "subject-23fac06276ef5850b6eb825514b586e728727bfffe559ea4c12cbb887d176171",
+              "tick": 300
+            }
+          },
+          {
+            "subject_id": "subject-7446f0952d708dccd6a06cac836f6fc91584821269a603351d022a18ddd051f7",
+            "relation": "paired_cue",
+            "before": {
+              "episode_id": "run-0f6a575da4cc40b4b1f93884eeb52a8d-episode-0",
+              "id": "observation-b27fdfcd6a422aa22ed58daeedc1010aefb59d6ea29dda8f2bc4d91f193b53c4",
+              "passability": "open",
+              "subject_id": "subject-7446f0952d708dccd6a06cac836f6fc91584821269a603351d022a18ddd051f7",
+              "tick": 29
+            },
+            "after": {
+              "episode_id": "run-0f6a575da4cc40b4b1f93884eeb52a8d-episode-0",
+              "id": "observation-fa17894eabb0d9b488240d2df0f400cdc06d36595282466ddee88b1985375858",
+              "passability": "blocked",
+              "subject_id": "subject-7446f0952d708dccd6a06cac836f6fc91584821269a603351d022a18ddd051f7",
+              "tick": 409
+            }
+          }
+        ]
+      },
+      {
+        "id": "run-91164e0a6fda42afbe3ca2cec478fd93-episode-0",
+        "trigger": {
+          "after": 1,
+          "before": 0,
+          "before_observation_id": "cue-observation-87f4087ab7356485e9074d4463d054eb54aa6677f3eb534116f9220233d535c3",
+          "cue_id": "cue-7735e5416450d2f893cb20ed79eb750b4e46ac480fec1522f32d24605770dfaf",
+          "episode_id": "run-91164e0a6fda42afbe3ca2cec478fd93-episode-0",
+          "id": "trigger-9f9c225ed42d3a8ce2272b698bf7ad5e03896a0ee5f1c20395e0547d0bd5f6ca",
+          "kind": "cue_changed",
+          "observation_id": "cue-observation-5a166c6192c0db186c9523fa894559d99476e7a29d0aee6df9dfc7da4988250e",
+          "tick": 300
+        },
+        "checks": [
+          {
+            "subject_id": "subject-e56db8ec80f86db114ab832241b4ff18fedf446a5e3e8cfaf87847099f9e0842",
+            "relation": "local_cue",
+            "before": {
+              "episode_id": "run-91164e0a6fda42afbe3ca2cec478fd93-episode-0",
+              "id": "observation-1a5fed904f1cac74c180e0d9d2a7e2288d73dd109ec8f814fc2e7b4264e78e42",
+              "passability": "open",
+              "subject_id": "subject-e56db8ec80f86db114ab832241b4ff18fedf446a5e3e8cfaf87847099f9e0842",
+              "tick": 29
+            },
+            "after": {
+              "episode_id": "run-91164e0a6fda42afbe3ca2cec478fd93-episode-0",
+              "id": "observation-c4564ffe90a616d80b4e7ca9aa1885ce070229a90a8b40d70d4a395b126b8e65",
+              "passability": "open",
+              "subject_id": "subject-e56db8ec80f86db114ab832241b4ff18fedf446a5e3e8cfaf87847099f9e0842",
+              "tick": 409
+            }
+          },
+          {
+            "subject_id": "subject-177514783f615b1176397242f203f6f5c51bbc570540b166475c6bda9abc2be6",
+            "relation": "paired_cue",
+            "before": {
+              "episode_id": "run-91164e0a6fda42afbe3ca2cec478fd93-episode-0",
+              "id": "observation-77e149aaa9cd7294bc702154bb2ce09cdeb633e24b4927f70d4018f2bfc50196",
+              "passability": "open",
+              "subject_id": "subject-177514783f615b1176397242f203f6f5c51bbc570540b166475c6bda9abc2be6",
+              "tick": 299
+            },
+            "after": {
+              "episode_id": "run-91164e0a6fda42afbe3ca2cec478fd93-episode-0",
+              "id": "observation-b8ad4474799114e69f7441427cfe998860fa9e66c70bbd9001f41cf8f535903c",
+              "passability": "blocked",
+              "subject_id": "subject-177514783f615b1176397242f203f6f5c51bbc570540b166475c6bda9abc2be6",
+              "tick": 300
+            }
+          }
+        ]
+      },
+      {
+        "id": "run-ab31f9dd51ba4a83bd491c5a219a6ed7-episode-0",
+        "trigger": {
+          "after": 1,
+          "before": 0,
+          "before_observation_id": "cue-observation-e8ccc852565e5ed2c6bd9a720d91d1446336c0521e4ea4ded5ba6cae69b1ae7f",
+          "cue_id": "cue-57aefc9d07667b18c90ed06775c36bd5d6c5e96150eea99d0b9a04c0fd91586a",
+          "episode_id": "run-ab31f9dd51ba4a83bd491c5a219a6ed7-episode-0",
+          "id": "trigger-043a3adbe20ceec3f22d1bad4c49c5b0f647aa4b6b92c4657ee32698855744cc",
+          "kind": "cue_changed",
+          "observation_id": "cue-observation-3a631c7d8ce7c965563ff424f6e7ea2aa330e47708c5668e59f4e951eccde8c3",
+          "tick": 300
+        },
+        "checks": [
+          {
+            "subject_id": "subject-51bb2800f2a97351a10dd9a9e3a0924be49854d0180ba3289da428684b802a30",
+            "relation": "local_cue",
+            "before": {
+              "episode_id": "run-ab31f9dd51ba4a83bd491c5a219a6ed7-episode-0",
+              "id": "observation-a32972d499b45cf6a39a05ca3ad47a89329d68ac38ca5bf78fa1e12bce851bb6",
+              "passability": "open",
+              "subject_id": "subject-51bb2800f2a97351a10dd9a9e3a0924be49854d0180ba3289da428684b802a30",
+              "tick": 29
+            },
+            "after": {
+              "episode_id": "run-ab31f9dd51ba4a83bd491c5a219a6ed7-episode-0",
+              "id": "observation-34ee46f9a86f40efc684ef9eb4f1ac3e12f4c93be669ac1478ae224cb2820824",
+              "passability": "open",
+              "subject_id": "subject-51bb2800f2a97351a10dd9a9e3a0924be49854d0180ba3289da428684b802a30",
+              "tick": 409
+            }
+          },
+          {
+            "subject_id": "subject-a464e95e1e729d570d643d2057349d4389c006d93fb4ff5d79e1d57b02df82b2",
+            "relation": "paired_cue",
+            "before": {
+              "episode_id": "run-ab31f9dd51ba4a83bd491c5a219a6ed7-episode-0",
+              "id": "observation-80266c55ea0eef659e532206f2c46825f5d17fa01c1688a0cb317fe5c091209e",
+              "passability": "open",
+              "subject_id": "subject-a464e95e1e729d570d643d2057349d4389c006d93fb4ff5d79e1d57b02df82b2",
+              "tick": 299
+            },
+            "after": {
+              "episode_id": "run-ab31f9dd51ba4a83bd491c5a219a6ed7-episode-0",
+              "id": "observation-a06efe33c01b0779a4c2ce9662aff2b4d9007a20fa026db3bfc8d2370cd988cb",
+              "passability": "blocked",
+              "subject_id": "subject-a464e95e1e729d570d643d2057349d4389c006d93fb4ff5d79e1d57b02df82b2",
+              "tick": 300
+            }
+          }
+        ]
+      },
+      {
+        "id": "run-ccd97d31dbb14c7489501755e59d7459-episode-0",
+        "trigger": {
+          "after": 1,
+          "before": 0,
+          "before_observation_id": "cue-observation-cfacfa6b84dcaf11566349d3f5b788d4a1c60b84f71c9e4a2d91344f1172a79a",
+          "cue_id": "cue-cf06197b83f89580cddf633fccdea698372cdf713ccf4b33cbafdf123dc888d0",
+          "episode_id": "run-ccd97d31dbb14c7489501755e59d7459-episode-0",
+          "id": "trigger-adef3408f343c8976567e1c407219c6b6c61e890c2d8d1da76d7a9a80daee4b2",
+          "kind": "cue_changed",
+          "observation_id": "cue-observation-21c3065e4e373d04adb45f2ed538004cb304ffc463ad8dfd52819e641037de30",
+          "tick": 300
+        },
+        "checks": [
+          {
+            "subject_id": "subject-1076675319873f07ccd22c3ea6550e612a2682a1e849372e128084944eff42e6",
+            "relation": "local_cue",
+            "before": {
+              "episode_id": "run-ccd97d31dbb14c7489501755e59d7459-episode-0",
+              "id": "observation-23751a4155f8b3b17355ecf8989fbac3669413b0ab39fe6d7281de5937ca1faf",
+              "passability": "open",
+              "subject_id": "subject-1076675319873f07ccd22c3ea6550e612a2682a1e849372e128084944eff42e6",
+              "tick": 299
+            },
+            "after": {
+              "episode_id": "run-ccd97d31dbb14c7489501755e59d7459-episode-0",
+              "id": "observation-09186f1a701e4b1f91e7896a3fa5c5f29a2fdf9e09666a71f23acbceffdca272",
+              "passability": "open",
+              "subject_id": "subject-1076675319873f07ccd22c3ea6550e612a2682a1e849372e128084944eff42e6",
+              "tick": 300
+            }
+          },
+          {
+            "subject_id": "subject-2c38a3751517eea18bdfe3bda0ae9895eb39747c44eb3d01a3d212c212e75f86",
+            "relation": "paired_cue",
+            "before": {
+              "episode_id": "run-ccd97d31dbb14c7489501755e59d7459-episode-0",
+              "id": "observation-2992432237e26895ab6f1b2c4549753851312f334cdac130601cf504cf967b59",
+              "passability": "open",
+              "subject_id": "subject-2c38a3751517eea18bdfe3bda0ae9895eb39747c44eb3d01a3d212c212e75f86",
+              "tick": 29
+            },
+            "after": {
+              "episode_id": "run-ccd97d31dbb14c7489501755e59d7459-episode-0",
+              "id": "observation-ee4081bec891d10b85a23d8efd26a840532ec7ec5c578253be2c560a22c6d7a9",
+              "passability": "blocked",
+              "subject_id": "subject-2c38a3751517eea18bdfe3bda0ae9895eb39747c44eb3d01a3d212c212e75f86",
+              "tick": 409
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "run_id": "0f6a575da4cc40b4b1f93884eeb52a8d",
+      "recording_sha256": "b63cd62de6ac61efc35e2271c8bd4182b904f31a97bb49f42ae9f60de94933e9",
+      "files": [
+        {
+          "path": "recording/manifest.json",
+          "bytes": 6379,
+          "sha256": "5de6b852a95d8cfb0bbf580b67f4566d9f2c07dbffb51e3293a4a199485c157e"
+        },
+        {
+          "path": "recording/events.jsonl",
+          "bytes": 3577563,
+          "sha256": "56ef79c73dae0984d4cdec84f7eb4b3b2c60d3c8dae484530b9afbe74b239fcb"
+        },
+        {
+          "path": "recording/chunks/000000.npz",
+          "bytes": 6299892,
+          "sha256": "b07a10b73e3c3674a045689950c41b147afb44667fbe61f22db6a741ffafd035"
+        },
+        {
+          "path": "recording/chunks/000001.npz",
+          "bytes": 6299892,
+          "sha256": "af50339b3a4a2e0f62920355c512eae3463f207f0da60357efcb2c3898d883fc"
+        },
+        {
+          "path": "recording/chunks/000002.npz",
+          "bytes": 6299892,
+          "sha256": "46148852bf852f8520ba7c3470f63918c263e01cc3d3bd236d8e3fb72c27ceb1"
+        },
+        {
+          "path": "recording/chunks/000003.npz",
+          "bytes": 6299892,
+          "sha256": "d54493f03ce628e84da727815b95e7a8ad64a5b55d8bdd2f966ee55365b71873"
+        },
+        {
+          "path": "recording/chunks/000004.npz",
+          "bytes": 6299892,
+          "sha256": "6e2d370eaa463c5062fdbabb09e40250f342d5fb614968e625e881b3747c9d07"
+        },
+        {
+          "path": "recording/chunks/000005.npz",
+          "bytes": 6299892,
+          "sha256": "f1c69d011f955565e22ebb7808a0913475d905bfc4e7e5dc42872b5ec4421f7a"
+        },
+        {
+          "path": "recording/chunks/000006.npz",
+          "bytes": 6299892,
+          "sha256": "27504368b870c1b9fd99efb5232f024a06a2be94b316e7561703e63466f5c43a"
+        },
+        {
+          "path": "recording/chunks/000007.npz",
+          "bytes": 6299892,
+          "sha256": "a3dd0cc36e4e79b9ff060b6c868934712834d8e6373577296ff3de99bf996749"
+        },
+        {
+          "path": "recording/chunks/000008.npz",
+          "bytes": 6299892,
+          "sha256": "6eee92b72aad121e722bcfbaa37b6fc4bf5449a844609e4397f3b99102590dc9"
+        },
+        {
+          "path": "recording/chunks/000009.npz",
+          "bytes": 6299892,
+          "sha256": "c857c024be3642a64e2953e954070e71cce2c317ac734314e39ac40fde2d9b87"
+        },
+        {
+          "path": "recording/chunks/000010.npz",
+          "bytes": 6299892,
+          "sha256": "aa7e6d20500b224a9839d168ae10f1f0198e86d6d70dfb4ae223ad8f8ff4f705"
+        },
+        {
+          "path": "recording/chunks/000011.npz",
+          "bytes": 6299892,
+          "sha256": "56c0e9272d3e8ae53c5d6c9d96976ec42b6c325cc8fae9ec9ed1bf5a0b354207"
+        },
+        {
+          "path": "recording/chunks/000012.npz",
+          "bytes": 5119416,
+          "sha256": "c01194d837070a9c80a41532e45e7fcba6991996e383ba643e8b6713527fa46d"
+        }
+      ],
+      "input_bytes": 84302062,
+      "controller": "manual",
+      "teacher_privileged": false,
+      "status": "completed",
+      "episode_outcomes": []
+    },
+    {
+      "run_id": "91164e0a6fda42afbe3ca2cec478fd93",
+      "recording_sha256": "ec2402752e75cef7bea3de2d0e0473002856a885d3479b5ac297a2b50bd13f06",
+      "files": [
+        {
+          "path": "recording/manifest.json",
+          "bytes": 6379,
+          "sha256": "a61359fbdd1223e40f0dddb924375dd265265a8cf411679c82932943c8f6fca8"
+        },
+        {
+          "path": "recording/events.jsonl",
+          "bytes": 3578735,
+          "sha256": "a23c6732dbb9c264720ed5b6e4a9ea0cfc060f676677d28325f24677d7231438"
+        },
+        {
+          "path": "recording/chunks/000000.npz",
+          "bytes": 6299892,
+          "sha256": "22405aec97a8493a2bc160b7d722bf74ac945e8fabebb7718edf6edc420aae9b"
+        },
+        {
+          "path": "recording/chunks/000001.npz",
+          "bytes": 6299892,
+          "sha256": "c66ea92f444f87048ad3dcb8b2c960a9026653fd92e6c40cb91fcff24d7744af"
+        },
+        {
+          "path": "recording/chunks/000002.npz",
+          "bytes": 6299892,
+          "sha256": "a6d545e34becb619ad15f499fce1015367500291186307dec89ae2fcbd00b4a4"
+        },
+        {
+          "path": "recording/chunks/000003.npz",
+          "bytes": 6299892,
+          "sha256": "9c7433caa74e951b74e80086c431dddaed88fdc6341ffe68afec3d254a30d014"
+        },
+        {
+          "path": "recording/chunks/000004.npz",
+          "bytes": 6299892,
+          "sha256": "4dbc0e40b6af05a26046cf7e9a3ceac5c6ad93fab1a177585e9ea32d86a373a4"
+        },
+        {
+          "path": "recording/chunks/000005.npz",
+          "bytes": 6299892,
+          "sha256": "79835f744a2d6593cb01740ee5c0383261b01f258fb32ad2a0a605051b741bdb"
+        },
+        {
+          "path": "recording/chunks/000006.npz",
+          "bytes": 6299892,
+          "sha256": "1b5a36d9573c869d023e51067fa82042d1c78e01779a5b8e468b29df45e8c5e9"
+        },
+        {
+          "path": "recording/chunks/000007.npz",
+          "bytes": 6299892,
+          "sha256": "6ab9cb373b7ecef483bb829c93a71116d75df6b165a1a36a46ab5d713ca78233"
+        },
+        {
+          "path": "recording/chunks/000008.npz",
+          "bytes": 6299892,
+          "sha256": "356b036ac70e3a7ff7ba0e229825b10ead24b9e2947832ac4735f35f126bc0a3"
+        },
+        {
+          "path": "recording/chunks/000009.npz",
+          "bytes": 6299892,
+          "sha256": "4744cf54238dfa7cc245259efbd04e5ff84aec2c5f75933d4ba2ab38d68efa73"
+        },
+        {
+          "path": "recording/chunks/000010.npz",
+          "bytes": 6299892,
+          "sha256": "09174ac1f352bc0ff791aa605fc9f2a960522e041de40eb5110ca799e1ca9690"
+        },
+        {
+          "path": "recording/chunks/000011.npz",
+          "bytes": 6299892,
+          "sha256": "d098f04cb21bb8ad7531f6e9f9073e1e4795fb092f12148cd1064399607dad4c"
+        },
+        {
+          "path": "recording/chunks/000012.npz",
+          "bytes": 5119416,
+          "sha256": "6eff3eea2a85fa3bdd391ae5a3630a2d83467839dcbddf94f42814dc7f4126f5"
+        }
+      ],
+      "input_bytes": 84303234,
+      "controller": "manual",
+      "teacher_privileged": false,
+      "status": "completed",
+      "episode_outcomes": []
+    },
+    {
+      "run_id": "ab31f9dd51ba4a83bd491c5a219a6ed7",
+      "recording_sha256": "3d8892287c6183faf0d6c8347fce8732157a1fcf60a77af5311131c970b7e8e8",
+      "files": [
+        {
+          "path": "recording/manifest.json",
+          "bytes": 6379,
+          "sha256": "037175451e2987b88ed0e769163d7944943a2c9c0d449a9328a81fcc7ff83bb0"
+        },
+        {
+          "path": "recording/events.jsonl",
+          "bytes": 3578735,
+          "sha256": "1551d1d5e296d1a395b6a6038bd6799db795a94fc6e860dd4723b33ae5a8d151"
+        },
+        {
+          "path": "recording/chunks/000000.npz",
+          "bytes": 6299892,
+          "sha256": "1e713f2b7552e0186c77feac20736080e69437bdf2e7010dd9c1a3a6dfbf0b44"
+        },
+        {
+          "path": "recording/chunks/000001.npz",
+          "bytes": 6299892,
+          "sha256": "ccee7ac19203cfdde204faf7c353d7ea946f2be02c3bc64b2578d832a1e11919"
+        },
+        {
+          "path": "recording/chunks/000002.npz",
+          "bytes": 6299892,
+          "sha256": "a0898b232b5ce412013507e7f546a0358ca301b1d05acd2f12956fda003dd75a"
+        },
+        {
+          "path": "recording/chunks/000003.npz",
+          "bytes": 6299892,
+          "sha256": "26bed5cc40d14a5d342d874822bdb56cfec7687b6083167438d4226751cac870"
+        },
+        {
+          "path": "recording/chunks/000004.npz",
+          "bytes": 6299892,
+          "sha256": "566d7fd562890430037720f8908a59b727e4abe2c518cf110127d47a9a787ca1"
+        },
+        {
+          "path": "recording/chunks/000005.npz",
+          "bytes": 6299892,
+          "sha256": "5ebdebbd9c38dd6a247bc570dc3f90d809d2214aaac9d90acde62c218d26efd8"
+        },
+        {
+          "path": "recording/chunks/000006.npz",
+          "bytes": 6299892,
+          "sha256": "b4ecdeff28cf97d889fb6af6f503cbd8d17bc134a722a50613ca2b0890d6168e"
+        },
+        {
+          "path": "recording/chunks/000007.npz",
+          "bytes": 6299892,
+          "sha256": "70b451649873a7f0f8c3fb3bf73142c7b302c0c9b3dbcc08d93319f7beea159b"
+        },
+        {
+          "path": "recording/chunks/000008.npz",
+          "bytes": 6299892,
+          "sha256": "3d87ea99a221683e55f1d4dd269aa65a9e2192d9d1dcda3c2ff5d4a21480e1eb"
+        },
+        {
+          "path": "recording/chunks/000009.npz",
+          "bytes": 6299892,
+          "sha256": "476099a480b6757dcce925e45117402612c8f584e2ef719e8de93f47c94cb568"
+        },
+        {
+          "path": "recording/chunks/000010.npz",
+          "bytes": 6299892,
+          "sha256": "83ea109b2c353932c54ff948e34ebb0c70852de382be6c8155edf655432a2839"
+        },
+        {
+          "path": "recording/chunks/000011.npz",
+          "bytes": 6299892,
+          "sha256": "ca3772742cec28874d2a997b48d1015af19f81b269cc6049fc9937d21454ebf6"
+        },
+        {
+          "path": "recording/chunks/000012.npz",
+          "bytes": 5119416,
+          "sha256": "8a8a0a6f1648d03dc5ea803dad8e4483f2f2eff79b058d30bdf6dce1afccc193"
+        }
+      ],
+      "input_bytes": 84303234,
+      "controller": "manual",
+      "teacher_privileged": false,
+      "status": "completed",
+      "episode_outcomes": []
+    },
+    {
+      "run_id": "ccd97d31dbb14c7489501755e59d7459",
+      "recording_sha256": "b84cd8c841bd1544b5a3d6bc625b8a7616dfb42d60885d45b8fc07f2aac836c4",
+      "files": [
+        {
+          "path": "recording/manifest.json",
+          "bytes": 6379,
+          "sha256": "6b1bda1ef6da5176ada0e92576106e0cdccbbdab356ac887e21e9512caa36c17"
+        },
+        {
+          "path": "recording/events.jsonl",
+          "bytes": 3577563,
+          "sha256": "c1e8569d225a6ebf88ef414e4ec33e472878012e05e8a6637750177ef3a86d4f"
+        },
+        {
+          "path": "recording/chunks/000000.npz",
+          "bytes": 6299892,
+          "sha256": "1254dc5d8588c47aa6309f9a20264dbb34deac20e92d5bbbcb669bda50974388"
+        },
+        {
+          "path": "recording/chunks/000001.npz",
+          "bytes": 6299892,
+          "sha256": "cec8d58087f9cc5a0620b1c7b9c6ce03fd5b951a9812f85f6a9027a4e5e5c4d2"
+        },
+        {
+          "path": "recording/chunks/000002.npz",
+          "bytes": 6299892,
+          "sha256": "ea1a8a98a4ab259e9b80dd51762e33e6bcc7797b0e1446073429d45f6361809f"
+        },
+        {
+          "path": "recording/chunks/000003.npz",
+          "bytes": 6299892,
+          "sha256": "4e60085aa4f172b91c61abbd2d2f6c5f00c4338b1b84273414f4627426b430d9"
+        },
+        {
+          "path": "recording/chunks/000004.npz",
+          "bytes": 6299892,
+          "sha256": "dab889897a067985ae5e22970c12fede48c971fc0280e59e148aa13fce679a6f"
+        },
+        {
+          "path": "recording/chunks/000005.npz",
+          "bytes": 6299892,
+          "sha256": "d44f134bd4bd27040e3a549d8cac8db3137c9dd501f3f0327b5f8d54c6f98fa4"
+        },
+        {
+          "path": "recording/chunks/000006.npz",
+          "bytes": 6299892,
+          "sha256": "07cb9e62f733ee840098de139e399006cca9348e2b74c7ea3921d2925cbd84f5"
+        },
+        {
+          "path": "recording/chunks/000007.npz",
+          "bytes": 6299892,
+          "sha256": "ff461c537b1bdd6117e9fa5d69b6529e4b16f5690b08dab3aaf723f51a104962"
+        },
+        {
+          "path": "recording/chunks/000008.npz",
+          "bytes": 6299892,
+          "sha256": "a5e0cf3914517254a6efd66fb5a11739d0878fc933897dce24c885f023f518f5"
+        },
+        {
+          "path": "recording/chunks/000009.npz",
+          "bytes": 6299892,
+          "sha256": "4802848a8989fbe5202bc7217ce212ce217c03550f98551a07e0d4b28d28dc64"
+        },
+        {
+          "path": "recording/chunks/000010.npz",
+          "bytes": 6299892,
+          "sha256": "6ad027fc97b0c3dfb211406d79d8a032c9130bcb50d032f08b64bb6b9edf79aa"
+        },
+        {
+          "path": "recording/chunks/000011.npz",
+          "bytes": 6299892,
+          "sha256": "1659d0b849d70cbd0125b15ee0dfedb8f7bbbe2c65ef687e78d63343712e146b"
+        },
+        {
+          "path": "recording/chunks/000012.npz",
+          "bytes": 5119416,
+          "sha256": "b5337f9c520515bdb1d4f73c50a33e36e7f85b12613373cac0247e1ec53545d5"
+        }
+      ],
+      "input_bytes": 84302062,
+      "controller": "manual",
+      "teacher_privileged": false,
+      "status": "completed",
+      "episode_outcomes": []
+    }
+  ],
+  "links": [
+    {
+      "run_id": "0f6a575da4cc40b4b1f93884eeb52a8d",
+      "recording_sha256": "b63cd62de6ac61efc35e2271c8bd4182b904f31a97bb49f42ae9f60de94933e9",
+      "source_episode_id": "episode-0",
+      "recorded_episode": 0,
+      "history_episode_id": "run-0f6a575da4cc40b4b1f93884eeb52a8d-episode-0",
+      "trigger_id": "sensor-30d3ca8009d251935dc388deb1b804e7c4cd62addae2b93aebe39851ba22eab6",
+      "trigger_sequence": 2660,
+      "trigger_sha256": "ce1a628472fdac4eddf51b3e7b420ca1682cbdfb7508d1ec040cef5f0f83edd3",
+      "bank_sha256": "99c661c5d06843aa8a9a74f2cd2db8c24ea6c6e53b9fbfd108d2c34a519efc65",
+      "before_cue_packet_sequence": 2646,
+      "after_cue_packet_sequence": 2659,
+      "checks": [
+        {
+          "relation": "local_cue",
+          "source_fact_id": "live-development-history-00000003-fact-a",
+          "source_subject_id": "live-development-history-00000003-subject-z",
+          "gap": [],
+          "before": {
+            "observation_id": "sensor-d797fd4c93125288e213f0deb6ad7dffda039e5fea25191e17610a142476c2b1",
+            "episode_id": "episode-0",
+            "tick": 299,
+            "subject_id": "live-development-history-00000003-subject-z",
+            "event_sequence": 2646,
+            "observation_sha256": "66e426efc3a8da1cfe21f768e85ab7cd75acf890a24eb6e7a9c1a924f4eb0864",
+            "history_observation_id": "observation-404b95988da2289f310fd6a5ce7316706fc640dc336c99b538f8a5ccf0e7eb71"
+          },
+          "after": {
+            "observation_id": "sensor-ef6b7fe99ca37100719e302092825c10a16565ff157448c7a32d1430884ff26a",
+            "episode_id": "episode-0",
+            "tick": 300,
+            "subject_id": "live-development-history-00000003-subject-z",
+            "event_sequence": 2659,
+            "observation_sha256": "9d4120d3d6cac81ca2813c68e0a924498d4953c122aa611f75f9e1569640eecf",
+            "history_observation_id": "observation-f73c2360e190f1fe199544fe6c8bc6bfc418a9473da2731d69a66285bbf028d1"
+          }
+        },
+        {
+          "relation": "paired_cue",
+          "source_fact_id": "live-development-history-00000003-fact-z",
+          "source_subject_id": "live-development-history-00000003-subject-a",
+          "gap": [],
+          "before": {
+            "observation_id": "sensor-19da10a924b93271451cf1de9728fccc1e27e64a6acd7b4b8a56a9a566295850",
+            "episode_id": "episode-0",
+            "tick": 29,
+            "subject_id": "live-development-history-00000003-subject-a",
+            "event_sequence": 270,
+            "observation_sha256": "dca46f71cf47189ac9f42ee128db54962e3873a9091be739068546768038753b",
+            "history_observation_id": "observation-b27fdfcd6a422aa22ed58daeedc1010aefb59d6ea29dda8f2bc4d91f193b53c4"
+          },
+          "after": {
+            "observation_id": "sensor-041fd15b3d4a320ca972d420a31fc82b2612693de64bc04db0a985c4e5061940",
+            "episode_id": "episode-0",
+            "tick": 409,
+            "subject_id": "live-development-history-00000003-subject-a",
+            "event_sequence": 3582,
+            "observation_sha256": "5aca4a72c42de86e77c3fdb49e505cd06915f5ca5afa8042964933ede98fa179",
+            "history_observation_id": "observation-fa17894eabb0d9b488240d2df0f400cdc06d36595282466ddee88b1985375858"
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "91164e0a6fda42afbe3ca2cec478fd93",
+      "recording_sha256": "ec2402752e75cef7bea3de2d0e0473002856a885d3479b5ac297a2b50bd13f06",
+      "source_episode_id": "episode-0",
+      "recorded_episode": 0,
+      "history_episode_id": "run-91164e0a6fda42afbe3ca2cec478fd93-episode-0",
+      "trigger_id": "sensor-c2b563c3d9e684303fc857bb64a95b2e3b70da1c2932f98d63dee759e3b95254",
+      "trigger_sequence": 2660,
+      "trigger_sha256": "2e79152121ee0af62ce0c84395e61d0f6a863e5e3ffa590816d8bf475787607b",
+      "bank_sha256": "116afc881bfc4a1201be70a1554985bd73a0a737ce59d835cf7f18ff1e7458a6",
+      "before_cue_packet_sequence": 2646,
+      "after_cue_packet_sequence": 2659,
+      "checks": [
+        {
+          "relation": "local_cue",
+          "source_fact_id": "live-development-history-00000000-fact-a",
+          "source_subject_id": "live-development-history-00000000-subject-a",
+          "gap": [],
+          "before": {
+            "observation_id": "sensor-c66d15d8d897deef5326afe3833202206e11c26b8d95c2425701f0b74af633eb",
+            "episode_id": "episode-0",
+            "tick": 29,
+            "subject_id": "live-development-history-00000000-subject-a",
+            "event_sequence": 270,
+            "observation_sha256": "1a4ef3e9256de23bbce5a5882ba91a6183e47bb2570238172ed3800ed3775d7c",
+            "history_observation_id": "observation-1a5fed904f1cac74c180e0d9d2a7e2288d73dd109ec8f814fc2e7b4264e78e42"
+          },
+          "after": {
+            "observation_id": "sensor-7278e5d274ec233a88e44f977c74b5d5ac55a3523c271b8d3880d9af87455c40",
+            "episode_id": "episode-0",
+            "tick": 409,
+            "subject_id": "live-development-history-00000000-subject-a",
+            "event_sequence": 3582,
+            "observation_sha256": "ef47f1dfdf2e8ed3a9c289b8a51677f870953a6e2abb7fc6f78d2a0399b5d870",
+            "history_observation_id": "observation-c4564ffe90a616d80b4e7ca9aa1885ce070229a90a8b40d70d4a395b126b8e65"
+          }
+        },
+        {
+          "relation": "paired_cue",
+          "source_fact_id": "live-development-history-00000000-fact-z",
+          "source_subject_id": "live-development-history-00000000-subject-z",
+          "gap": [],
+          "before": {
+            "observation_id": "sensor-a661089d11397e5c52147267cde2c4dc4c4f29062c3baca3b62c8723fe086ad7",
+            "episode_id": "episode-0",
+            "tick": 299,
+            "subject_id": "live-development-history-00000000-subject-z",
+            "event_sequence": 2646,
+            "observation_sha256": "2d0454d5c8606a152b7eb7182b218f33c5f6b6c2dc7b604361404242b2c5a8d0",
+            "history_observation_id": "observation-77e149aaa9cd7294bc702154bb2ce09cdeb633e24b4927f70d4018f2bfc50196"
+          },
+          "after": {
+            "observation_id": "sensor-02e8c762e98c67c3ec4e795e16dee919faab53b640a7a3244861b04fb4b98286",
+            "episode_id": "episode-0",
+            "tick": 300,
+            "subject_id": "live-development-history-00000000-subject-z",
+            "event_sequence": 2659,
+            "observation_sha256": "a1395c5842636e11593076aa7954b3f1b824cbffdfb7256b182d794f454723d3",
+            "history_observation_id": "observation-b8ad4474799114e69f7441427cfe998860fa9e66c70bbd9001f41cf8f535903c"
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "ab31f9dd51ba4a83bd491c5a219a6ed7",
+      "recording_sha256": "3d8892287c6183faf0d6c8347fce8732157a1fcf60a77af5311131c970b7e8e8",
+      "source_episode_id": "episode-0",
+      "recorded_episode": 0,
+      "history_episode_id": "run-ab31f9dd51ba4a83bd491c5a219a6ed7-episode-0",
+      "trigger_id": "sensor-57c1dd5d2327ce84032a1d726984103c4fbd085e0f5fdc67e02740a2c22d38b2",
+      "trigger_sequence": 2660,
+      "trigger_sha256": "21c7fc08729c05a47c889d695654972783bb61cca8064a02d55dd7f0cb1686e9",
+      "bank_sha256": "4bc24b37601d01f2cbc4726db9d2cfe9424caa95ad028dc58ee6abc6fd9ba510",
+      "before_cue_packet_sequence": 2646,
+      "after_cue_packet_sequence": 2659,
+      "checks": [
+        {
+          "relation": "local_cue",
+          "source_fact_id": "live-development-history-00000002-fact-z",
+          "source_subject_id": "live-development-history-00000002-subject-a",
+          "gap": [],
+          "before": {
+            "observation_id": "sensor-8b98aa0b7fc17fb6d7b4d6daf23b86bc39aa3bb56d12a625f8e9556c71db042d",
+            "episode_id": "episode-0",
+            "tick": 29,
+            "subject_id": "live-development-history-00000002-subject-a",
+            "event_sequence": 270,
+            "observation_sha256": "a522ec1aecc45c3bcdab2a7e9df4b4afd59575e0c0d79e4890745048625065a0",
+            "history_observation_id": "observation-a32972d499b45cf6a39a05ca3ad47a89329d68ac38ca5bf78fa1e12bce851bb6"
+          },
+          "after": {
+            "observation_id": "sensor-b2d2cca75e9c7de9f3231a5dcef55b8f813f49c963d28a492f800130ae531201",
+            "episode_id": "episode-0",
+            "tick": 409,
+            "subject_id": "live-development-history-00000002-subject-a",
+            "event_sequence": 3582,
+            "observation_sha256": "6433ec5f24a6958732d2fee9e0314140e6db25d6fd68125ec30eb377cfc70368",
+            "history_observation_id": "observation-34ee46f9a86f40efc684ef9eb4f1ac3e12f4c93be669ac1478ae224cb2820824"
+          }
+        },
+        {
+          "relation": "paired_cue",
+          "source_fact_id": "live-development-history-00000002-fact-a",
+          "source_subject_id": "live-development-history-00000002-subject-z",
+          "gap": [],
+          "before": {
+            "observation_id": "sensor-78756f3185d4f0ec6edc03dd2edcb6c63c703b115e8f2d746e88376555eddd7f",
+            "episode_id": "episode-0",
+            "tick": 299,
+            "subject_id": "live-development-history-00000002-subject-z",
+            "event_sequence": 2646,
+            "observation_sha256": "499f491b1bf9f6456e1d665a79c2e4e1222ce0c43bfa8903e8846185a988f74c",
+            "history_observation_id": "observation-80266c55ea0eef659e532206f2c46825f5d17fa01c1688a0cb317fe5c091209e"
+          },
+          "after": {
+            "observation_id": "sensor-6eec0b73ebe1d43cd95a07933a7ce2960ead7a9b5fc4662e11b5590cdf37d758",
+            "episode_id": "episode-0",
+            "tick": 300,
+            "subject_id": "live-development-history-00000002-subject-z",
+            "event_sequence": 2659,
+            "observation_sha256": "a05a6e190bcc62d38cb56f779e9e2c6187154c8f2305d77dae6df5ff58a93931",
+            "history_observation_id": "observation-a06efe33c01b0779a4c2ce9662aff2b4d9007a20fa026db3bfc8d2370cd988cb"
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "ccd97d31dbb14c7489501755e59d7459",
+      "recording_sha256": "b84cd8c841bd1544b5a3d6bc625b8a7616dfb42d60885d45b8fc07f2aac836c4",
+      "source_episode_id": "episode-0",
+      "recorded_episode": 0,
+      "history_episode_id": "run-ccd97d31dbb14c7489501755e59d7459-episode-0",
+      "trigger_id": "sensor-293bd234c863a9a20b6638f97fbd65ef29f1404f822ef8595501f1fb895b7c22",
+      "trigger_sequence": 2660,
+      "trigger_sha256": "d91aa29360e1be93e554478905616cfebb93a48947d102de30035e3797cfcb36",
+      "bank_sha256": "bb9c8431cffe7ba9a4812cd7f14bb349a2f88caa31f23729f1ac0e6244ab7834",
+      "before_cue_packet_sequence": 2646,
+      "after_cue_packet_sequence": 2659,
+      "checks": [
+        {
+          "relation": "local_cue",
+          "source_fact_id": "live-development-history-00000001-fact-z",
+          "source_subject_id": "live-development-history-00000001-subject-z",
+          "gap": [],
+          "before": {
+            "observation_id": "sensor-46130af1a728b4ea4bf242eaba977f36f6632c59d1ad33905e60fe42b4d492f5",
+            "episode_id": "episode-0",
+            "tick": 299,
+            "subject_id": "live-development-history-00000001-subject-z",
+            "event_sequence": 2646,
+            "observation_sha256": "9b7c325f57bd133c3b440bca972604448b3fccee187c774fc24aadf3282fcf51",
+            "history_observation_id": "observation-23751a4155f8b3b17355ecf8989fbac3669413b0ab39fe6d7281de5937ca1faf"
+          },
+          "after": {
+            "observation_id": "sensor-594c29b164b2a392ac432c60257a4da9f490644a66cc632b8968d9b074929991",
+            "episode_id": "episode-0",
+            "tick": 300,
+            "subject_id": "live-development-history-00000001-subject-z",
+            "event_sequence": 2659,
+            "observation_sha256": "f751cb447e41eea4bc50cbe560cde207535e93e906df93940e9124652dc70317",
+            "history_observation_id": "observation-09186f1a701e4b1f91e7896a3fa5c5f29a2fdf9e09666a71f23acbceffdca272"
+          }
+        },
+        {
+          "relation": "paired_cue",
+          "source_fact_id": "live-development-history-00000001-fact-a",
+          "source_subject_id": "live-development-history-00000001-subject-a",
+          "gap": [],
+          "before": {
+            "observation_id": "sensor-e6b6f42b1ca65321f09dfe8dc2f375d0433ba49a72763e62508f589eddb37bb3",
+            "episode_id": "episode-0",
+            "tick": 29,
+            "subject_id": "live-development-history-00000001-subject-a",
+            "event_sequence": 270,
+            "observation_sha256": "0e20b31abdd4cd310fab0c6085a055c36745e9d0e85383dd016b3cc51fab3180",
+            "history_observation_id": "observation-2992432237e26895ab6f1b2c4549753851312f334cdac130601cf504cf967b59"
+          },
+          "after": {
+            "observation_id": "sensor-edfc4ed4fe492a4c8c031d0c1507ab318e2aa6f4b1c15d863e039d6a578f9baa",
+            "episode_id": "episode-0",
+            "tick": 409,
+            "subject_id": "live-development-history-00000001-subject-a",
+            "event_sequence": 3582,
+            "observation_sha256": "909f037691322d59b302b1de3fe39099598bbd638d8ab024b8b0910684e05e78",
+            "history_observation_id": "observation-ee4081bec891d10b85a23d8efd26a840532ec7ec5c578253be2c560a22c6d7a9"
+          }
+        }
+      ]
+    }
+  ],
+  "independence": {
+    "scope": "no_engine_u_guidance",
+    "checked_all_recorded_ticks": true,
+    "u_guidance_used": false,
+    "operator_blindness_verified": false,
+    "source_authenticity_verified": false
+  },
+  "history_sha256": "f5d8aecaacd52d544fc6d433a5afae97c0984ee44b95ac3736f00b22fd7319c9",
+  "history_bytes": 7610,
+  "u": {
+    "payload": {
+      "version": 1,
+      "vocabulary": "passage-relations-v1",
+      "rules": [
+        {
+          "trigger": "cue_changed",
+          "relation": "paired_cue"
+        }
+      ]
+    },
+    "payload_sha256": "b742a9358a261a13d3446979c314f3cdfc4d6f5a565cf8e2763271d00ca6286e",
+    "provenance": {
+      "method": "history-fit-v1",
+      "history_sha256": "f5d8aecaacd52d544fc6d433a5afae97c0984ee44b95ac3736f00b22fd7319c9",
+      "protocol_sha256": "5028174ea086da13e9cc245abfc1a9714980c8f21dfe55bdac02236cf6b93965",
+      "producer_sha256": "9641ae3d7d78577e0ea5bc8bcacbe455cae6c548f4f9bd10b8bb593a8fd7c542",
+      "support": {
+        "local_cue": {
+          "observed": 4,
+          "changed": 0
+        },
+        "paired_cue": {
+          "observed": 4,
+          "changed": 4
+        }
+      }
+    }
+  },
+  "u_payload_bytes": 109,
+  "u_envelope_bytes": 591
+}
