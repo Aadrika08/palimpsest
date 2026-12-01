@@ -1,0 +1,39 @@
+{
+  "schema": "m7-navigation-protocol-v10",
+  "protocol_id": "m7-navigation-v10-seed-decomposition",
+  "status": "frozen-for-S1",
+  "drafted": "2026-12-02",
+  "kind": "characterisation (no gate; no fresh scenes; no S2)",
+  "decision_authority": "Claude under owner delegation of 2026-12-01",
+  "question": "Across v5, v7, v8 and v9, heading collapse under advice-augmented training escaped G1 only on training seed 10 (2 of 12 non-control augmented arms) and never on seeds 11 or 12. Is the collapse set by the model-initialisation seed or by the data-order (matched-clock remainder-start) seed, and how often does it occur over more seeds?",
+  "lane": "navigation",
+  "ledger": "/home/utkarsh/.local/state/palimpsest/research-ledger.jsonl",
+  "runner": "scripts/run_research_stage.py",
+  "stages": [
+    {
+      "stage": "v10-S1",
+      "script": "scripts/train_male_navigation_v10.py",
+      "runtime_max_sec": 2160,
+      "worst_case_cpu": 2165,
+      "arms": "3x3 factorial init x sched over {10,11,12} on the v4 augmented corpus (diagonal replays v4); augmented diagonal seeds 13..22; old-corpus diagonal seeds 10..22 (10 replays v4); 32 models; v4 clock, lr 1e-3, cap 1, ReLU readout",
+      "outcome_per_model": "G1 heading circular-std ratio and correlation (v5 gate_g1, unchanged) on recorded-dev 1008-1011; collapsed := ratio < 0.1 or undefined; readout never-positive fractions",
+      "preregistered_analyses": {
+        "A0_primary_binary_table": "on the 3x3 factorial, mark each cell collapsed (G1 heading ratio < 0.1 or undefined) or escaped. init-determined: status constant within every init row and not constant overall; sched-determined: constant within every schedule column and not constant overall; uninformative: all 9 cells share one status; interaction: any other pattern (including a single escaping cell)",
+        "A1_secondary_decomposition": "y = log10(max(ratio, 0) + 1e-4) (ratio undefined counts as 0); R_init = range of init-row means of y, R_sched = range of sched-column means; init-dominant if R_init > 2 R_sched, sched-dominant if R_sched > 2 R_init (strict), otherwise mixed (including both ranges 0); secondary because differences among collapsed models alone can decide it",
+        "A2_rates": "collapse rate and G1 pass rate on the augmented diagonal vs the old-corpus diagonal, each over seeds 10..22 (13) and, as the hypothesis-free secondary, over seeds 13..22 only (10), with exact Clopper-Pearson 95% intervals (beta quantiles); comparisons are descriptive (interval overlap), no named test",
+        "A3_reproduction": "v10 checkpoints seed-0-{old-corpus,augmented-v4,aug-i11-s11,aug-i12-s12,old-i11-s11,old-i12-s12}.pt must be tensor-equal to v4 E/male-v4-data/S1/train/seed-{10,10,11,12,11,12}-{old-corpus,augmented,augmented,augmented,old-corpus,old-corpus}.pt; otherwise not reproducible and A0-A2 are not interpreted"
+      },
+      "computed_by": "the independent post-run audit, from report.json and the checkpoints",
+      "stdout_screen_note": "the trainer prints the v5 'screen' verdict; in v10 it is not a decision"
+    }
+  ],
+  "budget": {
+    "lane_cap": 14400,
+    "charged_before_v10": 2565.992904,
+    "worst_case_v10_S1": 2165,
+    "expected": "about 520 CPU-s (32 models)"
+  },
+  "time_box": "IST: v10-S1 started by 2026-12-03 23:59 else skip",
+  "notes": "seed 10 was the seed on which the unmodified augmented control collapsed least (ratio 0.387); the seed hypothesis was generated on the same recorded-dev rows (disclosed); results are descriptive of this corpus, clock and model",
+  "qualification_claims": []
+}
