@@ -40,7 +40,7 @@ Not re-derived from raw data: the 8/100/20/200-tick protocol constants and the p
 
 | Claim in prose | Source |
 | --- | --- |
-| "input reaches the action nodes one recurrent update later, so the first action depends only on the prior hidden state" | `upstream/fly-gym/models/connectome_rnn_model.py` step/forward: one update `h' = lerp(h, phi(W h + b + x@input_nodes))`, action read from `h'[output_nodes]`; data: leave-one-out observation changes hidden at tick 0 but not the action (independent evidence review, 2026-11-25) |
+| "input reaches the action nodes one recurrent update later, so the first action depends only on the prior hidden state" | `upstream/fly-gym/models/connectome_rnn_model.py` step/forward: one update `h' = lerp(h, phi(W h + b + x@input_nodes))`, action read from `h'[output_nodes]`; premise: input nodes (visual, bristle, JO) and descending output nodes are disjoint in the pinned graph (verified in re-review 2026-12-01); data: leave-one-out observation changes hidden at tick 0 but not the action (independent evidence review, 2026-11-25) |
 | `\CompHybridArms` (hybrids excluding the all-snapshot reference) | `build_component_ablation.py`: `arms_per_seed - 1`, asserts exactly one `full` arm |
 | `\CompHiddenOnlyLater`, `\CompHiddenOnlyTick` ("action still diverged from tick ... on .../... seeds") | `build_component_ablation.py`: `first_action_divergence_tick` of arm `add:controller_hidden`; refuses if any is tick 0 or none diverge |
 | `\FaultCases`, `\FaultFalseAcceptCases` ("41 units (15 of 18 cases)") | `build_authority_evidence.py`: number of protocol fault cases; cases with at least one weak-predicate false acceptance |

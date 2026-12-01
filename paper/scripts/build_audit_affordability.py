@@ -5,7 +5,7 @@ Reads only the retained pilot accounting record. Never launches experiments.
 The log(K/alpha) budget is certified with exact rational Taylor lower sums,
 the same method as the Lean `ChangeAudit.Numerical` bridge and
 `studies/change_audit_v1/check.py`: if sum_{k<=m} q^k/k! > K/alpha then
-q > log(K/alpha). Scenario counts round up and radii round up, so every
+q > log(K/alpha). Required scenario counts and radii round up and affordable counts round down, so every
 reported number is conservative.
 """
 from __future__ import annotations
