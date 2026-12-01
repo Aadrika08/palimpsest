@@ -65,3 +65,9 @@ def test_rising_edge_window():
 
 def test_between_share_zero_variance():
     assert a0.between_share(np.ones(5), np.array([True, False, True, False, True])) == 0.0
+
+
+def test_r1_fragments_split_on_recovery_rows():
+    t = np.asarray([[0.7, 0], [0.7, .1], [-0.35, .1], [-0.35, .1], [0.7, 0], [-0.35, -.1], [0.7, .2], [0.7, .3]], np.float32)
+    assert a0.r1_fragments(t) == [[0, 2], [4, 5], [6, 8]]
+    assert a0.r1_fragments(np.asarray([[-0.35, .1]] * 3, np.float32)) == []

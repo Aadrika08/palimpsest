@@ -103,6 +103,19 @@ def label_metrics(old_targets, advice):
     }
 
 
+def r1_fragments(targets):
+    """Filter R1 as data: maximal runs [start, stop) of planner-labelled rows; recovery rows are dropped.
+    Each run becomes its own training fragment (hidden-state reset at its start) in v5-S1."""
+    _, planner = mode_of(np.asarray(targets))
+    runs, start = [], None
+    for i, keep in enumerate(planner.tolist() + [False]):
+        if keep and start is None:
+            start = i
+        elif not keep and start is not None:
+            runs.append([start, i]); start = None
+    return runs
+
+
 def decide(m, collapsed, t=THRESHOLDS):
     """Outcome (a) mode averaging -> R1 filter; (b) target-space mismatch; (c) neither. Pure."""
     lo, hi = t['turn_std_ratio_range']
@@ -159,7 +172,8 @@ def load(evidence_root):
         if len(rows) != src['ticks'] or fts(feats, targs) != src['feature_target_sha256']:
             raise SystemExit(f'advice source {src["run_id"]} differs from its manifest hash')
         sensors = np.stack([np.asarray(r['sensors'], np.float64) for r in rows])
-        advice.append({'targets': targs, 'before_count': np.array([r['nav_teacher_before'][0] for r in rows]),
+        advice.append({'run_id': src['run_id'], 'feature_target_sha256': src['feature_target_sha256'],
+                       'targets': targs, 'before_count': np.array([r['nav_teacher_before'][0] for r in rows]),
                        'contact': sensors[:, 0] > 0.5, 'bearing': np.arctan2(sensors[:, 3], sensors[:, 2])})
     collapsed = {}
     for seed in SEEDS:
@@ -183,7 +197,10 @@ def main(argv=None):
     old_targets, advice, collapsed = load(args.evidence_root)
     metrics = label_metrics(old_targets, advice)
     report = {'schema': 'm7-navigation-v5-a0-v1', 'metrics': metrics, 'collapsed_v4_s2_augmented': collapsed,
-              'decision': decide(metrics, collapsed), 'qualification_claims': []}
+              'decision': decide(metrics, collapsed), 'qualification_claims': [],
+              # Consumed by v5-S1 only when the outcome is (a); pure function of the pinned advice targets.
+              'r1_fragments': [{'run_id': x['run_id'], 'feature_target_sha256': x['feature_target_sha256'],
+                                'rows': int(len(x['targets'])), 'fragments': r1_fragments(x['targets'])} for x in advice]}
     data = (json.dumps(report, indent=1, sort_keys=True) + '\n').encode()
     with open(args.output, 'xb') as f:
         f.write(data); f.flush(); os.fsync(f.fileno())

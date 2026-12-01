@@ -3,7 +3,7 @@
 | Item | Value |
 | --- | --- |
 | Protocol | `docs/plans/m7-navigation-v5-mode-consistent-advice-protocol.json` sha256 `04ba60a53305d56b164a1db625b84f1b3d9773f82d6ed403d492466484269aca` |
-| Script | `scripts/analyze_male_navigation_v5_a0.py` sha256 `1bccbba5c0e8550340e11a9d54393143baf0c4e2bad855ca76e4e26c06477d16` |
+| Script | `scripts/analyze_male_navigation_v5_a0.py` sha256 `4b09b4f7bdc132d2620c8871870f23a407cf7cfd316276ca0e31ca6e3e6a1585` |
 | Runner | `scripts/run_research_stage.py` sha256 `a76de323489141165ede9a64797bfb20443b86f3b291f9fb8b24022a0df8ed5a` |
 | Lane / stage | navigation / `v5-A0`, k = 1, RuntimeMaxSec 300, worst case 305 CPU-s |
 | Ledger | `/home/utkarsh/.local/state/palimpsest/research-ledger.jsonl` (navigation charged before: 1,250.835227) |
@@ -64,5 +64,5 @@ Any mismatch makes the script exit non-zero before it writes a report. That coun
 ## Post-run gate
 
 - The receipt is `complete` and `drained`, with returncode 0 and no survivors, and the ledger has a `charged` `v5-A0` row.
-- `report.json` exists and its decision outcome is recorded verbatim.
+- `report.json` exists and its decision outcome is recorded verbatim; it also carries `r1_fragments` (planner-labelled runs per advice source), which pin the v5-S1 filtered corpus.
 - An independent read-only AI audit re-derives the metrics from the raw files before any claim is made. This is AI review, not human acceptance.
