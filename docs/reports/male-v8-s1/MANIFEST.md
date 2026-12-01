@@ -2,8 +2,8 @@
 
 | Item | Value |
 | --- | --- |
-| Protocol | `docs/plans/m7-navigation-v8-advice-dose-protocol.json` sha256 `abde99e220a7073d93254e7913ecdfd4808a647739be576c71a269a31d075e8b` |
-| Trainer | `scripts/train_male_navigation_v8.py` sha256 `aee4c4d1269d06eedc9d5490deeaca0502a6ff751d2ae7f40a4e80609da1e1f7`, over `train_male_navigation_v4.py`; behaviour-source shas recorded in `protocol.json` |
+| Protocol | `docs/plans/m7-navigation-v8-advice-dose-protocol.json` sha256 `295901772563c099dd2128ef1d6441647bc617554e6cf39ab7cbfa2c23f5ff11` |
+| Trainer | `scripts/train_male_navigation_v8.py` sha256 `aee4c4d1269d06eedc9d5490deeaca0502a6ff751d2ae7f40a4e80609da1e1f7` (declared-edit copy of v7, over `train_male_navigation_v4.py`); behaviour-source shas recorded in `protocol.json` |
 | A0 report (pinned for provenance; R1 not used) | `E/male-v5-a0/report.json` sha256 `56af6aaa56f6e5a51de03c3647f3a805ce0bdb4cfc0c4e3778b9f4c8e4441438` |
 | Corpus pin | `E/male-v4-data/S0z/corpus-pin.json` sha256 `f6115c1e03d5aec37ac2463cc833bbd8fbea06403a8ae1c98e6a3f049b6b29b7` |
 | Schedule derivation | sha256 `e3f4763e7de7c4402e6764bc7edbc83cf7e0f20f0ddbbf4cf88c1b9b947197a3` (from the plan command: the trainer command without `--go`/`--output`) |
@@ -48,4 +48,4 @@ Arms (× seeds 10, 11, 12): `old-corpus` (dose 0 ReLU, positive control), `augme
 
 Receipt complete/drained/rc 0/no survivors; `charged` row; `train/report.json` + matching `publication.json`, no `failure.json`,
 24 completed models, `screen` recorded verbatim. Independent audit recomputes G1 and the verdict from the checkpoints, checks the
-control checkpoints equal v4's, and checks leaky checkpoints carry format `palimpsest-male-reduced-leaky0.01-v1` and recomputes readout never-positive fractions.
+control checkpoints equal v4's, and checks, per seed, that the `d12-leaky` state_dict differs from `augmented-v4`'s, checks leaky checkpoints carry format `palimpsest-male-reduced-leaky0.01-v1` and recomputes readout never-positive fractions and the secondary (d3/d6 ordering) verdict.

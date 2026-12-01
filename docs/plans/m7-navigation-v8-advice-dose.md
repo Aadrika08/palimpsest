@@ -29,6 +29,17 @@ v8 was designed after seeing D0, and this is disclosed.
   rule.
 - **Secondary, pre-registered but not a gate.** Under ReLU, is the per-dose median over seeds of the fraction of
   readout layer-2 units whose pre-activation is never positive on dev non-decreasing from dose 0 to 3 to 6 to 12?
+- **Confounds, disclosed.**
+  - Dose takes sources in manifest order, so dose is confounded with scene coverage: d3 is scene 3100 only and d6 is
+    scenes 3100–3101.
+  - The advice rows added are unequal: 0, 1,581, 2,977 and 5,080.
+  - Because the clock is fixed at 46,080 presentations, more advice also means fewer presentations of teacher rows.
+- **Known in advance, disclosed.**
+  - The ReLU dose-0 and dose-12 arms reproduce v4/v7's controls exactly: same schedules, same initialisation,
+    deterministic training.
+  - So the primary's validity, positive control passes and negative control fails, is near-certain.
+  - The secondary's endpoint medians are already known: 0.734 at dose 0 and 0.984 at dose 12. The secondary
+    therefore only tests whether d3 and d6 fall in order between them.
 - **Activation is part of model identity.** Leaky checkpoints use a distinct format, which the existing policy loader
   refuses. Any v8-S2 would first need a separately reviewed loader that is aware of the activation.
 
@@ -36,11 +47,18 @@ v8 was designed after seeing D0, and this is disclosed.
 
 | Outcome | Reading |
 | --- | --- |
-| Leaky passes, ReLU fails, death rises with dose | Strong interventional evidence that the advice rows kill the ReLU readout, and that a leaky readout prevents the collapse. |
+| Leaky passes, ReLU fails, death rises with dose | A leaky readout is *sufficient* to avoid the collapse at G1 under this corpus. Readout death also rises with advice dose, which is confounded with scene coverage and teacher dilution. This does **not** show that ReLU death is the mechanism: a leak also changes optimisation in general, and v7's `r1-lr1e-4` failed with layer 2 alive. |
 | Leaky fails | The activation is not sufficient. |
 | No dose trend | The dose story is not supported. |
 
 Every outcome is informative.
+
+## Multiplicity and reuse
+
+- Recorded-dev rows (sources 1008–1011) have been reused to judge all six candidates across v5, v7 and v8.
+- The v8 hypothesis came from D0 measurements on those same rows.
+- Only v8-S2's fresh scenes guard against this.
+- In leaky arms, "never positive" is a sign statistic, not death. It is measured on dev rows only.
 
 ## Then
 
