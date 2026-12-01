@@ -57,7 +57,7 @@ Claude's decision under the delegation: **no-go for v7-S2.** No scene is minted,
 
 ## What this shows
 
-Across v5 and v7, four pre-specified screens tested five candidate fixes, all at matched or 4× budgets:
+Across v5 and v7, two pre-specified screens (v5-S1 and v7-S1) tested five candidate fixes, at matched or 4× budgets:
 
 - dropping recovery-mode advice labels;
 - 4× updates;

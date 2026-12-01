@@ -27,7 +27,7 @@ Nothing open is declared done here.
 | v6-D0 | 2.7 | `none-flagged`; its `readout_dead` rule could not fire on layer 2 (a calibration defect, recorded). Descriptively, the readout's second ReLU layer is ≥ 93.75% dead in every augmented model. In the four models with an exactly constant output it is 100% dead, so the output is the final bias by construction. |
 | v7-S1 | 208.6 | Disclosed post-hoc screen of the two candidates mapped to that mechanism beforehand: learning rate 1e-4, and gradient cap 0.1. Neither passed. The 1e-4 arm kept layer 2 alive but was undertrained (weights barely moved). The cap arm's layer 2 died anyway. Both R1 candidates anti-correlate with the target heading. |
 
-- **Overall.** Four pre-specified screens tested five candidate fixes. None restored an input-dependent heading on
+- **Overall.** Two pre-specified screens (v5-S1, v7-S1) tested five candidate fixes. None restored an input-dependent heading on
   every seed.
 - **Controls.** The positive and negative controls behaved in every screen, and the control checkpoints are
   tensor-equal to v4's.
