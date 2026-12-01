@@ -75,9 +75,9 @@
     "runtime_max_sec": 1795,
     "worst_case_cpu": 1800,
     "ledger_before": "memory 64.958 of 43,200 CPU-s",
-    "expected_cpu_seconds": "about 1,350-1,450 (design estimate from pilot-v2 walls: acquisition about 100 s, condition about 63 s average and up to 121 s at 900 ticks, plus parent audits and source hashing)",
+    "expected_wall_seconds_estimate": "about 1,350-1,450 s of stage wall (design estimate from pilot-v2 walls: acquisition about 100 s, condition about 63 s average and up to 121 s at 900 ticks, plus parent audits and source hashing); this is a wall estimate, not a CPU estimate",
     "notes": [
-      "owner walls alone are about 3 x 100 + 12 x 63 = 1,056 s; at k = 1 CPU cannot exceed wall, so the estimate includes parent audit and hashing time",
+      "owner walls alone are about 3 x 100 + 12 x 63 = 1,056 s; at k = 1 CPU cannot exceed wall, so charged CPU is at most the stage wall and is expected to be lower",
       "memory-M0 measured CPU at only about 29% of wall, so the measured charge may be well below the estimate",
       "worst case 3 x 100 + 12 x 121 = 1,752 s of owner wall exceeds the 1,740 s internal deadline; time admission then records the last owners (the shams) unattempted rather than overrunning"
     ]
