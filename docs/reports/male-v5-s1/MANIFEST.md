@@ -6,7 +6,7 @@
 | Trainer | `scripts/train_male_navigation_v5.py`, imported over `scripts/train_male_navigation_v4.py`; every behaviour-source sha is recorded by the trainer in `protocol.json` (`source_code`) |
 | A0 report | `E/male-v5-a0/report.json` sha256 `56af6aaa56f6e5a51de03c3647f3a805ce0bdb4cfc0c4e3778b9f4c8e4441438` (outcome `proceed-to-S1-screen`, `g1_calibrated: true`) |
 | Corpus pin | `E/male-v4-data/S0z/corpus-pin.json` sha256 `f6115c1e03d5aec37ac2463cc833bbd8fbea06403a8ae1c98e6a3f049b6b29b7` (data manifest `4a1be092…`) |
-| Schedule derivation | sha256 `db1b578859e097dd84bcccd7ff669b1527436e8dc2fc31a4167c95d97b6a8706` (from `--plan-only`; pure function of the manifest and A0 report) |
+| Schedule derivation | sha256 `db1b578859e097dd84bcccd7ff669b1527436e8dc2fc31a4167c95d97b6a8706` (from the plan command below; pure function of the manifest and A0 report) |
 | Data child | v4's T-f port reader `E/male-v4-trees/port-t-f` at `88c1a0f6…` and T-h at `0789b2ed…` (clean), unchanged from v4 S1 |
 | Model inputs | v4's pinned graph `5aba0fef…`, extraction manifest and cell `707cba79…` (`upstream/fly-gym` at `8d96459` in `CUR`) |
 | Lane / stage | navigation / `v5-S1`, k = 1, RuntimeMaxSec 4,000, worst case 4,005 CPU-s |
@@ -71,10 +71,17 @@ The trainer checks decision, lane, stage, protocol, A0 report, corpus pin, deriv
 
 ## Pre-launch checks
 
-1. `CUR` is clean at the GO's `current_tree_head`; T-f and T-h are at their pinned heads and clean.
-2. `E/male-v5-s1` holds only `go-S1.json`; there is no ledger `v5-S1` row.
-3. `--plan-only` (the command without `--go`/`--output`) prints the derivation sha above.
-4. At least 1 GiB + 256 MiB is free on the `E` volume.
+1. In `CUR`, `git status --porcelain --untracked-files=all` prints nothing, and `git rev-parse HEAD` equals the
+   GO's `current_tree_head`. T-f and T-h are at their pinned heads, and both trees are clean.
+2. `E/male-v5-s1` holds only `go-S1.json`, and the ledger has no `v5-S1` row.
+3. **Plan.** The trainer command without `--go` and `--output`, run outside the runner, prints derivation sha
+   `db1b5788…`.
+4. **GO dry check.** The exact trainer command (with `--go` and `--output`) is run **outside** the runner. It
+   writes nothing, because `main` checks the GO, then that the output is fresh, then that it is inside a unit. The
+   only acceptable result is the refusal "runs only inside a run_research_stage.py census unit". Any other refusal
+   (for example a GO sha typo) is fixed before launch, so the single attempt is not spent on it.
+5. At least 1 GiB + 256 MiB is free on the `E` volume, and the host is quiet. RuntimeMaxSec is wall time; a
+   timeout leaves no `failure.json` and charges 4,005.
 
 ## Post-run gate
 
@@ -82,5 +89,9 @@ The trainer checks decision, lane, stage, protocol, A0 report, corpus pin, deriv
   `charged` `v5-S1` row.
 - **Report.** `train/report.json` has a matching `publication.json`, no `failure.json`, 15 completed models, and
   `screen.verdict` and `screen.selected_arm` recorded verbatim.
-- **Audit.** An independent read-only audit re-derives G1 and the screen verdict from the checkpoints before any
-  claim is made. This is AI review, not human acceptance.
+- **Audit.** Before any claim, an independent read-only audit:
+  - re-derives G1 and the screen verdict from the checkpoints;
+  - checks that the `old-corpus` and `augmented-v4` state_dicts equal the v4 S1 checkpoints;
+  - checks that those two arms' G1 values equal A0's calibration values.
+
+  This is AI review, not human acceptance.

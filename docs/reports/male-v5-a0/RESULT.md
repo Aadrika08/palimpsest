@@ -36,16 +36,20 @@ report is `report.json` (sha256 `56af6aaa…`).
   - seed 10: 0.491, −0.103, 0.18;
   - seed 11: 0.540, −0.271, 0.003;
   - seed 12: 0.528, −0.200, 0.0003.
-- **Correlation of turn with goal bearing.** In the S2 rollouts it is 0.11, 0.07 and −0.04. In the advice labels it
-  is 0.89.
+- **Correlation of turn with goal bearing.** In the S2 rollouts it is 0.11, 0.07 and −0.04. In the
+  planner-labelled advice rows it is 0.89.
 - **How the teacher counter matches the labels.** 97.7% of recovery-labelled advice rows have the private counter
   already running. Every row with the counter running is labelled recovery.
-- **Predicting recovery from contact.** A contact rising edge within the last 32 rows predicts recovery mode for
-  96.3% of advice rows. Within 45 rows the figure is 95.5%.
+- **Recovery mode versus a recent contact.** "A contact rising edge in the last k rows" agrees with the recovery
+  label on 96.3% of advice rows at k = 32 and 95.5% at k = 45. Always guessing planner already agrees on 86.2%.
+  The independent audit reports recall 0.936 and precision 0.820 at k = 32, and recall 1.0 and precision 0.754
+  at k = 45.
 - **R1 corpus.** It keeps 4,378 of 5,080 advice rows, in 27 fragments.
 
-The seed 11 and 12 collapsed turn values lie near the augmented arm's label-optimal constant (−0.26). That fits a
+The seed 11 collapsed turn (−0.271) is close to the augmented arm's label-optimal constant (−0.263); seed 12's
+(−0.200) is less close. That fits a
 collapse to the marginal optimum that ignores the observation, whatever its cause. The S2 means were known before
 A0 was frozen, and this result does not tell the candidate explanations apart. The v5-S1 screen does that.
 
-An independent read-only audit of this report is pending. It is AI review, not human acceptance.
+An independent read-only audit re-derived every number above from the raw files, including G1 from the
+checkpoints with a different window, and confirmed them. It is AI review, not human acceptance.
