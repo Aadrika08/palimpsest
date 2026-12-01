@@ -45,7 +45,8 @@
       "thresholds": {
         "every_label_planner_or_recovery": true,
         "turn_abs_max": "pi",
-        "g1_calibration": "v4 old-corpus passes G1 and v4 augmented fails G1 on every seed (G1 frozen in train_male_navigation_v5.gate_g1 before A0 runs)"
+        "g1_calibration": "v4 old-corpus passes G1 and v4 augmented fails G1 on every seed (G1 frozen in train_male_navigation_v5.gate_g1 before A0 runs)",
+        "v4_reproduction": "each reloaded v4 checkpoint reproduces its v4 S1 report recorded-dev loss, velocity MAE and heading MAE within relative 1e-4 (S1 report sha pinned); otherwise g1-uncalibrated-stop"
       },
       "reported_only": [
         "recovery fractions advice vs old",
@@ -56,7 +57,8 @@
       "pins": {
         "v4_s2_report_sha256": "c96534b7657630d8babea1d89a827009611009fca277d0b3a937111a335feae3",
         "v4_s1_checkpoints": "male_navigation_research_v4.CHECKPOINT_SHA256",
-        "v4_s2_files": "every file sha256 listed per case in the pinned S2 report"
+        "v4_s2_files": "every file sha256 listed per case in the pinned S2 report",
+        "v4_s1_report_sha256": "6ca8af5f9969fd1227d6e9494e9efc334e425c03145998da7a3de3a9d06c3cd2"
       },
       "causal_claims": "none",
       "stop_outcomes": [

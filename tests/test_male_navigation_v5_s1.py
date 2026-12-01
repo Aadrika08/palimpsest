@@ -17,7 +17,7 @@ needs_manifest = pytest.mark.skipif(not MANIFEST.is_file(), reason='retained v4 
 
 
 def _a0(manifest, keep=lambda rows: [[0, rows // 2], [rows // 2 + 3, rows]], outcome=v5.A0_OUTCOME):
-    return json.dumps({'decision': {'outcome': outcome}, 'r1_fragments': [
+    return json.dumps({'schema': 'm7-navigation-v5-a0-v3', 'decision': {'outcome': outcome, 'g1_calibrated': True}, 'r1_fragments': [
         {'run_id': s['run_id'], 'feature_target_sha256': s['feature_target_sha256'], 'rows': s['ticks'],
          'fragments': keep(s['ticks'])} for s in manifest['arms']['augmented']['train'][10:]]}).encode()
 
@@ -159,3 +159,9 @@ def test_end_to_end_synthetic_screen(tmp_path, monkeypatch):
 def types_ns(**kw):
     import types
     return types.SimpleNamespace(**kw)
+
+
+def test_circular_std_never_raises_on_constant_float32():
+    for value in np.linspace(-3.1, 3.1, 2000, dtype=np.float32):
+        angles = np.full(1228, value, np.float32)
+        assert v5.circular_std(angles, np) >= 0.0

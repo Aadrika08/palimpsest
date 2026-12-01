@@ -2,9 +2,9 @@
 
 | Item | Value |
 | --- | --- |
-| Protocol | `docs/plans/m7-navigation-v5-mode-consistent-advice-protocol.json` sha256 `6b054d13162c32a1ff7624e48081398f79e21ca3e8111061cff882805222529a` |
-| Script | `scripts/analyze_male_navigation_v5_a0.py` sha256 `b920a9047df91661eee3d8c8e0e0fec04bbf50502a71831d8305618fab0fba7e` |
-| G1 (frozen, imported) | `scripts/train_male_navigation_v5.py` sha256 `36446f77874ee1fa26dd2b89c9021cbadc1b5f2316cb1521f389ce7be1918691` (`gate_g1`, `predict`) |
+| Protocol | `docs/plans/m7-navigation-v5-mode-consistent-advice-protocol.json` sha256 `1e88d5c0eb43cd9a33cbbfb453bf3aa089cb885244ad528d2a503f8f6bd2cd12` |
+| Script | `scripts/analyze_male_navigation_v5_a0.py` sha256 `6fd65c40d615f7136285809c57f1d8712d10c612b57f69f34825a4fb33d6c4b2` |
+| G1 (frozen, imported) | `scripts/train_male_navigation_v5.py` sha256 `27d5b3db670dbc350db5b95d8ae9dd4069c761e1d9db617da02319b4c80f6362` (`gate_g1`, `predict`) |
 | Runner | `scripts/run_research_stage.py` sha256 `a76de323489141165ede9a64797bfb20443b86f3b291f9fb8b24022a0df8ed5a` |
 | Lane / stage | navigation / `v5-A0`, k = 1, RuntimeMaxSec 300, worst case 305 CPU-s |
 | Ledger | `/home/utkarsh/.local/state/palimpsest/research-ledger.jsonl` (navigation charged before: 1,250.835227) |
@@ -26,10 +26,11 @@
 - the 12 advice recordings named by the manifest's `new_sources[].path`: the features are recomputed with
   `male_model.features`, which is byte-identical to the T-f port, and every source must hash to its manifest
   `feature_target_sha256`.
-- the v4 S2 `report.json` (sha256 pinned, `c96534b7…`) and its 12 augmented recordings. Each recording's tick count must equal the report's, and only the `action` and `sensors` fields are read.
+- the v4 S2 `report.json` (sha256 pinned, `c96534b7…`) and its 12 augmented recordings. Each recording's run name and tick count, and the sha256 of every file the report lists, must equal the report's; only the `action` and `sensors` fields are read.
 
 - the six v4 S1 checkpoints `E/male-v4-data/S1/train/seed-{10,11,12}-{old-corpus,augmented}.pt`, each checked against
-  `male_navigation_research_v4.CHECKPOINT_SHA256`; recorded-dev sources 1008–1011 from `historical-arrays.npz`, each
+  `male_navigation_research_v4.CHECKPOINT_SHA256`, and each must reproduce the recorded-dev loss and MAEs in the pinned v4 S1
+  `report.json` (sha `6ca8af5f…`) within relative 1e-4 before its G1 result counts; recorded-dev sources 1008–1011 from `historical-arrays.npz`, each
   hashed against the manifest; model inputs via v4's pinned `admit_model_inputs` (graph, extraction manifest, cell `707cba79…`;
   `upstream/fly-gym` initialised at `8d96459` in `CUR`).
 
@@ -51,7 +52,7 @@ these against the GO record by hand, because the runner only checks lane, stage 
 
 ```json
 {"decision": "GO", "lane": "navigation", "stage": "v5-A0",
- "protocol_sha256": "6b054d13162c32a1ff7624e48081398f79e21ca3e8111061cff882805222529a",
+ "protocol_sha256": "1e88d5c0eb43cd9a33cbbfb453bf3aa089cb885244ad528d2a503f8f6bd2cd12",
  "manifest_sha256": "<sha256 of this file>", "current_tree_head": "<CUR HEAD>",
  "scientific_attempt": true, "granted_by": "<owner>", "granted_at": "<date>"}
 ```

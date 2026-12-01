@@ -20,7 +20,9 @@ Which fix (if any) rescues the augmented arm is decided by the v5-S1 screen, not
 Inputs, each re-verified before use: the S0f data manifest (sha pinned); old arrays (each source's
 ``feature_target_sha256``); the 12 S0e advice recordings (features recomputed with ``male_model.features``,
 byte-identical to the T-f port, then hashed against the manifest); the v4 S2 ``report.json`` (sha pinned)
-and its 12 augmented recordings (tick counts checked against the report).
+and its 12 augmented recordings (run name, tick count and every file sha checked against the report); the
+six v4 S1 checkpoints (sha pinned) and the v4 S1 report (sha pinned), whose recorded-dev metrics each
+reloaded checkpoint must reproduce before its G1 result counts.
 """
 from __future__ import annotations
 
@@ -129,12 +131,25 @@ def units_gate(m, calibration=None):
     return {'outcome': outcome, 'units_consistent': bool(ok), 'g1_calibrated': calibrated}
 
 
-def calibration_verdict(results):
-    """results: {(seed, arm): gate_g1 dict}. Usable only if old passes and augmented fails on every seed."""
+REPRODUCE_RTOL = 1e-4
+
+
+def reproduces(observed, recorded):
+    """Reloaded checkpoint's recorded-dev metrics equal the v4 S1 report's (relative tolerance)."""
+    return all(abs(observed[k] - recorded[k]) <= REPRODUCE_RTOL * max(abs(recorded[k]), 1e-12)
+               for k in ('loss', 'velocity_mae', 'wrapped_heading_mae_radians')) and observed['ticks'] == recorded['ticks']
+
+
+def calibration_verdict(results, reproduced=None):
+    """results: {(seed, arm): gate_g1 dict}. Usable only if every checkpoint reproduced v4's recorded-dev
+    metrics, old passes and augmented fails on every seed."""
+    reproduced = {key: True for key in results} if reproduced is None else reproduced
+    ok = all(reproduced.values())
     old = all(results[s, 'old-corpus']['passed'] for s in SEEDS)
     aug = all(not results[s, 'augmented']['passed'] for s in SEEDS)
-    return {'old_corpus_passed_every_seed': old, 'augmented_failed_every_seed': aug, 'calibrated': old and aug,
-            'models': {f'{s}:{a}': results[s, a] for s, a in sorted(results)}}
+    return {'checkpoints_reproduce_v4_recorded_dev': ok, 'old_corpus_passed_every_seed': old,
+            'augmented_failed_every_seed': aug, 'calibrated': ok and old and aug,
+            'models': {f'{s}:{a}': {**results[s, a], 'reproduces_v4': reproduced[s, a]} for s, a in sorted(results)}}
 
 
 def calibrate_g1(root, hist, manifest):
@@ -159,8 +174,13 @@ def calibrate_g1(root, hist, manifest):
     args = types.SimpleNamespace(graph=repo / 'data/assets/flynn/male-reduced-v1/source-graph.json',
                                  graph_manifest=repo / 'data/manifests/malecns-reduced-neighborhood-v1.json',
                                  cell_source=repo / 'upstream/fly-gym/models/connectome_rnn_model.py')
-    graph, _ = v4.Hooks(args).admit_model_inputs(v4.protocol())
-    results = {}
+    hooks = v4.Hooks(args)
+    graph, _ = hooks.admit_model_inputs(v4.protocol())
+    s1_report = root / 'male-v4-data/S1/train/report.json'
+    if _sha(s1_report) != v4bind.REPORT_SHA256:
+        raise SystemExit('v4 S1 report differs from its pin')
+    recorded = {(m['seed'], m['arm']): m['recorded_development'] for m in json.loads(s1_report.read_text())['models']}
+    results, reproduced = {}, {}
     for (seed, arm), digest in v4bind.CHECKPOINT_SHA256.items():
         raw = (root / 'male-v4-data/S1/train' / f'seed-{seed}-{arm}.pt').read_bytes()
         if hashlib.sha256(raw).hexdigest() != digest:
@@ -170,7 +190,9 @@ def calibrate_g1(root, hist, manifest):
         model.load_state_dict(state)
         outputs = np.concatenate(v5.predict(model, dev, torch))
         results[seed, arm] = v5.gate_g1(outputs, targets, np)
-    return calibration_verdict(results)
+        observed = hooks.evaluate(model, dev, math.inf, {'window': 32, 'training_seed': seed})
+        reproduced[seed, arm] = reproduces(observed, recorded[seed, arm])
+    return calibration_verdict(results, reproduced)
 
 
 def collapse_summary(actions, bearings):
@@ -247,6 +269,7 @@ def main(argv=None):
     old_targets, advice, collapsed, calibration = load(args.evidence_root)
     metrics = label_metrics(old_targets, advice)
     report = {'schema': 'm7-navigation-v5-a0-v3', 'script_sha256': _sha(__file__), 'git_head': head,
+              'g1_source_sha256': _sha(Path(__file__).resolve().parent / 'train_male_navigation_v5.py'),
               'metrics': metrics, 'v4_s2_augmented_collapse': collapsed, 'g1_calibration_on_v4_checkpoints': calibration,
               'decision': units_gate(metrics, calibration),
               'causal_claims': [], 'qualification_claims': [],

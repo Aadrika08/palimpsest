@@ -11,14 +11,16 @@ data child, the model, loss and runtime checks. Changed:
 * five arms per seed form a pre-registered fix screen: ``old-corpus``; ``augmented-v4`` (v4's augmented
   corpus and clock, the control, which must fail G1 on every seed or the screen is void);
   ``augmented-r1`` (R1 fragments); ``augmented-4x`` (v4 corpus, 4x updates); ``augmented-r1-4x``;
-* after each model, gate G1 on recorded-dev 1008-1011 (teacher rows only): output std >= 0.5 x
-  target std for velocity and circular std for heading, and positive per-channel correlation;
+* after each model, gate G1 on recorded-dev 1008-1011 (teacher rows only): heading circular std >= 0.5 x
+  the target's and positive finite heading correlation (forward targets there are constant 0.7, so
+  velocity is reported only); G1 was calibrated on v4's checkpoints by v5-A0;
 * selection: the first of ``CANDIDATES`` (fixed order, least change first) that passes G1 on every
   seed goes to v5-S2; if none does, or the control passes, v5 stops after S1;
 * reported only: eval-mode loss by row type.
 
 Runs only inside ``run_research_stage.py``. One attempt; the first fault is retained in
 ``failure.json``. A G1 miss is a scientific outcome (``gate_G1.passed: false``), not a failure.
+Readers admit success only with ``publication.json`` matching ``report.json``.
 """
 import argparse
 import hashlib
@@ -64,7 +66,9 @@ def protocol_sha256(root=ROOT):
 
 def fragment_sources(a0_report, advice_sources):
     """R1 fragments from the A0 report as exact SourceIdentity rows (episode = start row)."""
-    if a0_report.get('decision', {}).get('outcome') != A0_OUTCOME:
+    decision = a0_report.get('decision', {})
+    if (a0_report.get('schema') != 'm7-navigation-v5-a0-v3' or decision.get('outcome') != A0_OUTCOME or
+            decision.get('g1_calibrated') is not True):
         raise Refusal('v5-A0 outcome does not authorise the v5-S1 screen')
     pinned = a0_report.get('r1_fragments')
     if not isinstance(pinned, list) or len(pinned) != len(advice_sources):
@@ -159,7 +163,7 @@ def predict(model, episodes, torch_module):
 
 def circular_std(angles, numpy):
     r = float(numpy.hypot(numpy.mean(numpy.cos(angles)), numpy.mean(numpy.sin(angles))))
-    return math.sqrt(-2.0 * math.log(max(r, 1e-12)))
+    return math.sqrt(-2.0 * math.log(min(max(r, 1e-12), 1.0)))  # rounding can put r just above 1
 
 
 def _corr(a, b, numpy):

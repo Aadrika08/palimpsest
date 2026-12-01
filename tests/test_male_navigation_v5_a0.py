@@ -105,3 +105,13 @@ def test_real_model_path_smoke_no_evidence():
     out = np.concatenate(v5.predict(model, [episode], torch))
     assert out.shape == (40, 2)
     json.dumps(v5.gate_g1(out, episode['targets'], np), allow_nan=False)
+
+
+def test_reproduction_required_for_calibration():
+    rec = {'loss': 0.0183, 'velocity_mae': 0.0183, 'wrapped_heading_mae_radians': 0.1177, 'ticks': 1228}
+    assert a0.reproduces(dict(rec), rec)
+    assert not a0.reproduces({**rec, 'loss': 0.0190}, rec)
+    ok = {(s, a): {'passed': a == 'old-corpus'} for s in a0.SEEDS for a in ('old-corpus', 'augmented')}
+    rep = {k: True for k in ok}; rep[12, 'augmented'] = False
+    v = a0.calibration_verdict(ok, rep)
+    assert not v['calibrated'] and not v['checkpoints_reproduce_v4_recorded_dev']
