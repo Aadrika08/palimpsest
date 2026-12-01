@@ -361,6 +361,8 @@ def generate_outputs(result, hashes, trace_root=None):
     macros = dict(StudyCommit=result['identity']['commit'], ProtocolHash=result['identity']['protocol_sha256'],
                   StudyDeclaredUnits=result['declared'], StudyCompletedUnits=result['completed'],
                   FaultDeclaredUnits=f['declared'], FaultCompletedUnits=f['completed'],
+                  FaultCases=len(result['faults']['cases']),
+                  FaultFalseAcceptCases=sum(c['baseline_false_accepts'] > 0 for c in result['faults']['cases'].values()),
                   FaultBaselineFalseAccepts=f['baseline_false_accepts'], FaultBaselineKnownClaims=f['baseline_known'],
                   FaultBaselineUnknownClaims=f['baseline_unknown'], FaultSystemSilentAccepts=f['silent_acceptance'] if f['reported']['silent_acceptance'] else 'not reported',
                   FaultBenignFalseRejects=f['benign_false_rejection'] if f['reported']['benign_false_rejection'] else 'not reported',
