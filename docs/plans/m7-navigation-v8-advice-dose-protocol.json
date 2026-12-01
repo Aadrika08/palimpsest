@@ -1,0 +1,57 @@
+{
+  "schema": "m7-navigation-protocol-v8",
+  "protocol_id": "m7-navigation-v8-advice-dose",
+  "status": "frozen-for-S1",
+  "drafted": "2026-12-02",
+  "decision_authority": "Claude under owner delegation of 2026-12-01",
+  "question": "Does adding DAgger-style advice rows kill the readout head of the connectome-constrained FLYNN student (dose-response), and does a leaky readout activation prevent the input-independent heading collapse?",
+  "follows": "v5-v7 found no fix; v6-D0 found readout layer 2 >= 93.75% dead in every augmented model (100% dead => exactly constant output by construction). v8 is an interventional test of that observation, designed after seeing it (disclosed).",
+  "lane": "navigation",
+  "ledger": "/home/utkarsh/.local/state/palimpsest/research-ledger.jsonl",
+  "runner": "scripts/run_research_stage.py",
+  "stages": [
+    {
+      "stage": "v8-S1",
+      "script": "scripts/train_male_navigation_v8.py",
+      "runtime_max_sec": 2160,
+      "worst_case_cpu": 2165,
+      "arms": {
+        "old-corpus": "dose 0, ReLU (= v4 old-corpus; positive control)",
+        "d0-leaky": "dose 0, leaky",
+        "d3-relu": "dose 3, ReLU",
+        "d3-leaky": "dose 3, leaky",
+        "d6-relu": "dose 6, ReLU",
+        "d6-leaky": "dose 6, leaky",
+        "augmented-v4": "dose 12, ReLU (= v4 augmented; negative control)",
+        "d12-leaky": "dose 12, leaky (primary candidate)"
+      },
+      "dose_order": "first k of the 12 v4 advice sources in manifest order (scene 3100..3103 x learner 10,11,12)",
+      "leaky": "torch LeakyReLU(0.01) replacing both readout-head ReLUs after make_model; checkpoint format palimpsest-male-reduced-leaky0.01-v1 (refused by the existing male_policy loader)",
+      "clock": "v4 unchanged: 1,440 updates x 32 rows, Adam lr 1e-3, gradient cap 1, seeds 10/11/12",
+      "primary": "G1 (v5, unchanged) on d12-leaky on every seed, valid only if old-corpus passes and augmented-v4 fails on every seed (v5 select)",
+      "secondary_preregistered": "under ReLU, the per-dose median over seeds of the readout layer-2 never-positive fraction is non-decreasing in dose 0<=3<=6<=12 (reported as supported / not supported; not a gate)",
+      "reported_only": [
+        "G1 of every arm",
+        "readout never-positive fractions layers 1 and 2",
+        "row-type eval losses",
+        "dose-response of G1 under each activation"
+      ],
+      "next": "v8-S2 (fresh scenes, 24 owners, >=3/4 per gated seed) only if d12-leaky is selected; requires a separately reviewed activation-aware binding/identity before any S2 GO"
+    }
+  ],
+  "budget": {
+    "lane_cap": 14400,
+    "charged_before_v8": 1987.334948,
+    "worst_case_v8_S1": 2165
+  },
+  "time_box": "IST: v8-S1 unit started by 2026-12-04 23:59 else skip; v8-S2 (if earned) started by 2026-12-07 23:59",
+  "multiplicity": "after v5 (3) and v7 (2) candidates, v8 adds 1 primary candidate (d12-leaky); dose arms are descriptive",
+  "odds": "v4 old-corpus reached 1/2/1 of 4 dev goals; a G1 pass would not predict >=3/4 closed-loop goals",
+  "thresholds_unchanged": {
+    "development": "3/4 per gated seed",
+    "heldout": "6/8 per gated seed",
+    "relaxation": "none"
+  },
+  "causal_claims": "only the interventional contrasts the design supports (activation and dose at fixed clock and seeds)",
+  "qualification_claims": []
+}
