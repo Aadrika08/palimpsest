@@ -24,3 +24,14 @@ protocol's one-attempt rule forbids one under `cd4eb130…`.
 (e.g. a larger training budget for both arms, fresh pre-registered development and held-out scenes because
 3160 to 3163 were read and 3170 to 3177 are locked under v4). That is a new study with its own stage chain and
 budget, not a continuation of v4. No such protocol exists or is authorised.
+
+## Erratum (1 December 2026)
+
+The "Train loss" column and the phrase "terminal training loss" above are wrong about what was measured.
+`run_update_units` (`scripts/train_male_navigation_v4.py:271-324`) returns the running mean of the training
+loss over all 46,080 presentations (train mode, hidden state carried between updates), not the loss of the
+terminal checkpoint. The roughly 12x ratio is therefore a ratio of whole-run running means. It remains
+suggestive of a harder fit but is not evidence of underfitting at the terminal checkpoint, and comparing it
+with the eval-mode recorded-dev loss mixes two different measurements. Found by an independent AI review of
+the v5 draft (recorded as AI review). A competing explanation, teacher label-mode averaging, is tested by
+navigation v5 stage A0 (`docs/plans/m7-navigation-v5-mode-consistent-advice.md`).

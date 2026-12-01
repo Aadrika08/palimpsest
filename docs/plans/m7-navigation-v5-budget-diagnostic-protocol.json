@@ -1,0 +1,91 @@
+{
+  "schema": "m7-navigation-protocol-draft",
+  "protocol_id": "m7-navigation-v5-budget-diagnostic",
+  "status": "draft-not-frozen",
+  "drafted": "2026-12-01",
+  "base_commit": "63d06ef",
+  "authorizes_execution": false,
+  "relationship_to_v4": {
+    "v4_protocol_sha256_prefix": "cd4eb130",
+    "v4_result": "S2 failed-gate (augmented 0/4 every seed; old-corpus 1/2/1); S3 locked-permanently",
+    "amends_v4": false,
+    "scenes_never_used": {"v4_development_read": [3160, 3161, 3162, 3163], "v4_heldout_locked": [3170, 3171, 3172, 3173, 3174, 3175, 3176, 3177]}
+  },
+  "corpus": {
+    "reuse": "frozen v4 corpus",
+    "s0z_data_manifest_sha256": "4a1be0920f01a3d36df4f9a48b7906fefbd4efd128e1ffaa1ff2759a010e2fa3",
+    "retained_root": "palimpsest-authored-test-evidence/male-v4-data",
+    "rehash_before_open": true,
+    "mismatch": "blocks v5",
+    "train_rows": {"old": 2117, "augmented": 7197},
+    "recorded_dev_sources": [1008, 1009, 1010, 1011],
+    "row_types": {
+      "teacher_prefix": "sources 1000-1007",
+      "recovery": "sources 2100-2101",
+      "advice": "augmented only; scenes 3100-3103 x learners 10/11/12"
+    }
+  },
+  "hypotheses": {
+    "H_under": "augmented arm under-trained at 1,440 updates; more updates lower advice-row loss and restore action spread",
+    "H_label": "advice labels depend on the teacher's private recovery counter, unobservable to the student; advice-row loss has an irreducible floor and longer training converges to an average action"
+  },
+  "clock": {
+    "rows_per_update": 32,
+    "learning_rate": 0.001,
+    "gradient_cap": 1,
+    "graph": "ORIGINAL (5aba0fef...)",
+    "training_seeds": [10, 11, 12],
+    "arms": ["old", "augmented"],
+    "candidate_updates": [1440, 2880, 5760, 11520],
+    "b1440_must_reproduce": "docs/reports/male-v4-s1/schedule-derivation.json",
+    "float32_cpu_threads": 1
+  },
+  "stages": [
+    {"id": "P5", "content": "import probe for v5 trainer, rule R, v5 binding/evaluator", "opens": [], "simulator": false, "kill_target_s": 120},
+    {"id": "D1", "content": "diagnostic training both arms x 3 seeds to 11,520 updates; metrics at each candidate budget; then rule R in the same unit", "opens": ["v4 corpus (rehashed)", "recorded-dev 1008-1011"], "simulator": false, "kill_target_s": 4000,
+     "metrics": ["train_loss_by_row_type", "recorded_dev_loss", "recorded_dev_action_std_forward", "recorded_dev_action_std_turn"]},
+    {"id": "S1", "content": "fresh matched-clock training both arms x 3 seeds to B*", "opens": ["v4 corpus (rehashed)"], "simulator": false, "kill_target_s": 4000, "requires": "rule R selected B*"},
+    {"id": "S2", "content": "fresh development 4 scenes x 3 seeds x 2 arms = 24 owners", "simulator": true, "kill_target_s": 4430, "owners": 24, "per_owner_s": 180, "runner_deadline_s": 1800},
+    {"id": "S3", "content": "fresh held-out 8 scenes, 48 owners", "simulator": true, "kill_target_s": 8750, "owners": 48, "requires": ["S2 pass", "separate explicit owner GO", "measured v5 charge through S2 <= 4394.165"]}
+  ],
+  "rule_R": {
+    "inputs": "D1 report only (training and recorded-dev rows; no simulator scene)",
+    "supported_at_seed_budget": [
+      "advice_train_loss(B) <= factor_loss * advice_train_loss(1440)",
+      "recorded_dev_action_std(B) >= factor_spread * old_arm_recorded_dev_action_std(1440, same seed), for forward and for turn",
+      "recorded_dev_loss(B) <= recorded_dev_loss(1440)"
+    ],
+    "factor_loss": 0.5,
+    "factor_spread": 0.5,
+    "select": "smallest B > 1440 at which all three augmented seeds are supported",
+    "on_no_selection": "stop after D1; publish D1 as a finding; generate no scene IDs; redesign is a new owner decision"
+  },
+  "thresholds": {
+    "development": "all 24 owners admitted and normal; each augmented seed independently >= 3 of 4 goals within 600 ticks",
+    "heldout": "all 48 owners normal; each augmented seed >= 6 of 8 goals",
+    "relaxation": "none; no pooling, winning seed, retry, replacement, rescue, threshold or budget change",
+    "kill_or_timeout": "operational failure; ends v5; never a non-goal"
+  },
+  "scene_ids_candidate": {"development": [3180, 3181, 3182, 3183], "heldout": [3190, 3191, 3192, 3193, 3194, 3195, 3196, 3197], "screen": "repeat v4 roster screen over all refs, worktrees and retained roots before generation; reject duplicates after generation"},
+  "budget": {
+    "lane": "navigation",
+    "cap_cpu_s": 14400,
+    "charged_by_v4_cpu_s": 1250.835,
+    "remaining_cpu_s": 13149.165,
+    "measured_basis": {"v4_S1_cpu_s_six_models_1440_updates": 173.589483, "v4_S2_cpu_s": 413.050},
+    "worst_cpu_s": {"P5": 125, "D1": 4005, "S1": 4005, "S2": 4435, "S3": 8755},
+    "worst_through_S2_cpu_s": 12570,
+    "expected_through_S2_cpu_s": 3250,
+    "s3_admission_max_measured_through_S2_cpu_s": 4394.165,
+    "admission_rule": "before each stage remaining = 13149.165 - sum of measured v5 charges incl. failures and audits; admit only if stage worst <= remaining; else blocked on budget",
+    "census": "transient systemd unit, cpu.stat usage_usec, CPUQuota=100%, TimeoutStopSec<=5"
+  },
+  "source_changes_before_freeze": [
+    {"file": "v5 trainer derived from scripts/train_male_navigation_v4.py and src/palimpsest/male_matched_budget_v4.py", "change": "update count only from candidate list; intermediate checkpoints; D1 metrics", "tests": ["B=1440 reproduces v4 schedule derivation", "refuses undeclared update counts", "row-type loss partition sums to total"]},
+    {"file": "rule R module", "change": "pure function over D1 report", "tests": ["plateau fixture stops", "falling-loss fixture selects smallest qualifying B", "never reads scene data"]},
+    {"file": "src/palimpsest/male_navigation_research_v5.py + one engine.py allow-list line", "change": "v5 binding to v5 S1 index; same invariants as v4 amendment 2", "review": "diff-restricted independent review + owner approval V7"}
+  ],
+  "owner_decisions_open": ["V1 corpus reuse", "V2 candidate budgets", "V3 rule R factors", "V4 stop rule", "V5 scene IDs", "V6 S3 admission ceiling", "V7 engine allow-list", "V8 matched clock for old arm"],
+  "qualification_claims": [],
+  "non_claims": ["topology", "biology", "physical behavior", "generality beyond these seeds, scenes and budgets", "attribution of v4 failure beyond D1 measurements"]
+}
