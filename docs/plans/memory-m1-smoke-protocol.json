@@ -1,0 +1,58 @@
+{
+  "schema": "memory-smoke-protocol-v1",
+  "protocol_id": "memory-m1-smoke",
+  "status": "draft-awaiting-GO",
+  "drafted": "2026-12-02",
+  "decision_authority": "Claude under owner delegation of 2026-12-01",
+  "code_protocol_sha256": "0fd63cba13adf92d8d1560939b53b85bee2286fd5f43b320a135ec25c83d31a0",
+  "base_protocol_sha256": "f6cd8624028196596d04bf5f93953de681490f58aa7d5cdb9ba44be83c34bfe2",
+  "code_protocol_note": "SMOKE_PROTOCOL in scripts/memory_feasibility_family.py has its own hash; the memory-M1 PROTOCOL (f6cd8624...) is unchanged. The driver refuses the smoke unless code_protocol_sha256, base_protocol_sha256 and default_row match the code.",
+  "default_row": 12,
+  "purpose": "Infrastructure smoke that precedes memory-M1. It runs the exact M1 code path (validate_job, worker, audits, cgroup leaves, report) on a non-M1 row, so M1's caps and audits meet real CPU FLYNN before M1 itself.",
+  "labels": {
+    "label": "smoke",
+    "v3_development_phase": false,
+    "r2_complete": false,
+    "retries": 0
+  },
+  "design": {
+    "stage": "memory-M1-smoke",
+    "command": "--stage smoke --row R (default 12); R == 4 (the M1 row) is refused before any cgroup or output work",
+    "case": "make_family_case('development', 0, 12, 'change'): local_cue, schedule +1/+2 (profile 4273a621...), the same geometry as row 4 (detour x 0.6, exit x 1.1, loop radius 1.4, offsets 0.15/0.20); seed 536870924; case sha256 5d6aa75568a722de171d35a126cb057a810eacdf0c33929ca0835299297fab1c",
+    "owners": "2 sequential fresh processes: one change acquisition, then one no-U condition restoring its snapshot and running to a natural outcome capped at 900 ticks",
+    "why_no_u_on_change": "the symbolic probe commits no-U to the closure subject, so the condition exercises the gate-closure proof, a blocked first commitment, retreat and replan",
+    "same_path": "every M1 hash check accepts exactly {M1, smoke}: family/protocol specs, validate_job (version, stage, specs, owner order), owner_allocation, no-U selector provenance (= the job's protocol hash), replay_memory_audit, audit_prefix_failure terminal-failure branch, audit_run require_terminal_cue, make_job, launch_owner, run_owners, check_plan_documents",
+    "caps": "as M1: acquisition 180 s internal / 190 s outer, condition 150 / 160 s, admission outer + 30 s; stage internal deadline 340 s; one storage lock, 8 GiB phase budget",
+    "report": "per-owner cgroup CPU (usage/user/system), owner wall, continuation-loop wall, per-tick wall from step_latency (median, p95, sum) with policy latency, audit status, and the timing-rule evaluation"
+  },
+  "timing_rule": {
+    "declared_before": "the memory-M1 GO",
+    "condition_wall_per_tick_max_seconds": 0.12,
+    "condition_metric": "the no-U worker's continuation-loop wall seconds / continuation ticks",
+    "acquisition_wall_max_seconds": 150,
+    "acquisition_metric": "the acquisition owner's wall seconds (bounded_process elapsed)",
+    "consequence": "if either threshold is exceeded, the memory-M1 caps are raised before the M1 GO. Raising them is an infrastructure-only change (no case, condition, score or contrast change) and gets a delta review.",
+    "unmeasured": "if either metric is unavailable (unattempted or failed owner), the rule cannot clear M1's caps; the smoke outcome goes to review"
+  },
+  "post_infrastructure_stop_rule": "After an infrastructure stop in memory-M1, one amended and renamed M1 attempt is allowed only if no condition owner was scored in the stopped attempt. The amendment is infrastructure-only and reviewed before its GO; the stopped attempt's evidence is retained. Precedent: puck S1-attempt-2. If any condition was scored, no re-attempt is allowed.",
+  "one_attempt_rules": [
+    "no owner is ever re-run; retries 0",
+    "a natural acquisition failure leaves the no-U condition unattempted",
+    "an infrastructure or audit failure stops the remaining owner",
+    "the output directory must not exist beforehand; report.json is published atomically with no overwrite"
+  ],
+  "budget": {
+    "lane": "memory",
+    "stage": "memory-M1-smoke",
+    "cpu_quota_k": 1,
+    "runtime_max_sec": 395,
+    "worst_case_cpu": 400,
+    "expected_wall_seconds_estimate": "about 200-260 s (acquisition about 100 s, a no-U condition about 63-121 s, plus parent audits and source hashing); a wall estimate, not a CPU estimate"
+  },
+  "disclosures": [
+    "The smoke is not a feasibility result and contributes no contrast; its scores are not reused by memory-M1.",
+    "Row 12 shares row 4's geometry and schedule, so its walls predict M1's; it is a different case (other IDs and seed), so M1's row 4 stays unexecuted until M1.",
+    "Histories are the memory-M0 regenerated bundles, as in memory-M1."
+  ],
+  "qualification_claims": []
+}
