@@ -1,0 +1,79 @@
+{
+  "schema": "m7-navigation-protocol-v7",
+  "protocol_id": "m7-navigation-v7-readout-fix",
+  "status": "frozen-for-S1",
+  "drafted": "2026-12-02",
+  "decision_authority": "Claude under owner delegation of 2026-12-01 ('decide yourself for go and no-go this point onwards')",
+  "follows": "v6 stopped at v6-D0 (none-flagged); its readout_dead rule could not fire on readout layer 2 (healthy median 0.734 + 0.3 > 1). v7 is a disclosed post-hoc follow-up.",
+  "post_hoc_disclosure": {
+    "decision_to_continue": "made after seeing v6-D0",
+    "candidates": "exactly the two mapped to readout_dead in the v6 protocol before v6-D0 ran (r1-lr1e-4, r1-clip0.1)",
+    "candidates_screened_total": "v5: 3; v7: 2; 5 in total, all selected on training and recorded-dev rows only; no scene used"
+  },
+  "lane": "navigation",
+  "ledger": "/home/utkarsh/.local/state/palimpsest/research-ledger.jsonl",
+  "runner": "scripts/run_research_stage.py",
+  "inputs": {
+    "a0_report_sha256": "56af6aaa56f6e5a51de03c3647f3a805ce0bdb4cfc0c4e3778b9f4c8e4441438",
+    "corpus_pin_sha256": "f6115c1e03d5aec37ac2463cc833bbd8fbea06403a8ae1c98e6a3f049b6b29b7",
+    "data_manifest_sha256": "4a1be0920f01a3d36df4f9a48b7906fefbd4efd128e1ffaa1ff2759a010e2fa3"
+  },
+  "stages": [
+    {
+      "stage": "v7-S1",
+      "script": "scripts/train_male_navigation_v7.py",
+      "runtime_max_sec": 2160,
+      "worst_case_cpu": 2165,
+      "arms": {
+        "old-corpus": "v4 old corpus, 1x (positive control)",
+        "augmented-v4": "v4 augmented corpus, 1x (negative control)",
+        "r1-lr1e-4": "R1 corpus, 1x, Adam lr 1e-4 (only change)",
+        "r1-clip0.1": "R1 corpus, 1x, gradient-norm cap 0.1 (only change)"
+      },
+      "gate_G1": "v5 G1 unchanged: heading circular-std ratio >= 0.5 and heading correlation > 0 (finite), recorded-dev 1008-1011, every seed",
+      "selection": "v5 select unchanged: void if old-corpus fails any seed or augmented-v4 passes any seed; else first of [r1-lr1e-4, r1-clip0.1] passing every seed; else stop",
+      "audit_report_only": "v6-D0 run_model metrics (readout layer-2 dead fraction etc.) on every v7 checkpoint, to tell under-training (layer 2 alive, G1 fail) from failure of the fix (layer 2 dead)"
+    },
+    {
+      "stage": "v7-P",
+      "runtime_max_sec": 120,
+      "worst_case_cpu": 125,
+      "content": "v5 S2 port re-pointed to v7-S1 and v7 scenes; engine allow-list for the v7 binding"
+    },
+    {
+      "stage": "v7-S2",
+      "runtime_max_sec": 4430,
+      "worst_case_cpu": 4435,
+      "owners": 24,
+      "gate": "each gated (selected-arm) seed >= 3 of 4 goals; all owners normal",
+      "scenes": "new IDs by roster screen (authoritative); exclude 3100-3103, 3110-3113, 3120-3127, 3130-3133, 3160-3163, 3170-3177, 3180-3183, 3190-3197"
+    },
+    {
+      "stage": "v7-S3",
+      "runtime_max_sec": 8750,
+      "worst_case_cpu": 8755,
+      "owners": 48,
+      "gate": "each gated seed >= 6 of 8 goals; all owners normal",
+      "requires": [
+        "v7-S2 pass",
+        "separate GO",
+        "navigation ledger total <= 5645.0"
+      ]
+    }
+  ],
+  "budget": {
+    "lane_cap": 14400,
+    "charged_before_v7": 1778.729682,
+    "worst_through_S2": 6725,
+    "s3_lane_total_ceiling": 5645.0
+  },
+  "time_box": "IST: v7-S1 unit started by 2026-12-06 23:59 else stop; v7-S2 started by 2026-12-08 23:59 else stop; v7-S3 only if it can finish before 2026-12-10 12:00",
+  "odds": "v4 old-corpus reached 1/2/1 of 4 dev goals; a G1 pass does not predict >= 3/4; a capability pass is possible but not expected",
+  "thresholds_unchanged": {
+    "development": "3/4 per gated seed",
+    "heldout": "6/8 per gated seed",
+    "relaxation": "none"
+  },
+  "causal_claims": [],
+  "qualification_claims": []
+}

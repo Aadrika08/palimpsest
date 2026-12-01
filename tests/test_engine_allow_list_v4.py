@@ -10,6 +10,7 @@ from palimpsest.engine import Engine
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE_COMMIT = '6666523'
+V4_FINAL = '63d06ef'  # main before navigation v5 added its own allow-list hunk
 HUNK = ["            if not admitted:",
         "                from .male_navigation_research_v4 import Binding as NavigationBindingV4",
         "                admitted = type(research_binding) is NavigationBindingV4",
@@ -49,7 +50,7 @@ class AllowList(unittest.TestCase):
 
     def test_engine_diff_against_the_pre_amendment_commit_is_exactly_the_declared_hunk(self):
         try:
-            diff = subprocess.run(['git', 'diff', '--unified=0', BASE_COMMIT, '--', 'src/palimpsest/engine.py'], cwd=ROOT,
+            diff = subprocess.run(['git', 'diff', '--unified=0', BASE_COMMIT, V4_FINAL, '--', 'src/palimpsest/engine.py'], cwd=ROOT,
                                   capture_output=True, text=True, check=True).stdout
         except (OSError, subprocess.CalledProcessError):
             self.skipTest('git history unavailable')

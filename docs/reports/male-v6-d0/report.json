@@ -1,0 +1,280 @@
+{
+ "causal_claims": [],
+ "collapsed_set": [
+  "v5:10:augmented-r1",
+  "v5:11:augmented-4x",
+  "v5:11:augmented-r1",
+  "v5:11:augmented-r1-4x",
+  "v5:11:augmented-v4",
+  "v5:12:augmented-4x",
+  "v5:12:augmented-r1",
+  "v5:12:augmented-r1-4x",
+  "v5:12:augmented-v4"
+ ],
+ "decision": {
+  "counts": {
+   "encoder_constant": 0,
+   "output_saturation": 0,
+   "readout_dead": 0,
+   "readout_input_constant": 1
+  },
+  "flags": [],
+  "healthy_medians": {
+   "dead_relu_l1": 0.375,
+   "dead_relu_l2": 0.734375,
+   "encoder_constant_units": 0.0,
+   "encoder_saturated_units": 0.0,
+   "raw_heading_abs_median": 0.014323540031909943,
+   "raw_heading_saturated": 0.0,
+   "readout_input_std": 0.1182543973329842
+  },
+  "min_models": 3,
+  "outcome": "none-flagged",
+  "per_model": {
+   "v5:10:augmented-r1": {
+    "encoder_constant": false,
+    "output_saturation": false,
+    "readout_dead": false,
+    "readout_input_constant": false
+   },
+   "v5:11:augmented-4x": {
+    "encoder_constant": false,
+    "output_saturation": false,
+    "readout_dead": false,
+    "readout_input_constant": false
+   },
+   "v5:11:augmented-r1": {
+    "encoder_constant": false,
+    "output_saturation": false,
+    "readout_dead": false,
+    "readout_input_constant": false
+   },
+   "v5:11:augmented-r1-4x": {
+    "encoder_constant": false,
+    "output_saturation": false,
+    "readout_dead": false,
+    "readout_input_constant": false
+   },
+   "v5:11:augmented-v4": {
+    "encoder_constant": false,
+    "output_saturation": false,
+    "readout_dead": false,
+    "readout_input_constant": false
+   },
+   "v5:12:augmented-4x": {
+    "encoder_constant": false,
+    "output_saturation": false,
+    "readout_dead": false,
+    "readout_input_constant": false
+   },
+   "v5:12:augmented-r1": {
+    "encoder_constant": false,
+    "output_saturation": false,
+    "readout_dead": false,
+    "readout_input_constant": false
+   },
+   "v5:12:augmented-r1-4x": {
+    "encoder_constant": false,
+    "output_saturation": false,
+    "readout_dead": false,
+    "readout_input_constant": true
+   },
+   "v5:12:augmented-v4": {
+    "encoder_constant": false,
+    "output_saturation": false,
+    "readout_dead": false,
+    "readout_input_constant": false
+   }
+  }
+ },
+ "healthy_set": [
+  "v5:10:old-corpus",
+  "v5:11:old-corpus",
+  "v5:12:old-corpus"
+ ],
+ "models": {
+  "v5:10:augmented-4x": {
+   "arm": "augmented-4x",
+   "dead_relu_l1": 0.4375,
+   "dead_relu_l2": 0.953125,
+   "encoder_constant_units": 0.125,
+   "encoder_saturated_units": 0.4117647058823529,
+   "heading_ratio": 0.9270534797637435,
+   "raw_heading_abs_median": 0.0650748461484909,
+   "raw_heading_saturated": 0.0,
+   "readout_input_std": 0.041083152304169375,
+   "seed": 10
+  },
+  "v5:10:augmented-r1": {
+   "arm": "augmented-r1",
+   "dead_relu_l1": 0.4765625,
+   "dead_relu_l2": 0.96875,
+   "encoder_constant_units": 0.007352941176470588,
+   "encoder_saturated_units": 0.014705882352941176,
+   "heading_ratio": 0.028988981504222744,
+   "raw_heading_abs_median": 0.0939057357609272,
+   "raw_heading_saturated": 0.0,
+   "readout_input_std": 0.02539744243510054,
+   "seed": 10
+  },
+  "v5:10:augmented-r1-4x": {
+   "arm": "augmented-r1-4x",
+   "dead_relu_l1": 0.4765625,
+   "dead_relu_l2": 0.96875,
+   "encoder_constant_units": 0.4852941176470588,
+   "encoder_saturated_units": 0.6470588235294118,
+   "heading_ratio": 0.6095016513641781,
+   "raw_heading_abs_median": 0.11718051880598068,
+   "raw_heading_saturated": 0.0,
+   "readout_input_std": 0.03726754592743227,
+   "seed": 10
+  },
+  "v5:10:augmented-v4": {
+   "arm": "augmented-v4",
+   "dead_relu_l1": 0.390625,
+   "dead_relu_l2": 0.9375,
+   "encoder_constant_units": 0.0,
+   "encoder_saturated_units": 0.0,
+   "heading_ratio": 0.38690680802205263,
+   "raw_heading_abs_median": 0.09855556860566139,
+   "raw_heading_saturated": 0.0,
+   "readout_input_std": 0.08847995754239235,
+   "seed": 10
+  },
+  "v5:10:old-corpus": {
+   "arm": "old-corpus",
+   "dead_relu_l1": 0.375,
+   "dead_relu_l2": 0.75,
+   "encoder_constant_units": 0.0,
+   "encoder_saturated_units": 0.0,
+   "heading_ratio": 0.7073069843260124,
+   "raw_heading_abs_median": 0.014323540031909943,
+   "raw_heading_saturated": 0.0,
+   "readout_input_std": 0.09296599865001672,
+   "seed": 10
+  },
+  "v5:11:augmented-4x": {
+   "arm": "augmented-4x",
+   "dead_relu_l1": 0.4375,
+   "dead_relu_l2": 0.984375,
+   "encoder_constant_units": 0.22058823529411764,
+   "encoder_saturated_units": 0.3897058823529412,
+   "heading_ratio": 0.006619165230627693,
+   "raw_heading_abs_median": 0.08492828160524368,
+   "raw_heading_saturated": 0.0,
+   "readout_input_std": 0.04153382641293265,
+   "seed": 11
+  },
+  "v5:11:augmented-r1": {
+   "arm": "augmented-r1",
+   "dead_relu_l1": 0.4296875,
+   "dead_relu_l2": 1.0,
+   "encoder_constant_units": 0.0,
+   "encoder_saturated_units": 0.0,
+   "heading_ratio": -0.0,
+   "raw_heading_abs_median": 0.09005912393331528,
+   "raw_heading_saturated": 0.0,
+   "readout_input_std": 0.06356851303711768,
+   "seed": 11
+  },
+  "v5:11:augmented-r1-4x": {
+   "arm": "augmented-r1-4x",
+   "dead_relu_l1": 0.4296875,
+   "dead_relu_l2": 1.0,
+   "encoder_constant_units": 0.0,
+   "encoder_saturated_units": 0.0,
+   "heading_ratio": 4.9579193014597775e-08,
+   "raw_heading_abs_median": 0.09605993330478668,
+   "raw_heading_saturated": 0.0,
+   "readout_input_std": 0.06356851303711768,
+   "seed": 11
+  },
+  "v5:11:augmented-v4": {
+   "arm": "augmented-v4",
+   "dead_relu_l1": 0.4375,
+   "dead_relu_l2": 0.984375,
+   "encoder_constant_units": 0.0,
+   "encoder_saturated_units": 0.0,
+   "heading_ratio": 0.006717889725794574,
+   "raw_heading_abs_median": 0.08672800660133362,
+   "raw_heading_saturated": 0.0,
+   "readout_input_std": 0.0665375372087295,
+   "seed": 11
+  },
+  "v5:11:old-corpus": {
+   "arm": "old-corpus",
+   "dead_relu_l1": 0.375,
+   "dead_relu_l2": 0.734375,
+   "encoder_constant_units": 0.0,
+   "encoder_saturated_units": 0.0,
+   "heading_ratio": 0.6381661900765085,
+   "raw_heading_abs_median": 0.006605532951653004,
+   "raw_heading_saturated": 0.0,
+   "readout_input_std": 0.1182543973329842,
+   "seed": 11
+  },
+  "v5:12:augmented-4x": {
+   "arm": "augmented-4x",
+   "dead_relu_l1": 0.484375,
+   "dead_relu_l2": 1.0,
+   "encoder_constant_units": 0.0,
+   "encoder_saturated_units": 0.007352941176470588,
+   "heading_ratio": -0.0,
+   "raw_heading_abs_median": 0.07906661927700043,
+   "raw_heading_saturated": 0.0,
+   "readout_input_std": 0.04763538085625071,
+   "seed": 12
+  },
+  "v5:12:augmented-r1": {
+   "arm": "augmented-r1",
+   "dead_relu_l1": 0.4921875,
+   "dead_relu_l2": 0.953125,
+   "encoder_constant_units": 0.0,
+   "encoder_saturated_units": 0.0,
+   "heading_ratio": 0.02495149585590046,
+   "raw_heading_abs_median": 0.08914341405034065,
+   "raw_heading_saturated": 0.0,
+   "readout_input_std": 0.033232288883102055,
+   "seed": 12
+  },
+  "v5:12:augmented-r1-4x": {
+   "arm": "augmented-r1-4x",
+   "dead_relu_l1": 0.53125,
+   "dead_relu_l2": 1.0,
+   "encoder_constant_units": 0.04411764705882353,
+   "encoder_saturated_units": 0.08088235294117647,
+   "heading_ratio": 4.9579193014597775e-08,
+   "raw_heading_abs_median": 0.08813297003507614,
+   "raw_heading_saturated": 0.0,
+   "readout_input_std": 0.008798781628238755,
+   "seed": 12
+  },
+  "v5:12:augmented-v4": {
+   "arm": "augmented-v4",
+   "dead_relu_l1": 0.484375,
+   "dead_relu_l2": 0.984375,
+   "encoder_constant_units": 0.0,
+   "encoder_saturated_units": 0.007352941176470588,
+   "heading_ratio": 0.0006687824035728579,
+   "raw_heading_abs_median": 0.06379164010286331,
+   "raw_heading_saturated": 0.0,
+   "readout_input_std": 0.047626264655357575,
+   "seed": 12
+  },
+  "v5:12:old-corpus": {
+   "arm": "old-corpus",
+   "dead_relu_l1": 0.34375,
+   "dead_relu_l2": 0.625,
+   "encoder_constant_units": 0.0,
+   "encoder_saturated_units": 0.0,
+   "heading_ratio": 0.7038272574782012,
+   "raw_heading_abs_median": 0.029190819710493088,
+   "raw_heading_saturated": 0.0,
+   "readout_input_std": 0.13029640529213843,
+   "seed": 12
+  }
+ },
+ "qualification_claims": [],
+ "schema": "m7-navigation-v6-d0-v2",
+ "script_sha256": "26d2c26b44d7c1ad3b0e888a6971a023440c098f574ebbae37356804f1871d83"
+}

@@ -1,0 +1,110 @@
+{
+  "schema": "m7-navigation-protocol-v6",
+  "protocol_id": "m7-navigation-v6-collapse-diagnosis",
+  "status": "frozen-for-D0",
+  "drafted": "2026-12-02",
+  "decision_authority": "Claude under owner delegation of 2026-12-01 ('decide yourself for go and no-go this point onwards')",
+  "follows": "v5 stopped at v5-S1 (no-candidate-passed-G1); v6 is a new study",
+  "lane": "navigation",
+  "ledger": "/home/utkarsh/.local/state/palimpsest/research-ledger.jsonl",
+  "runner": "scripts/run_research_stage.py",
+  "budget": {
+    "lane_cap": 14400,
+    "charged_before_v6": 1776.03648,
+    "remaining": 12623.96352,
+    "worst_through_S2": 8870,
+    "s3_lane_total_ceiling": 5645.0
+  },
+  "time_box": "IST: v6-S1 unit started by 2026-12-06 23:59 else stop; v6-S2 started by 2026-12-08 23:59 else stop; v6-S3 only if it can finish before 2026-12-10 12:00",
+  "stages": [
+    {
+      "stage": "v6-D0",
+      "script": "scripts/diagnose_male_navigation_v6_d0.py",
+      "runtime_max_sec": 300,
+      "worst_case_cpu": 305,
+      "continue_if": "decision.outcome == flagged",
+      "sets": {
+        "collapsed": "recorded G1 heading circular-std ratio < 0.1 (or undefined)",
+        "healthy": "old-corpus models"
+      },
+      "flags": {
+        "output_saturation": "per model: frac rows |pre-tanh heading| > atanh(0.99) >= 0.9",
+        "encoder_constant": "per model: frac encoder units std<1e-3 >= 0.5 and >= 2*median(H)+0.05",
+        "readout_dead": "per model: on layer 1 or 2, dead frac >= 0.9 and >= median(H, same layer)+0.3",
+        "readout_input_constant": "per model: median(H) > 0 and readout-input std <= 0.1*median(H)"
+      },
+      "pins": {
+        "v5_s1_report_sha256": "ba3bd9ed1b1b4453609313f9dbe6bfa9bb79ef45c1186e39e00a54f7e0a84deb",
+        "v5_checkpoints": "v5-S1 report file entries"
+      },
+      "models": "15 distinct v5-S1 checkpoints (v4 S1 checkpoints are tensor-equal to the v5 controls)",
+      "raise_rule": "a mechanism is raised when >= 3 distinct collapsed models carry its per-model flag"
+    },
+    {
+      "stage": "v6-S1",
+      "runtime_max_sec": 4000,
+      "worst_case_cpu": 4005,
+      "controls": [
+        "old-corpus",
+        "augmented-v4"
+      ],
+      "candidate_mapping": {
+        "readout_dead|readout_input_constant|encoder_constant": [
+          "r1-lr1e-4",
+          "r1-clip0.1"
+        ],
+        "output_saturation": [
+          "r1-turnclip",
+          "r1-turndrop"
+        ]
+      },
+      "candidates": {
+        "r1-lr1e-4": "R1 corpus, 1x, Adam lr 1e-4",
+        "r1-clip0.1": "R1 corpus, 1x, gradient-norm cap 0.1",
+        "r1-turnclip": "R1 corpus, 1x, advice heading targets clipped to +-pi/2",
+        "r1-turndrop": "R1 corpus, 1x, advice rows with |heading target| > pi/2 dropped (fragments split)"
+      },
+      "max_candidates": 4,
+      "selection": "v5 G1 and select rules unchanged (positive and negative controls, every seed)"
+    },
+    {
+      "stage": "v6-P",
+      "runtime_max_sec": 120,
+      "worst_case_cpu": 125
+    },
+    {
+      "stage": "v6-S2",
+      "runtime_max_sec": 4430,
+      "worst_case_cpu": 4435,
+      "owners": 24,
+      "gate": "each gated seed >= 3 of 4 goals; all owners normal",
+      "scenes": "new IDs by roster screen (authoritative); exclude 3100-3103, 3110-3113, 3120-3127, 3130-3133, 3160-3163, 3170-3177, 3180-3183, 3190-3197"
+    },
+    {
+      "stage": "v6-S3",
+      "runtime_max_sec": 8750,
+      "worst_case_cpu": 8755,
+      "owners": 48,
+      "gate": "each gated seed >= 6 of 8 goals; all owners normal",
+      "requires": [
+        "v6-S2 pass",
+        "separate GO",
+        "navigation ledger total <= 5645.0"
+      ]
+    }
+  ],
+  "multiplicity": {
+    "v5_candidates": 3,
+    "v6_candidates_max": 4,
+    "selection_data": "training and recorded-dev rows only; no scene used"
+  },
+  "odds": "v4 old-corpus reached 1/2/1 of 4 dev goals; G1 pass does not predict >=3/4; a capability pass is possible but not expected",
+  "thresholds_unchanged": {
+    "development": "3/4 per gated seed",
+    "heldout": "6/8 per gated seed",
+    "relaxation": "none"
+  },
+  "causal_claims": [],
+  "qualification_claims": [],
+  "revision": "2: per-model flags with >=3 distinct models; relative dead-ReLU margin; v4 duplicates dropped; scene exclusions and time box completed (independent review at 27bf2c3, APPROVE WITH CHANGES)"
+}
