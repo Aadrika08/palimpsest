@@ -43,23 +43,22 @@ The paper is merged and belongs to the owner. Do not touch it.
    - The v8 branch `study/navigation-v8` is cut from `study/navigation-v7`. Rebase onto main after both merge.
 
 ## Current state (update after every step)
-- **Canonical branch:** `study/navigation-v10`, in worktree `.worktrees/navigation-v10`. It contains v8 and v9.
-- **v9 is done:** audit confirmed, no candidate passed. Seed pattern: seed 10 passed in 2 of 12 non-control augmented
-  arms; seeds 11 and 12 passed in none.
-- **Memory feasibility:**
-  - The registered v3 chain is weeks of work.
-  - A warm fork would not fix the budget, because ticks dominate (about 50.8k s for the development block).
-  - Feasible instead: one "memory feasibility family". Adapt the pilot-v2 worker (`scripts/memory_decision_pilot.py`)
-    to `make_family_case` (`src/palimpsest/memory_decision_world.py:155`). Run 3 acquisitions + 12 continuations
-    (own, swapped, no-U, sham) = 15 owners, about 1,100 CPU-s, under `run_research_stage.py`.
-  - It gives the first measured memory CPU, plus one-family primary contrasts.
-- **v10 is built.** It decomposes the collapse into init seed vs data-order seed: a 3×3 factorial plus diagonals for
-  13 seeds per corpus, 32 models. Manifest `b6da6dfe…` at HEAD `2fb69dd`. Review running.
+- **Navigation results (v8, v9, v10):** done and audited. They are on `study/navigation-v10` with PR pending.
+  - The key result is v10: collapse is set by the initialisation seed.
+  - Advice-augmented training collapses 12 of 13 seeds (10 of 10 hypothesis-free); the old corpus collapses 0 of 13.
+  - Every interval pair is disjoint.
+  - Navigation lane: 3,076.891 of 14,400.
+- **Memory:** worktree `.worktrees/memory-feasibility`, branch `study/memory-feasibility` from origin/main.
+  - The historical E/U bundles were lost.
+  - memory-M0 regenerates them with the unchanged producer `scripts/acquire_memory_history.py`. Manifest written at
+    `f7a3bc3`; review running.
+  - After M0, decide on M1, the one-family feasibility run. Skip M1 if both fitted U are empty.
 - **Next action:**
-  - Apply the v10 review, then the GO, then run.
-  - Then the audit computes A1–A3, followed by the v10 RESULT.
-  - Then start the memory feasibility family.
-- **Ledger:** navigation 2,565.993 of 14,400; memory 0 of 43,200.
+  1. Push `study/navigation-v10` and open the PR.
+  2. Apply the M0 review, then GO and run.
+  3. Audit M0.
+  4. Decide M1.
+  5. Write the follow-up report draft for v5 to v10 (`docs/reports/navigation-collapse-2026-12.md`).
 
 ## Time boxes (IST)
 - v8-S1 started by 2026-12-04 23:59, otherwise skip v8 (done).
