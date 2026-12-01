@@ -673,3 +673,13 @@ def test_script_imports_and_refuses_under_the_manifest_environment(tmp_path):
         '--phase-root', str(tmp_path/'phase')], cwd=scratch, env=env, capture_output=True, text=True, timeout=120)
     assert refused.returncode == 2 and 'refused' in refused.stderr
     assert not (tmp_path/'phase').exists()
+
+
+def test_refused_job_removes_its_empty_leaf_and_stops(tmp_path, monkeypatch):
+    def broken(*args, **kwargs):
+        raise ValueError('refused job')
+    monkeypatch.setattr(m, 'validate_job', broken)
+    report, launched, _ = run_stub_stage(tmp_path, monkeypatch, scored_plan())
+    assert launched == [] and report['owners'][0]['status'] == 'infrastructure_failure'
+    assert report['status'] == 'infrastructure-stop'
+    assert all(r['status'] == 'unattempted' for r in report['owners'][1:])

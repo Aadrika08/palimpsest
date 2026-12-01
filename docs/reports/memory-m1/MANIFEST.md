@@ -7,7 +7,7 @@
 | --- | --- |
 | Protocol | `docs/plans/memory-m1-feasibility-family-protocol.json` sha256 `b7b8f68e16afb0565c43a528b3bc39b394663105ea5d29aa475b71772a256feb` |
 | Code protocol | `PROTOCOL` in the driver, sha256 `f6cd8624028196596d04bf5f93953de681490f58aa7d5cdb9ba44be83c34bfe2` (scope `feasibility-family-not-v3-development`) |
-| Driver | `scripts/memory_feasibility_family.py` sha256 `4216f09b2d3f416b79f05e7af2fd39fc6396267ffa0d047513f1629e9edb4976` (declared-edit copy) |
+| Driver | `scripts/memory_feasibility_family.py` sha256 `4f6215e945255d3a160ec54e98356c04e0c04e076e9d9b60f86d3f7e6389661c` (declared-edit copy) |
 | Copied from (unchanged) | `scripts/memory_decision_pilot.py` sha256 `586d22eaf2e6271d91c62553f0022d6c0c701939e5415da5fba6d548de1c6d3c` |
 | Helpers (unchanged) | `scripts/verify_memory_transfer.py` `80902c477f40fdceec8019becc4b83e632346f3a0e130678bb77114b5a1790ce`; `scripts/verify_flynn_memory_transfer.py` `a781931b8b4e5706bfb91db2fb31bc810b8cb5d0fa742d39744a967560721c10` |
 | Runner | `scripts/run_research_stage.py` sha256 `a76de323489141165ede9a64797bfb20443b86f3b291f9fb8b24022a0df8ed5a` |

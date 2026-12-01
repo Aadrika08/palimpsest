@@ -877,10 +877,14 @@ def launch_owner(spec, plan, storage, deadline, cgroups, index, *, operation, co
     if not admit_time(_now(), deadline, outer, ADMISSION_MARGIN_SECONDS):
         raise TimeoutError('Remaining stage allocation cannot accommodate owner and margin')
     leaf = cgroups.create(index)
-    job = validate_job(make_job(spec, plan, operation, condition, source, cgroup_leaf=leaf))
-    output = Path(plan['output'])
-    (output/'jobs').mkdir(exist_ok=True)
-    write_control(output/'jobs'/(job['run_id']+'.json'), job, storage)
+    try:
+        job = validate_job(make_job(spec, plan, operation, condition, source, cgroup_leaf=leaf))
+        output = Path(plan['output'])
+        (output/'jobs').mkdir(exist_ok=True)
+        write_control(output/'jobs'/(job['run_id']+'.json'), job, storage)
+    except BaseException:
+        cgroups.collect(leaf)  # No process ever joined; remove the empty leaf before stopping.
+        raise
     environment = {**os.environ, 'PYTHONPATH': str(Path(plan['repo'])/'src')+os.pathsep+plan['repo'],
         'OMP_NUM_THREADS': '1', 'MKL_NUM_THREADS': '1', 'OPENBLAS_NUM_THREADS': '1',
         'NUMEXPR_NUM_THREADS': '1', 'MUJOCO_GL': 'egl', 'CUDA_VISIBLE_DEVICES': '',
