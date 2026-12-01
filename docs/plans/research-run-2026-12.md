@@ -43,22 +43,18 @@ The paper is merged and belongs to the owner. Do not touch it.
    - The v8 branch `study/navigation-v8` is cut from `study/navigation-v7`. Rebase onto main after both merge.
 
 ## Current state (update after every step)
-- **Canonical branch** for the run is now `study/navigation-v9`, in worktree `.worktrees/navigation-v9`. It has
-  study/navigation-v8 merged in.
-- **v8-S1 is done.** 376.8 CPU-s; audit confirmed (`docs/reports/male-v8-s1/RESULT.md`).
-  - Primary not met: `d12-leaky` fails G1.
-  - Secondary not supported.
-  - Finding: every advice dose of 3 sources or more collapses heading under both activations.
-  - No-go for S2.
-- **Census.** Advice heading targets are far wider than the old corpus's: median |target| 1.20 rad vs 0.019, and
-  35% vs 1.5% beyond π/2.
-- **v9 is built** (`scripts/train_male_navigation_v9.py`): it clips the advice heading targets to ±π/2 or ±π/8.
-  - Manifest sha `82bffa43…` at HEAD `49759c1`. That sha must be re-pinned if any pinned file changes.
-  - An independent review is running.
-- **Next action:** apply the v9 review, then the GO, pre-launch checks and a single run. After that, an audit, the
-  RESULT, and the S2 decision.
-- **Ledger:** navigation 2,364.183 of 14,400.
-- **PRs:** #200 and #201 merge automatically on green exact heads (background script).
+- **Canonical branch:** `study/navigation-v9`, in worktree `.worktrees/navigation-v9`.
+- **v9-S1 ran** (201.8 CPU-s) with verdict `no-candidate-passed-G1`.
+  - `clip-pi2` passed on seed 10 only. `clip-pi4` failed every seed. The controls were deterministic.
+  - No-go for S2. The audit and the RESULT are pending; the evidence copies are in `docs/reports/male-v9-s1`, uncommitted.
+- **Pattern across screens.** Seeds 11 and 12 collapse in every intervention tried across v5, v7, v8 and v9 (8
+  candidates). Seed 10 sometimes recovers.
+- **Running now:** the v9 audit, and an Explore agent assessing memory feasibility.
+- **Next action:**
+  - Write the v9 RESULT once the audit is back.
+  - Decide whether the navigation line continues, for example with a cheap diagnostic of when the readout dies during
+    training, or whether to pivot to memory.
+- **Ledger:** navigation 2,565.993 of 14,400.
 
 ## Time boxes (IST)
 - v8-S1 started by 2026-12-04 23:59, otherwise skip v8.
