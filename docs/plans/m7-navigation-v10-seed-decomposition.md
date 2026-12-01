@@ -26,15 +26,38 @@ v10 trains 32 models offline. Every arm uses the v4 clock, a ReLU readout, lr 1e
 
 ## Pre-registered analyses
 
-The independent audit computes these from the report.
+The independent audit computes all of these from the report and the checkpoints.
 
-- **A1. Which seed matters.** On the factorial, take y = log10(ratio + 1e-4).
-  - Compare the range of the three init-row means with the range of the three data-order-column means.
-  - A factor is *dominant* when its range is at least twice the other's. Otherwise the result is *mixed*.
-- **A2. How often it collapses.** "Collapsed" means a ratio below 0.1, or an undefined ratio. Report the collapse rate
-  and the G1 pass rate for the augmented and the old diagonals (13 seeds each), with Clopper–Pearson 95% intervals.
-- **A3. Determinism check.** The six diagonal replays at seeds 10 to 12 must be tensor-equal to v4. If they are not,
-  A1 and A2 are not interpreted.
+**A0 (primary): a binary 3×3 table.** Each cell of the factorial is marked *collapsed* (G1 ratio below 0.1, or
+undefined) or *escaped*. The pattern is then classified as one of:
+
+| Label | Pattern |
+| --- | --- |
+| init-determined | status is constant within every init row, but not across the whole table |
+| order-determined | status is constant within every data-order column, but not across the whole table |
+| uninformative | all nine cells share one status |
+| interaction | anything else, including a single escaping cell |
+
+**A1 (secondary): log-scale decomposition.**
+
+- Take y = log10(max(ratio, 0) + 1e-4), with an undefined ratio counted as 0.
+- Compare the range of the init-row means of y with the range of the data-order-column means.
+- A factor is dominant only if its range is *strictly* more than twice the other's. Anything else is *mixed*,
+  including the case where both ranges are 0.
+- A1 is secondary because differences among collapsed models alone can decide it.
+
+**A2: collapse rates.** Report the collapse rate and the G1 pass rate for the augmented diagonal against the old
+diagonal.
+
+- Rates are computed over seeds 10–22, and, as a secondary free of the seeds that generated the hypothesis, over
+  seeds 13–22 only.
+- Each rate gets an exact Clopper–Pearson 95% interval.
+- Comparisons are descriptive (whether intervals overlap); no named test is used.
+
+**A3: determinism.** The six diagonal replays must be tensor-equal to the matching v4 S1 checkpoints. The JSON
+protocol lists the exact file pairs. If they are not, A0 to A2 are not interpreted.
+
+The trainer prints v5's `screen` verdict, but in v10 that verdict is not a decision.
 
 ## Disclosures
 

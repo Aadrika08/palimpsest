@@ -18,11 +18,13 @@
       "arms": "3x3 factorial init x sched over {10,11,12} on the v4 augmented corpus (diagonal replays v4); augmented diagonal seeds 13..22; old-corpus diagonal seeds 10..22 (10 replays v4); 32 models; v4 clock, lr 1e-3, cap 1, ReLU readout",
       "outcome_per_model": "G1 heading circular-std ratio and correlation (v5 gate_g1, unchanged) on recorded-dev 1008-1011; collapsed := ratio < 0.1 or undefined; readout never-positive fractions",
       "preregistered_analyses": {
-        "A1_decomposition": "on the 3x3 factorial, y = log10(max(ratio, 0) + 1e-4); R_init = range of the three init-row means of y, R_sched = range of the three sched-column means; init-dominant if R_init >= 2 R_sched, sched-dominant if R_sched >= 2 R_init, otherwise mixed",
-        "A2_rates": "collapse rate (ratio < 0.1 or undefined) and G1 pass rate on the augmented diagonal (13 seeds: 10..22) vs the old-corpus diagonal (13 seeds: 10..22), with exact binomial (Clopper-Pearson) 95% intervals",
-        "A3_reproduction": "the 3 augmented and 3 old diagonal models at seeds 10..12 must be tensor-equal to the v4 S1 checkpoints (determinism check); otherwise the stage is reported as not reproducible and A1/A2 are not interpreted"
+        "A0_primary_binary_table": "on the 3x3 factorial, mark each cell collapsed (G1 heading ratio < 0.1 or undefined) or escaped. init-determined: status constant within every init row and not constant overall; sched-determined: constant within every schedule column and not constant overall; uninformative: all 9 cells share one status; interaction: any other pattern (including a single escaping cell)",
+        "A1_secondary_decomposition": "y = log10(max(ratio, 0) + 1e-4) (ratio undefined counts as 0); R_init = range of init-row means of y, R_sched = range of sched-column means; init-dominant if R_init > 2 R_sched, sched-dominant if R_sched > 2 R_init (strict), otherwise mixed (including both ranges 0); secondary because differences among collapsed models alone can decide it",
+        "A2_rates": "collapse rate and G1 pass rate on the augmented diagonal vs the old-corpus diagonal, each over seeds 10..22 (13) and, as the hypothesis-free secondary, over seeds 13..22 only (10), with exact Clopper-Pearson 95% intervals (beta quantiles); comparisons are descriptive (interval overlap), no named test",
+        "A3_reproduction": "v10 checkpoints seed-0-{old-corpus,augmented-v4,aug-i11-s11,aug-i12-s12,old-i11-s11,old-i12-s12}.pt must be tensor-equal to v4 E/male-v4-data/S1/train/seed-{10,10,11,12,11,12}-{old-corpus,augmented,augmented,augmented,old-corpus,old-corpus}.pt; otherwise not reproducible and A0-A2 are not interpreted"
       },
-      "computed_by": "the independent post-run audit, from report.json and the checkpoints"
+      "computed_by": "the independent post-run audit, from report.json and the checkpoints",
+      "stdout_screen_note": "the trainer prints the v5 'screen' verdict; in v10 it is not a decision"
     }
   ],
   "budget": {

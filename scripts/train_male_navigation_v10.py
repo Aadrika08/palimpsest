@@ -143,7 +143,7 @@ def build_data(v4_data, derivation, numpy):
     full = v4_data['augmented']['train']
     corpora = {'d0': old, 'd12': v4_data['augmented'],
                **{f'd{k}': {'train': list(full[:len(old['train']) + k]), 'dev': old['dev'], 'held_out': []} for k in (3, 6)}}
-    del fragments  # R1 slices are built (and checked) only to keep the pinned A0 plumbing exercised; unused in v9
+    del fragments  # R1 slices are built (and checked) only to keep the pinned A0 plumbing exercised; unused in v10
     data = {arm: corpora[CORPUS[arm]] for arm in ARMS}
     for arm, bound in HEADING_CLIP.items():
         data[arm] = clip_advice_heading(data[arm], len(old['train']), bound, numpy)
