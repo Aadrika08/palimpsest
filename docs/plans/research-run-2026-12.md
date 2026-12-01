@@ -43,14 +43,22 @@ The paper is merged and belongs to the owner. Do not touch it.
    - The v8 branch `study/navigation-v8` is cut from `study/navigation-v7`. Rebase onto main after both merge.
 
 ## Current state (update after every step)
-- 2026-12-02 ~01:20 IST: the v8 protocol, trainer (`scripts/train_male_navigation_v8.py`), 7 tests and manifest are
-  committed (HEAD `aaac010`). The protocol is `abde99e2…`, the trainer `aee4c4d1…`, the plan derivation
-  `e3f4763e…` and the manifest `cf96627c…`.
-- An independent review of v8-S1 is running.
-- **Next action:** apply the review, then record Claude's GO in `E/male-v8-s1/go-S1.json`. Run the pre-launch
-  checks (clean tree, ports, plan sha, GO dry check), then run once.
-- Ledger: navigation 1,987.335 of 14,400; memory 0 of 43,200; puck 173.2 of 18,000.
-- Open GOs: none. PRs #200 and #201 are waiting on CI; a background script merges them on green exact heads.
+- **Canonical branch** for the run is now `study/navigation-v9`, in worktree `.worktrees/navigation-v9`. It has
+  study/navigation-v8 merged in.
+- **v8-S1 is done.** 376.8 CPU-s; audit confirmed (`docs/reports/male-v8-s1/RESULT.md`).
+  - Primary not met: `d12-leaky` fails G1.
+  - Secondary not supported.
+  - Finding: every advice dose of 3 sources or more collapses heading under both activations.
+  - No-go for S2.
+- **Census.** Advice heading targets are far wider than the old corpus's: median |target| 1.20 rad vs 0.019, and
+  35% vs 1.5% beyond π/2.
+- **v9 is built** (`scripts/train_male_navigation_v9.py`): it clips the advice heading targets to ±π/2 or ±π/8.
+  - Manifest sha `82bffa43…` at HEAD `49759c1`. That sha must be re-pinned if any pinned file changes.
+  - An independent review is running.
+- **Next action:** apply the v9 review, then the GO, pre-launch checks and a single run. After that, an audit, the
+  RESULT, and the S2 decision.
+- **Ledger:** navigation 2,364.183 of 14,400.
+- **PRs:** #200 and #201 merge automatically on green exact heads (background script).
 
 ## Time boxes (IST)
 - v8-S1 started by 2026-12-04 23:59, otherwise skip v8.
