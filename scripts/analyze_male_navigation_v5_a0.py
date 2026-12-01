@@ -11,6 +11,9 @@ No training, no simulator, no causal claim. A0 answers three narrow questions an
   whether its turn still tracks the goal bearing. The S2 per-seed means were known before this script
   was frozen; nothing here is gated on them.
 * Pin: ``r1_fragments``, maximal runs of planner-labelled rows per advice source, consumed by v5-S1.
+* G1 calibration gate: the v5-S1 collapse detector G1 (frozen in ``train_male_navigation_v5.gate_g1``
+  before this runs) is applied to the six retained v4 S1 checkpoints on recorded-dev 1008-1011. It is
+  usable only if v4's old-corpus arm passes and v4's augmented arm fails on every seed.
 
 Which fix (if any) rescues the augmented arm is decided by the v5-S1 screen, not here.
 
@@ -116,11 +119,58 @@ def label_metrics(old_targets, advice):
     }
 
 
-def units_gate(m):
-    """The only A0 gate: one shared, bounded target space."""
+def units_gate(m, calibration=None):
+    """A0 gates: one shared, bounded target space; then G1 separates v4's arms on every seed."""
     ok = (m['old_unclassified_rows'] == 0 and m['advice_unclassified_rows'] == 0 and
           m['turn_abs_max']['old'] <= math.pi + 1e-6 and m['turn_abs_max']['advice'] <= math.pi + 1e-6)
-    return {'outcome': 'proceed-to-S1-screen' if ok else 'b-target-space-mismatch', 'units_consistent': bool(ok)}
+    calibrated = bool(calibration and calibration['calibrated'])
+    outcome = ('b-target-space-mismatch' if not ok else
+               'g1-uncalibrated-stop' if not calibrated else 'proceed-to-S1-screen')
+    return {'outcome': outcome, 'units_consistent': bool(ok), 'g1_calibrated': calibrated}
+
+
+def calibration_verdict(results):
+    """results: {(seed, arm): gate_g1 dict}. Usable only if old passes and augmented fails on every seed."""
+    old = all(results[s, 'old-corpus']['passed'] for s in SEEDS)
+    aug = all(not results[s, 'augmented']['passed'] for s in SEEDS)
+    return {'old_corpus_passed_every_seed': old, 'augmented_failed_every_seed': aug, 'calibrated': old and aug,
+            'models': {f'{s}:{a}': results[s, a] for s, a in sorted(results)}}
+
+
+def calibrate_g1(root, hist, manifest):
+    """Apply the frozen G1 to the six pinned v4 S1 checkpoints on recorded-dev (eval mode, no training)."""
+    import io
+    import types
+    import torch
+    repo = Path(__file__).resolve().parents[1]
+    sys.path[:0] = [str(repo / 'scripts')]
+    import train_male_navigation_v4 as v4
+    import train_male_navigation_v5 as v5
+    from palimpsest import male_model, male_navigation_research_v4 as v4bind
+    torch.set_num_threads(1)
+    torch.use_deterministic_algorithms(True)
+    dev = []
+    for i, src in enumerate(manifest['arms']['old']['dev'], start=len(manifest['arms']['old']['train'])):
+        f, t = hist[f'source{i:03d}_features'], hist[f'source{i:03d}_targets']
+        if len(t) != src['ticks'] or fts(f, t) != src['feature_target_sha256']:
+            raise SystemExit(f'dev source {i} differs from its manifest hash')
+        dev.append({'features': np.ascontiguousarray(f), 'targets': np.ascontiguousarray(t)})
+    targets = np.concatenate([ep['targets'] for ep in dev])
+    args = types.SimpleNamespace(graph=repo / 'data/assets/flynn/male-reduced-v1/source-graph.json',
+                                 graph_manifest=repo / 'data/manifests/malecns-reduced-neighborhood-v1.json',
+                                 cell_source=repo / 'upstream/fly-gym/models/connectome_rnn_model.py')
+    graph, _ = v4.Hooks(args).admit_model_inputs(v4.protocol())
+    results = {}
+    for (seed, arm), digest in v4bind.CHECKPOINT_SHA256.items():
+        raw = (root / 'male-v4-data/S1/train' / f'seed-{seed}-{arm}.pt').read_bytes()
+        if hashlib.sha256(raw).hexdigest() != digest:
+            raise SystemExit(f'v4 checkpoint {seed}/{arm} differs from its pin')
+        state = torch.load(io.BytesIO(raw), map_location='cpu', weights_only=True)['state_dict']
+        model = male_model.make_model(graph, args.cell_source, seed)
+        model.load_state_dict(state)
+        outputs = np.concatenate(v5.predict(model, dev, torch))
+        results[seed, arm] = v5.gate_g1(outputs, targets, np)
+    return calibration_verdict(results)
 
 
 def collapse_summary(actions, bearings):
@@ -176,12 +226,15 @@ def load(evidence_root):
             name = f'dev-{scene}-seed-{seed}-augmented'
             runs = [p for p in (s2 / name).iterdir() if (p / 'recording').is_dir()]
             rows = list(records.iter_ticks(runs[0] / 'recording')) if len(runs) == 1 else []
-            if len(runs) != 1 or len(rows) != cases[name]['ticks']:
+            if len(runs) != 1 or runs[0].name != Path(cases[name]['run']).name or len(rows) != cases[name]['ticks']:
                 raise SystemExit(f'{name}: recording differs from the pinned S2 report')
+            for item in cases[name]['files']:  # every recorded file the pinned report names
+                if _sha(runs[0] / item['path']) != item['sha256']:
+                    raise SystemExit(f'{name}: {item["path"]} differs from the pinned S2 report')
             acts += [np.asarray(r['action'], np.float64) for r in rows]
             bears += [math.atan2(float(r['sensors'][3]), float(r['sensors'][2])) for r in rows]
         collapsed[str(seed)] = collapse_summary(acts, bears)
-    return np.concatenate(old_targets), advice, collapsed
+    return np.concatenate(old_targets), advice, collapsed, calibrate_g1(root, hist, manifest)
 
 
 def main(argv=None):
@@ -191,10 +244,11 @@ def main(argv=None):
     args = parser.parse_args(argv)
     head = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=Path(__file__).resolve().parents[1],
                           capture_output=True, text=True).stdout.strip()
-    old_targets, advice, collapsed = load(args.evidence_root)
+    old_targets, advice, collapsed, calibration = load(args.evidence_root)
     metrics = label_metrics(old_targets, advice)
-    report = {'schema': 'm7-navigation-v5-a0-v2', 'script_sha256': _sha(__file__), 'git_head': head,
-              'metrics': metrics, 'v4_s2_augmented_collapse': collapsed, 'decision': units_gate(metrics),
+    report = {'schema': 'm7-navigation-v5-a0-v3', 'script_sha256': _sha(__file__), 'git_head': head,
+              'metrics': metrics, 'v4_s2_augmented_collapse': collapsed, 'g1_calibration_on_v4_checkpoints': calibration,
+              'decision': units_gate(metrics, calibration),
               'causal_claims': [], 'qualification_claims': [],
               'r1_fragments': [{'run_id': x['run_id'], 'feature_target_sha256': x['feature_target_sha256'],
                                 'rows': int(len(x['targets'])), 'fragments': r1_fragments(x['targets'])} for x in advice]}

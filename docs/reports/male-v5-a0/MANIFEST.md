@@ -2,13 +2,14 @@
 
 | Item | Value |
 | --- | --- |
-| Protocol | `docs/plans/m7-navigation-v5-mode-consistent-advice-protocol.json` sha256 `9c219f903c5ff5fbfce33796a787fbf28913b545404ac39342be40249881952d` |
-| Script | `scripts/analyze_male_navigation_v5_a0.py` sha256 `1e180685e949a552e7cf951d060f8e12863ebe22cc5feb5e8d0af6fb26781cbd` |
+| Protocol | `docs/plans/m7-navigation-v5-mode-consistent-advice-protocol.json` sha256 `6b054d13162c32a1ff7624e48081398f79e21ca3e8111061cff882805222529a` |
+| Script | `scripts/analyze_male_navigation_v5_a0.py` sha256 `b920a9047df91661eee3d8c8e0e0fec04bbf50502a71831d8305618fab0fba7e` |
+| G1 (frozen, imported) | `scripts/train_male_navigation_v5.py` sha256 `36446f77874ee1fa26dd2b89c9021cbadc1b5f2316cb1521f389ce7be1918691` (`gate_g1`, `predict`) |
 | Runner | `scripts/run_research_stage.py` sha256 `a76de323489141165ede9a64797bfb20443b86f3b291f9fb8b24022a0df8ed5a` |
 | Lane / stage | navigation / `v5-A0`, k = 1, RuntimeMaxSec 300, worst case 305 CPU-s |
 | Ledger | `/home/utkarsh/.local/state/palimpsest/research-ledger.jsonl` (navigation charged before: 1,250.835227) |
 | Scientific attempt | yes (one attempt; no retry) |
-| Simulator / training | none |
+| Simulator / training | none (eval-mode forward passes of six retained v4 checkpoints on 1,228 recorded-dev rows) |
 
 ## Roots
 
@@ -27,14 +28,20 @@
   `feature_target_sha256`.
 - the v4 S2 `report.json` (sha256 pinned, `c96534b7…`) and its 12 augmented recordings. Each recording's tick count must equal the report's, and only the `action` and `sensors` fields are read.
 
+- the six v4 S1 checkpoints `E/male-v4-data/S1/train/seed-{10,11,12}-{old-corpus,augmented}.pt`, each checked against
+  `male_navigation_research_v4.CHECKPOINT_SHA256`; recorded-dev sources 1008–1011 from `historical-arrays.npz`, each
+  hashed against the manifest; model inputs via v4's pinned `admit_model_inputs` (graph, extraction manifest, cell `707cba79…`;
+  `upstream/fly-gym` initialised at `8d96459` in `CUR`).
+
 Any mismatch makes the script exit non-zero before it writes a report. That counts as an operational failure.
 
-## Decision (frozen in the script: `units_gate`)
+## Decision (frozen in the script: `units_gate`, `calibration_verdict`)
 
 | Outcome | Meaning and next step |
 | --- | --- |
-| `proceed-to-S1-screen` | every old and advice label is planner- or recovery-valued and \|turn\| ≤ π; prepare v5-S1 |
+| `proceed-to-S1-screen` | every label is planner- or recovery-valued with \|turn\| ≤ π, **and** G1 passes v4 old-corpus and fails v4 augmented on every seed; prepare v5-S1 |
 | `b-target-space-mismatch` | stop; fixing the targets is a new owner decision |
+| `g1-uncalibrated-stop` | stop; the open-loop collapse detector does not separate v4's arms, so the screen cannot be run as designed |
 
 Everything else in the report is descriptive (`causal_claims: []`). The v4 S2 per-seed action means were
 known before this script was frozen. The report also records `script_sha256` and `git_head`; the owner checks
@@ -44,7 +51,7 @@ these against the GO record by hand, because the runner only checks lane, stage 
 
 ```json
 {"decision": "GO", "lane": "navigation", "stage": "v5-A0",
- "protocol_sha256": "9c219f903c5ff5fbfce33796a787fbf28913b545404ac39342be40249881952d",
+ "protocol_sha256": "6b054d13162c32a1ff7624e48081398f79e21ca3e8111061cff882805222529a",
  "manifest_sha256": "<sha256 of this file>", "current_tree_head": "<CUR HEAD>",
  "scientific_attempt": true, "granted_by": "<owner>", "granted_at": "<date>"}
 ```
@@ -58,7 +65,7 @@ these against the GO record by hand, because the runner only checks lane, stage 
   --go-record /home/utkarsh/Work/shraddha/palimpsest-authored-test-evidence/male-v5-a0/go-A0.json \
   --receipt-dir /home/utkarsh/Work/shraddha/palimpsest-authored-test-evidence/male-v5-a0/receipt \
   -- \
-  /usr/bin/env -i PATH=/usr/bin:/bin HOME=/home/utkarsh LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  /usr/bin/env -i PATH=/usr/bin:/bin HOME=/home/utkarsh LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
   /home/utkarsh/Work/shraddha/palimpsest/.venv/bin/python -B /home/utkarsh/Work/shraddha/palimpsest/.worktrees/navigation-v5/scripts/analyze_male_navigation_v5_a0.py \
   --evidence-root /home/utkarsh/Work/shraddha/palimpsest-authored-test-evidence \
   --output /home/utkarsh/Work/shraddha/palimpsest-authored-test-evidence/male-v5-a0/report.json

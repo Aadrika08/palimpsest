@@ -50,9 +50,11 @@ def test_select_rules():
     assert v5.select(base + _m('augmented-r1', [1, 0, 1]) + _m('augmented-4x', [1, 1, 1]) + _m('augmented-r1-4x', [1, 1, 1]))['selected_arm'] == 'augmented-4x'
     none = v5.select(base + _m('augmented-r1', [0, 1, 1]) + _m('augmented-4x', [0, 0, 0]) + _m('augmented-r1-4x', [1, 1, 0]))
     assert none['verdict'] == 'no-candidate-passed-G1' and none['selected_arm'] is None
-    void = v5.select(_m('old-corpus', [1, 1, 1]) + _m('augmented-v4', [0, 1, 0]) + _m('augmented-r1', [1, 1, 1]) +
-                     _m('augmented-4x', [1, 1, 1]) + _m('augmented-r1-4x', [1, 1, 1]))
+    rest = _m('augmented-r1', [1, 1, 1]) + _m('augmented-4x', [1, 1, 1]) + _m('augmented-r1-4x', [1, 1, 1])
+    void = v5.select(_m('old-corpus', [1, 1, 1]) + _m('augmented-v4', [0, 1, 0]) + rest)
     assert void['verdict'] == 'void-control-passed-G1' and void['selected_arm'] is None
+    void = v5.select(_m('old-corpus', [1, 0, 1]) + _m('augmented-v4', [0, 0, 0]) + rest)
+    assert void['verdict'] == 'void-old-corpus-failed-G1' and void['selected_arm'] is None
 
 
 @needs_manifest
@@ -86,16 +88,21 @@ def test_build_data_slices_and_refuses_recovery_rows():
         v5.build_data(v4_data, bad, np)
 
 
-def test_gate_g1():
+def test_gate_g1_heading_only_constant_velocity_targets():
     rng = np.random.default_rng(0)
-    tgt = np.stack([rng.choice([0.7, -0.35], 500), rng.uniform(-1, 1, 500)], 1)
-    good = tgt + rng.normal(0, 0.05, tgt.shape)
-    assert v5.gate_g1(good, tgt, np)['passed']
-    collapsed = np.tile([0.5, 0.0], (500, 1)) + rng.normal(0, 0.01, (500, 2))
+    tgt = np.stack([np.full(500, 0.7, np.float32), rng.uniform(-1, 1, 500)], 1)  # real dev: forward always 0.7
+    good = np.stack([np.full(500, 0.69), tgt[:, 1] + rng.normal(0, 0.05, 500)], 1)
+    res = v5.gate_g1(good, tgt, np)
+    assert res['passed'] and res['correlation_velocity'] is None and res['velocity_target_std'] == 0.0
+    collapsed = np.tile([0.5, -0.27], (500, 1)) + rng.normal(0, 0.001, (500, 2))
     res = v5.gate_g1(collapsed, tgt, np)
-    assert not res['passed'] and res['velocity_std_ratio'] < 0.1
+    assert not res['passed'] and res['heading_circular_std_ratio'] < 0.1
+    exact_constant = np.tile([0.5, -0.27], (500, 1))
+    res = v5.gate_g1(exact_constant, tgt, np)
+    assert not res['passed'] and res['correlation_heading'] is None
     anti = np.stack([tgt[:, 0], -tgt[:, 1]], 1)
     assert not v5.gate_g1(anti, tgt, np)['passed']  # negative heading correlation fails
+    json.dumps(res, allow_nan=False)
 
 
 def test_circular_std_matches_linear_for_small_spread():
@@ -140,7 +147,8 @@ def test_end_to_end_synthetic_screen(tmp_path, monkeypatch):
         assert all(m['status'] == 'completed' for m in report['models'])
         updates = {m['arm']: m['optimizer_updates'] for m in report['models']}
         assert updates['augmented-4x'] == 4 * 1440 and updates['old-corpus'] == 1440
-        assert report['screen']['verdict'] in ('selected', 'no-candidate-passed-G1', 'void-control-passed-G1')
+        assert report['screen']['verdict'] in ('selected', 'no-candidate-passed-G1', 'void-control-passed-G1', 'void-old-corpus-failed-G1')
+        assert (out / 'publication.json').exists() and json.loads((out / 'publication.json').read_text())['report_sha256'] == hashlib.sha256((out / 'report.json').read_bytes()).hexdigest()
         assert not (out / 'failure.json').exists() and (out / 'publication.json').exists()
         assert len(list(out.glob('seed-*.pt'))) == 15
     finally:

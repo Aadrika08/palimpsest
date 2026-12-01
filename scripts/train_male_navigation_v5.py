@@ -46,7 +46,8 @@ CONTROL, CANDIDATES = 'augmented-v4', ('augmented-r1', 'augmented-4x', 'augmente
 SCALE = {'old-corpus': 1, 'augmented-v4': 1, 'augmented-r1': 1, 'augmented-4x': 4, 'augmented-r1-4x': 4}
 CORPUS = {'old-corpus': 'old', 'augmented-v4': 'v4', 'augmented-r1': 'r1', 'augmented-4x': 'v4', 'augmented-r1-4x': 'r1'}
 PLANNER_FORWARD = 0.7
-G1 = {'velocity_std_ratio_min': 0.5, 'heading_std_ratio_min': 0.5, 'correlation_min_exclusive': 0.0}
+# Heading only: every recorded-dev teacher target has forward exactly 0.7 (no contacts), so velocity spread is undefined.
+G1 = {'heading_circular_std_ratio_min': 0.5, 'heading_correlation_min_exclusive': 0.0}
 SOURCES = v4.SOURCES + (PROTOCOL_PATH, 'scripts/train_male_navigation_v5.py')
 Refusal = v4.Refusal
 
@@ -161,16 +162,27 @@ def circular_std(angles, numpy):
     return math.sqrt(-2.0 * math.log(max(r, 1e-12)))
 
 
+def _corr(a, b, numpy):
+    if len(a) < 3 or not numpy.std(a) > 0 or not numpy.std(b) > 0:
+        return None
+    value = float(numpy.corrcoef(a, b)[0, 1])
+    return value if math.isfinite(value) else None
+
+
 def gate_g1(outputs, targets, numpy):
-    """Pure: G1 metrics and verdict for one model on recorded-dev rows."""
+    """Pure: G1 metrics and verdict for one model on recorded-dev rows. Gated on heading only;
+    velocity is reported (None where undefined). Every value is finite or None."""
     out, tgt = numpy.asarray(outputs, numpy.float64), numpy.asarray(targets, numpy.float64)
-    v_ratio = float(out[:, 0].std() / tgt[:, 0].std()) if tgt[:, 0].std() > 0 else 0.0
-    h_ratio = circular_std(out[:, 1], numpy) / max(circular_std(tgt[:, 1], numpy), 1e-12)
-    corr = [float(numpy.corrcoef(out[:, i], tgt[:, i])[0, 1]) if out[:, i].std() > 0 else 0.0 for i in (0, 1)]
-    passed = (v_ratio >= G1['velocity_std_ratio_min'] and h_ratio >= G1['heading_std_ratio_min'] and
-              all(c > G1['correlation_min_exclusive'] for c in corr))
-    return {'velocity_std_ratio': v_ratio, 'heading_circular_std_ratio': h_ratio,
-            'correlation_velocity': corr[0], 'correlation_heading': corr[1], 'passed': bool(passed)}
+    target_h = circular_std(tgt[:, 1], numpy)
+    h_ratio = circular_std(out[:, 1], numpy) / target_h if target_h > 0 else None
+    h_corr = _corr(out[:, 1], tgt[:, 1], numpy)
+    passed = (h_ratio is not None and h_ratio >= G1['heading_circular_std_ratio_min'] and
+              h_corr is not None and h_corr > G1['heading_correlation_min_exclusive'])
+    v_std = float(tgt[:, 0].std())
+    return {'heading_circular_std_ratio': h_ratio, 'correlation_heading': h_corr,
+            'velocity_output_std': float(out[:, 0].std()), 'velocity_target_std': v_std,
+            'velocity_mae': float(numpy.abs(out[:, 0] - tgt[:, 0]).mean()),
+            'correlation_velocity': _corr(out[:, 0], tgt[:, 0], numpy), 'passed': bool(passed)}
 
 
 # --------------------------------------------------------------------------- run
@@ -192,21 +204,27 @@ def select(models):
     """Pure screen verdict from per-model G1 results."""
     passed = {arm: all(m['gate_G1']['passed'] for m in models if m['arm'] == arm) for arm in ARMS}
     control_failed_every_seed = all(not m['gate_G1']['passed'] for m in models if m['arm'] == CONTROL)
-    selected = next((arm for arm in CANDIDATES if passed[arm]), None) if control_failed_every_seed else None
-    if not control_failed_every_seed:
+    positive_control = passed['old-corpus']
+    valid = control_failed_every_seed and positive_control
+    selected = next((arm for arm in CANDIDATES if passed[arm]), None) if valid else None
+    if not positive_control:
+        verdict = 'void-old-corpus-failed-G1'
+    elif not control_failed_every_seed:
         verdict = 'void-control-passed-G1'
     elif selected is None:
         verdict = 'no-candidate-passed-G1'
     else:
         verdict = 'selected'
     return {'verdict': verdict, 'selected_arm': selected, 'passed_every_seed': passed,
-            'control_failed_every_seed': control_failed_every_seed, 'order': list(CANDIDATES), 'rule': G1}
+            'control_failed_every_seed': control_failed_every_seed, 'old_corpus_passed_every_seed': positive_control, 'order': list(CANDIDATES), 'rule': G1}
 
 
 
 def check_go(path, protocol_sha, a0_sha, pin_sha, derivation_sha):
-    raw = Path(path).read_bytes()
+    raw = v4.artifacts._read(path, 64 * 1024)
     value = json.loads(raw)
+    if not isinstance(value, dict):
+        raise Refusal('GO record must be an object')
     expected = {'decision': 'GO', 'lane': LANE, 'stage': STAGE, 'protocol_sha256': protocol_sha,
                 'a0_report_sha256': a0_sha, 'corpus_pin_sha256': pin_sha, 'schedule_derivation_sha256': derivation_sha}
     if any(value.get(k) != v for k, v in expected.items()):
@@ -223,6 +241,7 @@ def train(args, hooks, study, record, pin_sha, derivation, go_sha, a0_sha):
     before = source_identity()
     hooks.runtime(study)
     output.mkdir()
+    v4._fsync_directory(output.parent)
     report = {'id': REPORT_ID, 'status': 'running-navigation-v5-training', 'training_completed': False,
               'protocol_sha256': protocol_sha256(), 'v4_study_protocol_sha256': v4.PROTOCOL_SHA256,
               'go_sha256': go_sha, 'a0_report_sha256': a0_sha, 'corpus_pin_sha256': pin_sha,
@@ -231,6 +250,8 @@ def train(args, hooks, study, record, pin_sha, derivation, go_sha, a0_sha):
               'files': [], 'held_out_status': 'locked_unopened', 'qualification_claims': []}
 
     def write(name, payload, maximum=v4.MAX_FILE):
+        if sum(p.stat().st_size for p in output.iterdir() if p.is_file()) + len(payload) > v4.OUTPUT_BYTES:
+            raise ValueError('v5-S1 output cap exceeded')
         item = v4.write_exclusive(output / name, payload, maximum)
         report['files'].append(item)
         return item
@@ -271,13 +292,22 @@ def train(args, hooks, study, record, pin_sha, derivation, go_sha, a0_sha):
                   'recovery': data['old-corpus']['train'][budget.OLD_TEACHER_SOURCES:],
                   'advice_v4': data['augmented-v4']['train'][len(data['old-corpus']['train']):],
                   'advice_r1': data['augmented-r1']['train'][len(data['old-corpus']['train']):]}
+        roster = None
         for position, (seed, arm) in enumerate(planned_models()):
             active = position
             schedule = derivation['schedules'][seed, arm]
             settings = run_protocol['training'][f'{seed}:{arm}']
             state, result = v4.fit_terminal(hooks, graph, data[arm], schedule, settings, torch_module,
                                             derivation['document']['dev_rows'], check)
-            result.pop('trainable_names')
+            names = result.pop('trainable_names')
+            if (result['optimizer_updates'], result['real_row_presentations']) != \
+                    (settings['optimizer_updates'], settings['real_row_presentations']):
+                raise ValueError('Completed model differs from its declared budget')
+            if roster is not None and names != roster:
+                raise ValueError('Trainable parameter roster differs between models')
+            roster = names
+            if source_identity() != before:
+                raise ValueError('v5-S1 source changed during training')
             model = hooks.make_model(graph, seed)
             model.load_state_dict(state)
             outputs = numpy.concatenate(predict(model, data[arm]['dev'], torch_module))
@@ -299,11 +329,18 @@ def train(args, hooks, study, record, pin_sha, derivation, go_sha, a0_sha):
         report.update(status='completed-navigation-v5-training', training_completed=True,
                       screen=select(report['models']),
                       wall_seconds_before_publication=time.monotonic() - started)
+        if (output / 'failure.json').exists() or (output / 'report.json').exists():
+            raise FileExistsError('Fresh failure-free v5-S1 publication paths required')
+        if [(m['seed'], m['arm'], m['status']) for m in report['models']] != [(s, a, 'completed') for s, a in planned_models()]:
+            raise ValueError('Only a complete fifteen-model report is publishable')
         payload = male_model.canonical(report)
-        v4.write_exclusive(output / 'report.json', payload, v4.MAX_JSON)
-        v4.write_exclusive(output / 'publication.json', male_model.canonical(
-            {'id': PUBLICATION_ID, 'status': 'durably-published', 'report_sha256': v4.sha256_bytes(payload),
-             'qualification_claims': []}), v4.MAX_JSON)
+        v4.write_exclusive(output / 'report.pending', payload, v4.MAX_JSON)
+        os.replace(output / 'report.pending', output / 'report.json')
+        v4._fsync_directory(output)
+        report['receipt'] = receipt = {'id': PUBLICATION_ID, 'status': 'durably-published', 'protocol_sha256': protocol_sha256(),
+                                       'report_sha256': v4.sha256_bytes(payload), 'report_size_bytes': len(payload),
+                                       'qualification_claims': []}
+        v4.write_exclusive(output / 'publication.json', male_model.canonical(receipt), v4.MAX_JSON)
         return report
     except BaseException as error:
         if active is not None:

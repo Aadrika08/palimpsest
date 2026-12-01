@@ -41,10 +41,11 @@
       "runtime_max_sec": 300,
       "worst_case_cpu": 305,
       "continue_if": "decision.outcome == proceed-to-S1-screen",
-      "decision_function": "units_gate",
+      "decision_function": "units_gate(metrics, calibration)",
       "thresholds": {
         "every_label_planner_or_recovery": true,
-        "turn_abs_max": "pi"
+        "turn_abs_max": "pi",
+        "g1_calibration": "v4 old-corpus passes G1 and v4 augmented fails G1 on every seed (G1 frozen in train_male_navigation_v5.gate_g1 before A0 runs)"
       },
       "reported_only": [
         "recovery fractions advice vs old",
@@ -53,9 +54,15 @@
         "v4 S2 collapse summary (means known before freezing)"
       ],
       "pins": {
-        "v4_s2_report_sha256": "c96534b7657630d8babea1d89a827009611009fca277d0b3a937111a335feae3"
+        "v4_s2_report_sha256": "c96534b7657630d8babea1d89a827009611009fca277d0b3a937111a335feae3",
+        "v4_s1_checkpoints": "male_navigation_research_v4.CHECKPOINT_SHA256",
+        "v4_s2_files": "every file sha256 listed per case in the pinned S2 report"
       },
-      "causal_claims": "none"
+      "causal_claims": "none",
+      "stop_outcomes": [
+        "b-target-space-mismatch",
+        "g1-uncalibrated-stop"
+      ]
     },
     {
       "stage": "v5-S1",
@@ -74,12 +81,12 @@
         "gradient_cap": 1
       },
       "gate_G1": {
-        "split": "recorded-dev 1008-1011",
-        "velocity_std_ratio_min": 0.5,
-        "reference": "teacher-target std on the same rows",
-        "per_channel_correlation": "> 0",
+        "split": "recorded-dev 1008-1011 (teacher rows; forward target constant 0.7)",
+        "heading_circular_std_ratio_min": 0.5,
+        "heading_correlation": "> 0 (finite)",
+        "velocity": "reported only",
         "every_seed": true,
-        "heading_circular_std_ratio_min": 0.5
+        "open_loop": "G1 is an open-loop proxy; v5-S2 closed-loop goals are the only capability test"
       },
       "script": "scripts/train_male_navigation_v5.py",
       "arms": {
@@ -95,7 +102,7 @@
           "augmented-4x",
           "augmented-r1-4x"
         ],
-        "rule": "first candidate passing G1 on every seed; stop if none or if the control passes"
+        "rule": "first candidate passing G1 on every seed; void if old-corpus fails on any seed or augmented-v4 passes on any seed"
       },
       "expected_cpu": 1000
     },
@@ -158,5 +165,5 @@
     "relaxation": "none"
   },
   "qualification_claims": [],
-  "revision": "2: A0 descriptive (units gate only); v5-S1 is a five-arm fix screen selected by G1 (independent review of A0 at 18f4273, APPROVE WITH CHANGES)"
+  "revision": "3: G1 gated on heading only (recorded-dev forward targets are constant 0.7); A0 calibrates G1 on the six v4 S1 checkpoints (old must pass, augmented must fail, every seed) before S1; S1 adds a positive control; v4 trainer safety checks restored (independent re-review at 8c4ab07, APPROVE WITH CHANGES)"
 }

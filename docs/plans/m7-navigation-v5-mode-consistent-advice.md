@@ -53,7 +53,7 @@ The first fault, refusal or kill is an operational failure. It ends v5 and leave
 
 | Stage | Content | Kill / worst CPU-s | Continue only if |
 | --- | --- | --- | --- |
-| v5-A0 | `scripts/analyze_male_navigation_v5_a0.py`. A descriptive label census plus the R1 fragment pin; no training, no simulator. | 300 / 305 | units gate: every label is planner or recovery valued and \|turn\| ≤ π |
+| v5-A0 | `scripts/analyze_male_navigation_v5_a0.py`. A descriptive label census, the R1 fragment pin, and G1 calibration on the six v4 checkpoints (eval only); no training, no simulator. | 300 / 305 | units gate, then G1 calibration |
 | v5-S1 | `scripts/train_male_navigation_v5.py`. A five-arm screen × seeds 10/11/12 on the v4 clock and remainder domain (details below). | 4,000 / 4,005 | the screen selects an arm |
 | v5-P6 | Probe of the v5 binding (S1 shas hard-coded) plus one `engine.py` allow-list line, under v4 Amendment 2's invariants. | 120 / 125 | the probe passes |
 | v5-S2 | Fresh development scenes **3180–3183**, 24 owners: the old arm (reference) and the selected arm (gated). | 4,430 / 4,435 | **≥ 3/4 goals per selected-arm seed** |
@@ -72,17 +72,27 @@ The five v5-S1 arms are:
 R1 fragments are the maximal runs of planner-labelled advice rows pinned by A0. Each is its own source,
 and the hidden state resets at its start.
 
-**G1 (per model, recorded-dev 1008–1011, teacher rows only).** A model passes when all three hold:
+**G1 (per model, recorded-dev 1008–1011, teacher rows only).** G1 gates on heading only. Every
+recorded-dev teacher target has forward exactly 0.7, because those runs had no contacts, so a velocity
+spread check is undefined there. A model passes G1 when both hold:
 
-- velocity std ≥ 0.5 × the target velocity std;
-- heading circular std ≥ 0.5 × the target heading circular std;
-- correlation with the targets is > 0 on each channel.
+- its heading circular std is ≥ 0.5 × the target's;
+- its correlation with the target heading is > 0 and finite.
+
+Velocity MAE and spread are reported only. G1 is an open-loop proxy: the closed-loop goals in v5-S2 are
+the only capability test.
+
+**G1 calibration in A0.** Before S1 runs, A0 applies the frozen G1 to the six retained v4 S1 checkpoints.
+G1 is usable only if v4's old-corpus arm passes and v4's augmented arm fails on every seed. If it does
+not, v5 stops (`g1-uncalibrated-stop`), because G1 would not detect the collapse it exists to catch.
 
 **Screen rule (`select`).**
 
-- The control must fail G1 on every seed. Otherwise the screen is void and v5 stops.
-- The selected arm is the first of `augmented-r1`, `augmented-4x`, `augmented-r1-4x` that passes G1 on
-  every seed.
+- The screen is void if `old-corpus` fails G1 on any seed (positive control).
+- The screen is void if `augmented-v4` passes on any seed (negative control). Both arms reproduce v4's
+  schedules exactly.
+- Otherwise the selected arm is the first of `augmented-r1`, `augmented-4x`, `augmented-r1-4x` that
+  passes on every seed.
 - If none does, v5 stops, and the screen is published as the finding.
 
 No scene is minted before selection. Selection uses only training and recorded-dev rows, so fresh

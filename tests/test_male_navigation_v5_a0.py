@@ -25,7 +25,7 @@ def test_census_and_units_gate_proceed():
     assert abs(m['advice_recovery_fraction'] - 0.2) < 1e-9
     assert m['recovery_rows_with_counter_before'] == 1.0
     assert m['planner_turn_vs_goal_bearing_corr_advice'] > 0.99
-    assert a0.units_gate(m)['outcome'] == 'proceed-to-S1-screen'
+    assert a0.units_gate(m, {'calibrated': True})['outcome'] == 'proceed-to-S1-screen'
     json.dumps(m, allow_nan=False)
 
 
@@ -40,7 +40,7 @@ def test_unclassified_or_unbounded_targets_stop():
 def test_zero_spread_is_not_a_units_failure_and_json_safe():
     m = a0.label_metrics(np.asarray([[0.7, 0.0]] * 5, np.float32), [_advice([[0.7, 0.0]] * 5)])
     assert m['planner_turn_vs_goal_bearing_corr_advice'] is None
-    assert a0.units_gate(m)['outcome'] == 'proceed-to-S1-screen'
+    assert a0.units_gate(m, {'calibrated': True})['outcome'] == 'proceed-to-S1-screen'
     json.dumps(m, allow_nan=False)
 
 
@@ -68,3 +68,40 @@ def test_r1_fragments_split_on_recovery_rows():
     t = np.asarray([[0.7, 0], [0.7, .1], [-0.35, .1], [-0.35, .1], [0.7, 0], [-0.35, -.1], [0.7, .2], [0.7, .3]], np.float32)
     assert a0.r1_fragments(t) == [[0, 2], [4, 5], [6, 8]]
     assert a0.r1_fragments(np.asarray([[-0.35, .1]] * 3, np.float32)) == []
+
+
+def test_calibration_gate():
+    ok = {(s, a): {'passed': a == 'old-corpus'} for s in a0.SEEDS for a in ('old-corpus', 'augmented')}
+    assert a0.calibration_verdict(ok)['calibrated']
+    bad = dict(ok); bad[11, 'augmented'] = {'passed': True}
+    v = a0.calibration_verdict(bad)
+    assert not v['calibrated'] and v['old_corpus_passed_every_seed']
+    m = a0.label_metrics(np.asarray([[0.7, 0.1]] * 5, np.float32), [_advice([[0.7, 0.2]] * 5)])
+    assert a0.units_gate(m, v)['outcome'] == 'g1-uncalibrated-stop'
+    assert a0.units_gate(m, None)['outcome'] == 'g1-uncalibrated-stop'
+
+
+def test_real_model_path_smoke_no_evidence():
+    """Real graph + cell + v5.predict/gate_g1 on zero inputs: the A0 calibration plumbing (no checkpoints, no data)."""
+    import sys
+    import types
+    import pytest
+    repo = Path(__file__).resolve().parents[1]
+    args = types.SimpleNamespace(graph=repo / 'data/assets/flynn/male-reduced-v1/source-graph.json',
+                                 graph_manifest=repo / 'data/manifests/malecns-reduced-neighborhood-v1.json',
+                                 cell_source=repo / 'upstream/fly-gym/models/connectome_rnn_model.py')
+    if not all(Path(p).is_file() for p in vars(args).values()):
+        pytest.skip('model assets not present')
+    torch = pytest.importorskip('torch')
+    sys.path[:0] = [str(repo / 'scripts'), str(repo / 'src')]
+    import train_male_navigation_v4 as v4
+    import train_male_navigation_v5 as v5
+    from palimpsest import male_model
+    graph, _ = v4.Hooks(args).admit_model_inputs(v4.protocol())
+    model = male_model.make_model(graph, args.cell_source, 10)
+    state = {k: v.clone() for k, v in model.state_dict().items()}
+    model.load_state_dict(state)
+    episode = {'features': np.zeros((40, 388), np.float32), 'targets': np.tile(np.float32([0.7, 0.1]), (40, 1))}
+    out = np.concatenate(v5.predict(model, [episode], torch))
+    assert out.shape == (40, 2)
+    json.dumps(v5.gate_g1(out, episode['targets'], np), allow_nan=False)
