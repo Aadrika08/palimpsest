@@ -7,8 +7,8 @@
 
 ## Why v6, and the honest odds
 
-In v5-S1, filtering recovery labels lowered velocity error, but heading stayed collapsed on seeds 11 and 12 in every
-augmented arm, often exactly constant over 1,228 varied inputs. An exactly constant output suggests that no input
+In v5-S1, the recovery-filtered (R1) arms had lower velocity error, but heading stayed collapsed in 9 of 12
+augmented models (every augmented arm on seeds 11 and 12, and R1 on seed 10), often exactly constant over 1,228 varied inputs. An exactly constant output suggests that no input
 signal reaches the output at all. Candidate places it could be lost:
 
 - the trained encoder (`Linear(388→136)` then tanh);
@@ -16,7 +16,9 @@ signal reaches the output at all. Candidate places it could be lost:
 - the readout head (`Linear(2→128)`, ReLU, `Linear(128→64)`, ReLU, `Linear(64→2)`), whose ReLUs can all die;
 - a saturated pre-tanh heading output.
 
-v6 first **measures** which of these holds (D0), then screens only fixes aimed at the flagged place.
+v6 first **measures** which of these holds (D0), then screens only fixes aimed at the flagged place. In practice, D0
+separates *output saturation* from *signal lost upstream of the output* (encoder, readout input or dead readout).
+The three upstream flags map to the same two candidates.
 
 **Odds.** In v4 S2, even the uncollapsed original-corpus models reached only 1, 2 and 1 of 4 goals. G1 is an
 open-loop proxy, so passing it does not predict ≥ 3/4 closed-loop goals. The realistic best case by 10 December is a
@@ -27,34 +29,42 @@ expected.
 
 | Stage | Content | Kill / worst CPU-s | Continue only if |
 | --- | --- | --- | --- |
-| v6-D0 | `scripts/diagnose_male_navigation_v6_d0.py`. Eval-only diagnostic over the 21 retained checkpoints (rule below). | 300 / 305 | outcome `flagged` |
+| v6-D0 | `scripts/diagnose_male_navigation_v6_d0.py`. Eval-only diagnostic over the 15 distinct v5-S1 checkpoints; the v4 checkpoints are tensor-equal to the controls. Rule below. | 300 / 305 | outcome `flagged` |
 | v6-S1 | Fix screen over the frozen v5 trainer machinery. Controls: `old-corpus` and `augmented-v4`. Candidates are chosen from the flags by the fixed mapping below, at most 4. Selection by the v5 G1 and `select` rules, unchanged. | 4,000 / 4,005 | an arm is selected |
 | v6-P | Binding plus engine probe (the v5 S2 port, re-pointed to v6 S1 and v6 scenes) | 120 / 125 | probe passes |
 | v6-S2 | Fresh development, 24 owners, ≥ 3/4 goals per gated seed | 4,430 / 4,435 | gate |
 | v6-S3 | Fresh held-out, 48 owners, ≥ 6/8 goals per gated seed, separate GO | 8,750 / 8,755 | gate |
 
 Worst case through v6-S2: 305 + 4,005 + 125 + 4,435 = 8,870 ≤ 12,623.96. **v6-S3 is admitted only if the
-navigation ledger total stays ≤ 14,400 − 8,755 = 5,645.** Expected total through v6-S2 is about 1,776 + 1,000 = 2,776.
+navigation ledger total stays ≤ 14,400 − 8,755 = 5,645.** Expected total through v6-S2 is about 1,776 + 5 + 600 + 30 + 450 ≈ 2,860, using measured v5-S1 (514 for 15 models) and v4 S2 (413).
 
-**Time box.** If v6-S1 has not run by 6 December 2026, v6 stops and the closing status report is written instead.
+**Time box (IST).**
+
+- If the v6-S1 unit has not started by 2026-12-06 23:59, v6 stops and the closing status report is written instead.
+- If v6-S2 has not started by 2026-12-08 23:59, v6 stops after S1.
+- v6-S3 is only started if it can finish before 2026-12-10 12:00.
 
 ## D0 rule (frozen in the script)
 
 **Sets.**
 
-- Collapsed set C: retained models whose recorded G1 heading circular-std ratio is < 0.1.
+- Collapsed set C: models whose recorded G1 heading circular-std ratio is < 0.1 or undefined.
 - Healthy set H: the old-corpus models.
 
-**Flags** (comparing medians over C with medians over H):
+**Per-model flags**, for each collapsed model, judged against H's medians:
 
 | Flag | Condition |
 | --- | --- |
-| `output_saturation` | median fraction of rows with \|pre-tanh heading\| > atanh(0.99) ≥ 0.9 |
-| `encoder_constant` | median fraction of encoder units with std < 1e-3 is ≥ 0.5 and ≥ 2 × median(H) + 0.05 |
-| `readout_dead` | median fraction of dead readout ReLUs (layer 1 or layer 2) ≥ 0.9, while H's medians are < 0.5 |
-| `readout_input_constant` | median std of the readout input ≤ 0.1 × median(H) |
+| `output_saturation` | the fraction of rows with \|pre-tanh heading\| > atanh(0.99) is ≥ 0.9 |
+| `encoder_constant` | the fraction of encoder units with std < 1e-3 is ≥ 0.5 and ≥ 2 × median(H) + 0.05 |
+| `readout_dead` | on readout layer 1 or 2, the dead-ReLU fraction is ≥ 0.9 and ≥ median(H, same layer) + 0.3 |
+| `readout_input_constant` | median(H) > 0, and the readout-input std is ≤ 0.1 × median(H) |
 
-If nothing is flagged, v6 stops and no fix is guessed.
+The dead-ReLU rule is relative because untrained readouts already sit near 0.5 dead.
+
+**Raising a mechanism.** A mechanism is raised when **at least 3 distinct collapsed models** carry its flag.
+Different collapsed models may lose the signal in different places. If nothing is raised, v6 stops and no fix is
+guessed.
 
 ## Flag-to-candidate mapping (fixed now, before D0 runs)
 
@@ -80,7 +90,8 @@ two controls plus the candidates.
 ## Scenes
 
 v6-S2 and v6-S3 use new IDs, chosen by a roster screen over all refs, worktrees and retained roots before minting.
-They must exclude 3160–3163, 3170–3177 (v4) and 3180–3183, 3190–3197 (reserved by v5, never generated). The IDs and
+They must exclude 3100–3103, 3110–3113, 3120–3127, 3130–3133 and 3160–3163, 3170–3177 (all used by v4), and
+3180–3183, 3190–3197 (reserved by v5, never generated). The roster screen is authoritative. The IDs and
 the screen go in the v6-S2 manifest.
 
 ## Not claimed

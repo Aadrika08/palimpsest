@@ -1,23 +1,25 @@
 """Navigation v6 stage D0: where does the collapsed heading lose its input? Eval-only, no training, no simulator.
 
-Pre-specified before any run. Over the 21 retained checkpoints (v4 S1: 6; v5-S1: 15), each evaluated in eval
-mode on recorded-dev 1008-1011 (1,228 teacher rows), D0 measures, per model:
+Pre-specified before any run. Over the 15 distinct v5-S1 checkpoints (the v4 S1 checkpoints are tensor-equal
+to v5's control arms and are not counted twice), each evaluated in eval mode on recorded-dev 1008-1011
+(1,228 teacher rows), D0 measures, per model:
 
 * ``raw_heading_saturated``: fraction of rows with |pre-tanh heading| > atanh(0.99) (output saturation);
 * ``encoder_constant_units``: fraction of encoder units (Linear->tanh) whose output std over rows < 1e-3;
 * ``readout_input_std``: mean std over rows of the two output-node states feeding the readout head;
 * ``dead_relu_l1`` / ``dead_relu_l2``: fraction of readout ReLU units (128 / 64) that are zero on every row.
 
-Collapsed set C: models whose recorded G1 heading circular-std ratio is < 0.1 (v5-S1 report; v5-A0 calibration
-for v4). Healthy set H: the old-corpus models. Mechanism flags (medians over C vs H), all reported:
+Collapsed set C: models whose recorded G1 heading circular-std ratio is < 0.1 or undefined. Healthy set H: the
+old-corpus models. Each collapsed model gets per-model flags against H's medians:
 
-* ``output_saturation``: median raw_heading_saturated(C) >= 0.9;
-* ``encoder_constant``: median encoder_constant_units(C) >= 0.5 and >= 2 x median(H) + 0.05;
-* ``readout_dead``: median dead_relu_l2(C) >= 0.9 or median dead_relu_l1(C) >= 0.9, while both medians(H) < 0.5;
-* ``readout_input_constant``: median readout_input_std(C) <= 0.1 x median(H).
+* ``output_saturation``: raw_heading_saturated >= 0.9;
+* ``encoder_constant``: encoder_constant_units >= 0.5 and >= 2 x median(H) + 0.05;
+* ``readout_dead``: on layer 1 or layer 2, dead fraction >= 0.9 and >= median(H, same layer) + 0.3;
+* ``readout_input_constant``: median(H) > 0 and readout_input_std <= 0.1 x median(H).
 
-Outcome: ``flagged`` with the flag list, or ``none-flagged`` (v6 stops; no guessed fix). The mapping from flags to
-candidate v6 fixes is fixed in the v6 protocol, not here. No causal claim beyond these measurements.
+A mechanism is raised when at least ``MIN_MODELS`` (3) distinct collapsed models carry its flag (different collapsed
+models may lose the signal in different places). Outcome: ``flagged`` with the raised list, or ``none-flagged``
+(v6 stops; no guessed fix). The flag-to-fix mapping is fixed in the v6 protocol. No causal claim.
 """
 from __future__ import annotations
 
@@ -36,9 +38,9 @@ import numpy as np
 REPO = Path(__file__).resolve().parents[1]
 DATA_MANIFEST_SHA256 = '4a1be0920f01a3d36df4f9a48b7906fefbd4efd128e1ffaa1ff2759a010e2fa3'
 V5_S1_REPORT_SHA256 = 'ba3bd9ed1b1b4453609313f9dbe6bfa9bb79ef45c1186e39e00a54f7e0a84deb'
-V5_A0_REPORT_SHA256 = '56af6aaa56f6e5a51de03c3647f3a805ce0bdb4cfc0c4e3778b9f4c8e4441438'
 RAW_SAT = math.atanh(0.99)
 COLLAPSED_RATIO = 0.1
+MIN_MODELS = 3
 
 
 def _sha(path):
@@ -58,20 +60,26 @@ def model_metrics(enc, raw_heading, readout_in, relu1, relu2):
             'dead_relu_l2': float(np.mean(np.all(relu2 <= 0, axis=0)))}
 
 
+def model_flags(m, h):
+    """Pure: per-model mechanism flags for one collapsed model ``m`` against healthy medians ``h``."""
+    return {'output_saturation': m['raw_heading_saturated'] >= 0.9,
+            'encoder_constant': m['encoder_constant_units'] >= 0.5 and m['encoder_constant_units'] >= 2 * h['encoder_constant_units'] + 0.05,
+            'readout_dead': any(m[k] >= 0.9 and m[k] >= h[k] + 0.3 for k in ('dead_relu_l1', 'dead_relu_l2')),
+            'readout_input_constant': h['readout_input_std'] > 0 and m['readout_input_std'] <= 0.1 * h['readout_input_std']}
+
+
 def flags(collapsed, healthy):
-    """Pure: mechanism flags from per-model metric dicts of the collapsed and healthy sets."""
+    """Pure: raise a mechanism when >= MIN_MODELS distinct collapsed models carry its per-model flag.
+    ``collapsed``: {label: metrics}; ``healthy``: list of metrics."""
     if not collapsed or not healthy:
         return {'outcome': 'none-flagged', 'flags': [], 'reason': 'empty collapsed or healthy set'}
-    med = lambda rows, key: float(np.median([r[key] for r in rows]))
-    f = {'output_saturation': med(collapsed, 'raw_heading_saturated') >= 0.9,
-         'encoder_constant': (med(collapsed, 'encoder_constant_units') >= 0.5 and
-                              med(collapsed, 'encoder_constant_units') >= 2 * med(healthy, 'encoder_constant_units') + 0.05),
-         'readout_dead': ((med(collapsed, 'dead_relu_l2') >= 0.9 or med(collapsed, 'dead_relu_l1') >= 0.9) and
-                          med(healthy, 'dead_relu_l2') < 0.5 and med(healthy, 'dead_relu_l1') < 0.5),
-         'readout_input_constant': med(collapsed, 'readout_input_std') <= 0.1 * med(healthy, 'readout_input_std')}
-    flagged = [k for k, v in f.items() if v]
-    return {'outcome': 'flagged' if flagged else 'none-flagged', 'flags': flagged, 'tests': f,
-            'medians': {name: {key: med(rows, key) for key in rows[0]} for name, rows in (('collapsed', collapsed), ('healthy', healthy))}}
+    h = {key: float(np.median([r[key] for r in healthy])) for key in healthy[0]}
+    per_model = {label: model_flags(m, h) for label, m in sorted(collapsed.items())}
+    counts = {name: sum(f[name] for f in per_model.values()) for name in
+              ('output_saturation', 'encoder_constant', 'readout_dead', 'readout_input_constant')}
+    raised = [name for name, n in counts.items() if n >= MIN_MODELS]
+    return {'outcome': 'flagged' if raised else 'none-flagged', 'flags': raised, 'counts': counts,
+            'min_models': MIN_MODELS, 'per_model': per_model, 'healthy_medians': h}
 
 
 def run_model(model, dev, torch):
@@ -121,14 +129,14 @@ def main(argv=None):
     import torch
     sys.path[:0] = [str(REPO / 'scripts'), str(REPO / 'src')]
     import train_male_navigation_v4 as v4
-    from palimpsest import male_model, male_navigation_research_v4 as v4bind
+    from palimpsest import male_model
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
     root = Path(args.evidence_root)
     if _sha(root / 'male-v4-data/S0f/data/data-manifest.json') != DATA_MANIFEST_SHA256:
         raise SystemExit('data manifest differs from its pin')
-    if _sha(root / 'male-v5-s1/train/report.json') != V5_S1_REPORT_SHA256 or _sha(root / 'male-v5-a0/report.json') != V5_A0_REPORT_SHA256:
-        raise SystemExit('v5 report differs from its pin')
+    if _sha(root / 'male-v5-s1/train/report.json') != V5_S1_REPORT_SHA256:
+        raise SystemExit('v5-S1 report differs from its pin')
     manifest = json.loads((root / 'male-v4-data/S0f/data/data-manifest.json').read_text())
     hist = np.load(root / 'male-v4-data/S0f/data/historical-arrays.npz')
     dev = []
@@ -142,16 +150,10 @@ def main(argv=None):
                                     cell_source=REPO / 'upstream/fly-gym/models/connectome_rnn_model.py')
     graph, _ = v4.Hooks(args_ns).admit_model_inputs(v4.protocol())
     s1 = json.loads((root / 'male-v5-s1/train/report.json').read_text())
-    a0 = json.loads((root / 'male-v5-a0/report.json').read_text())
-    entries = []  # (label, path, sha, seed, arm, heading_ratio)
+    entries = []  # (label, path, sha, seed, arm, heading_ratio); v4 checkpoints equal v5's controls, so v5 only
     for m in s1['models']:
         entries.append((f"v5:{m['seed']}:{m['arm']}", root / 'male-v5-s1/train' / m['checkpoint']['path'], m['checkpoint']['sha256'],
                         m['seed'], m['arm'], m['gate_G1']['heading_circular_std_ratio']))
-    for key, digest in v4bind.CHECKPOINT_SHA256.items():
-        seed, arm = key
-        g = a0['g1_calibration_on_v4_checkpoints']['models'][f'{seed}:{arm}']
-        entries.append((f'v4:{seed}:{arm}', root / f'male-v4-data/S1/train/seed-{seed}-{arm}.pt', digest, seed, arm,
-                        g['heading_circular_std_ratio']))
     results = {}
     for label, path, digest, seed, arm, ratio in entries:
         raw = path.read_bytes()
@@ -160,13 +162,12 @@ def main(argv=None):
         model = male_model.make_model(graph, args_ns.cell_source, seed)
         model.load_state_dict(torch.load(io.BytesIO(raw), map_location='cpu', weights_only=True)['state_dict'])
         results[label] = {**run_model(model, dev, torch), 'heading_ratio': ratio, 'arm': arm, 'seed': seed}
-    collapsed = [r for r in results.values() if r['heading_ratio'] is None or r['heading_ratio'] < COLLAPSED_RATIO]
-    healthy = [r for r in results.values() if r['arm'] == 'old-corpus']
     strip = lambda r: {k: v for k, v in r.items() if k not in ('heading_ratio', 'arm', 'seed')}
-    report = {'schema': 'm7-navigation-v6-d0-v1', 'script_sha256': _sha(__file__), 'models': results,
-              'collapsed_set': sorted(k for k, r in results.items() if r in collapsed),
-              'healthy_set': sorted(k for k, r in results.items() if r in healthy),
-              'decision': flags([strip(r) for r in collapsed], [strip(r) for r in healthy]),
+    collapsed = {k: strip(r) for k, r in results.items() if r['heading_ratio'] is None or r['heading_ratio'] < COLLAPSED_RATIO}
+    healthy = {k: strip(r) for k, r in results.items() if r['arm'] == 'old-corpus'}
+    report = {'schema': 'm7-navigation-v6-d0-v2', 'script_sha256': _sha(__file__), 'models': results,
+              'collapsed_set': sorted(collapsed), 'healthy_set': sorted(healthy),
+              'decision': flags(collapsed, list(healthy.values())),
               'causal_claims': [], 'qualification_claims': []}
     data = (json.dumps(report, indent=1, sort_keys=True, allow_nan=False) + '\n').encode()
     with open(args.output, 'xb') as f:

@@ -19,16 +19,31 @@ def _m(**kw):
     return {**base, **kw}
 
 
+def _c(n, **kw):
+    return {f'm{i}': _m(**kw) for i in range(n)}
+
+
 def test_flags_each_mechanism_and_none():
     healthy = [_m()] * 3
-    assert d0.flags([_m(dead_relu_l2=1.0)] * 3, healthy)['flags'] == ['readout_dead']
-    assert d0.flags([_m(raw_heading_saturated=0.95)] * 3, healthy)['flags'] == ['output_saturation']
-    assert d0.flags([_m(encoder_constant_units=0.8)] * 3, healthy)['flags'] == ['encoder_constant']
-    assert d0.flags([_m(readout_input_std=0.01)] * 3, healthy)['flags'] == ['readout_input_constant']
-    assert d0.flags([_m()] * 3, healthy)['outcome'] == 'none-flagged'
-    assert d0.flags([_m(dead_relu_l2=1.0)] * 3, [_m(dead_relu_l2=0.9)] * 3)['outcome'] == 'none-flagged'  # healthy also dead
-    assert d0.flags([], healthy)['outcome'] == 'none-flagged'
-    json.dumps(d0.flags([_m(dead_relu_l2=1.0)] * 3, healthy), allow_nan=False)
+    assert d0.flags(_c(3, dead_relu_l2=1.0), healthy)['flags'] == ['readout_dead']
+    assert d0.flags(_c(3, raw_heading_saturated=0.95), healthy)['flags'] == ['output_saturation']
+    assert d0.flags(_c(3, encoder_constant_units=0.8), healthy)['flags'] == ['encoder_constant']
+    assert d0.flags(_c(3, readout_input_std=0.01), healthy)['flags'] == ['readout_input_constant']
+    assert d0.flags(_c(3), healthy)['outcome'] == 'none-flagged'
+    assert d0.flags({}, healthy)['outcome'] == 'none-flagged'
+    json.dumps(d0.flags(_c(3, dead_relu_l2=1.0), healthy), allow_nan=False)
+
+
+def test_flags_need_min_models_and_margin_over_healthy():
+    healthy = [_m(dead_relu_l1=0.55, dead_relu_l2=0.55)] * 3   # untrained readouts sit near 0.5 dead
+    assert d0.flags(_c(3, dead_relu_l2=1.0), healthy)['flags'] == ['readout_dead']   # margin 0.45 >= 0.3
+    assert d0.flags(_c(3, dead_relu_l2=0.8), healthy)['outcome'] == 'none-flagged'   # below 0.9
+    assert d0.flags(_c(3, dead_relu_l2=1.0), [_m(dead_relu_l2=0.8)] * 3)['outcome'] == 'none-flagged'  # margin 0.2
+    mixed = {**_c(2, dead_relu_l2=1.0), 'x': _m(raw_heading_saturated=1.0), 'y': _m(), 'z': _m()}
+    assert d0.flags(mixed, healthy)['outcome'] == 'none-flagged'   # only 2 models dead
+    four = {**{f'd{i}': _m(dead_relu_l2=1.0) for i in range(4)}, **{f's{i}': _m(raw_heading_saturated=1.0) for i in range(7)}}
+    assert d0.flags(four, healthy)['flags'] == ['output_saturation', 'readout_dead']
+    assert d0.flags(_c(3, readout_input_std=0.0), [_m(readout_input_std=0.0)] * 3)['outcome'] == 'none-flagged'
 
 
 def test_model_metrics():

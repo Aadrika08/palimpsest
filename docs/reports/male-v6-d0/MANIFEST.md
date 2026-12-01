@@ -2,15 +2,15 @@
 
 | Item | Value |
 | --- | --- |
-| Protocol | `docs/plans/m7-navigation-v6-collapse-diagnosis-protocol.json` sha256 `b492660669bfe25279688719043d6b9d328dbd4a2973c2e8a101e88d53da9a0c` |
-| Script | `scripts/diagnose_male_navigation_v6_d0.py` sha256 `49783b854680649f816f27efa5d000d6671b4b924cc9afb62c255a172699e4a3` |
+| Protocol | `docs/plans/m7-navigation-v6-collapse-diagnosis-protocol.json` sha256 `8ee76bcb1ff5563b0cae4ee526f5d864ede1ec06c8a8409cad00cd632b98b7a7` |
+| Script | `scripts/diagnose_male_navigation_v6_d0.py` sha256 `26d2c26b44d7c1ad3b0e888a6971a023440c098f574ebbae37356804f1871d83` |
 | Runner | `scripts/run_research_stage.py` sha256 `a76de323489141165ede9a64797bfb20443b86f3b291f9fb8b24022a0df8ed5a` |
 | Lane / stage | navigation / `v6-D0`, k = 1, RuntimeMaxSec 300, worst case 305 CPU-s |
 | Ledger before | navigation 1,776.03648; 1,776.04 + 305 ≤ 14,400 |
-| Work | eval-mode forward passes of 21 retained checkpoints (6 v4 S1, 15 v5-S1) on 1,228 recorded-dev rows; no training, no simulator |
-| Inputs (each hash-checked by the script) | S0f data manifest `4a1be092…`; dev sources 1008–1011 (manifest `feature_target_sha256`); v5-S1 report `ba3bd9ed…` and its checkpoint shas; v5-A0 report `56af6aaa…`; v4 checkpoints against `male_navigation_research_v4.CHECKPOINT_SHA256`; graph and cell via v4 `admit_model_inputs` |
+| Work | eval-mode forward passes of the 15 distinct v5-S1 checkpoints (v4's are tensor-equal to the controls) on 1,228 recorded-dev rows; no training, no simulator |
+| Inputs (each hash-checked by the script) | S0f data manifest `4a1be092…`; dev sources 1008–1011 (manifest `feature_target_sha256`); v5-S1 report `ba3bd9ed…` and its checkpoint shas; graph and cell via v4 `admit_model_inputs` |
 | Decision | `flags` in the script (rule in the protocol); `flagged` → v6-S1 with the mapped candidates; `none-flagged` → v6 stops |
-| GO | granted by Claude under the owner's delegation of 2026-12-01, after an independent AI review |
+| GO | granted by Claude under the owner's delegation of 2026-12-01, after an independent AI review (APPROVE WITH CHANGES at 27bf2c3; all changes applied) |
 
 ## Command
 

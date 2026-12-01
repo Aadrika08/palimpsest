@@ -15,7 +15,7 @@
     "worst_through_S2": 8870,
     "s3_lane_total_ceiling": 5645.0
   },
-  "time_box": "if v6-S1 has not run by 2026-12-06, stop and write the closing status report",
+  "time_box": "IST: v6-S1 unit started by 2026-12-06 23:59 else stop; v6-S2 started by 2026-12-08 23:59 else stop; v6-S3 only if it can finish before 2026-12-10 12:00",
   "stages": [
     {
       "stage": "v6-D0",
@@ -28,17 +28,17 @@
         "healthy": "old-corpus models"
       },
       "flags": {
-        "output_saturation": "median frac rows |pre-tanh heading| > atanh(0.99) >= 0.9",
-        "encoder_constant": "median frac encoder units std<1e-3 >= 0.5 and >= 2*median(H)+0.05",
-        "readout_dead": "median dead ReLU frac (layer1 or layer2) >= 0.9 with healthy medians < 0.5",
-        "readout_input_constant": "median readout-input std <= 0.1*median(H)"
+        "output_saturation": "per model: frac rows |pre-tanh heading| > atanh(0.99) >= 0.9",
+        "encoder_constant": "per model: frac encoder units std<1e-3 >= 0.5 and >= 2*median(H)+0.05",
+        "readout_dead": "per model: on layer 1 or 2, dead frac >= 0.9 and >= median(H, same layer)+0.3",
+        "readout_input_constant": "per model: median(H) > 0 and readout-input std <= 0.1*median(H)"
       },
       "pins": {
         "v5_s1_report_sha256": "ba3bd9ed1b1b4453609313f9dbe6bfa9bb79ef45c1186e39e00a54f7e0a84deb",
-        "v5_a0_report_sha256": "56af6aaa56f6e5a51de03c3647f3a805ce0bdb4cfc0c4e3778b9f4c8e4441438",
-        "v4_checkpoints": "male_navigation_research_v4.CHECKPOINT_SHA256",
         "v5_checkpoints": "v5-S1 report file entries"
-      }
+      },
+      "models": "15 distinct v5-S1 checkpoints (v4 S1 checkpoints are tensor-equal to the v5 controls)",
+      "raise_rule": "a mechanism is raised when >= 3 distinct collapsed models carry its per-model flag"
     },
     {
       "stage": "v6-S1",
@@ -78,7 +78,7 @@
       "worst_case_cpu": 4435,
       "owners": 24,
       "gate": "each gated seed >= 3 of 4 goals; all owners normal",
-      "scenes": "new IDs by roster screen; exclude 3160-3163, 3170-3177, 3180-3183, 3190-3197"
+      "scenes": "new IDs by roster screen (authoritative); exclude 3100-3103, 3110-3113, 3120-3127, 3130-3133, 3160-3163, 3170-3177, 3180-3183, 3190-3197"
     },
     {
       "stage": "v6-S3",
@@ -105,5 +105,6 @@
     "relaxation": "none"
   },
   "causal_claims": [],
-  "qualification_claims": []
+  "qualification_claims": [],
+  "revision": "2: per-model flags with >=3 distinct models; relative dead-ReLU margin; v4 duplicates dropped; scene exclusions and time box completed (independent review at 27bf2c3, APPROVE WITH CHANGES)"
 }
