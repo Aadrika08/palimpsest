@@ -39,7 +39,17 @@ requires the lane total to stay ≤ 5,645.
 **Time box (IST).** S1 must start by 2026-12-06 23:59 and S2 by 2026-12-08 23:59. S3 runs only if it can finish
 before 2026-12-10 12:00.
 
-**Odds.** v4's original-corpus models reached only 1, 2 and 1 of 4 goals. A G1 pass does not predict ≥ 3/4, so a
-capability pass is possible but not expected.
+**Odds, including the odds of a G1 pass.**
+
+- **D0 is not specific.** Every augmented model has ≥ 93.75% of layer 2 dead, including the one that passed G1. The
+  exact baseline, v5 `augmented-r1`, failed G1 on all three seeds.
+- **`r1-clip0.1` may be nearly null.** Adam is invariant to a global rescaling of the gradient. Wherever both caps
+  bind (gradient norm > 1), its trajectory matches the baseline. This is reasoned, not measured, and it is disclosed
+  without changing the candidates.
+- **`r1-lr1e-4` may be undertrained** at 1,440 updates.
+- **Capability is unlikely even with a G1 pass.** v4's original-corpus models reached only 1, 2 and 1 of 4 goals, and a
+  G1 pass does not predict ≥ 3/4.
+
+A G1 pass is uncertain, and a capability pass is not expected.
 
 **Not claimed.** No causal claim beyond the measurements. No capability claim without an audited held-out pass.

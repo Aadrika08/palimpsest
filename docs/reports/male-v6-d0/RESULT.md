@@ -33,18 +33,25 @@ It is not evidence against the mechanism. It was found after the run and is reco
 | --- | --- | --- | --- |
 | Healthy (old-corpus, seeds 10–12) | 0.375 / 0.375 / 0.344 | 0.750 / 0.734 / 0.625 | 0.093 / 0.118 / 0.130 |
 | Collapsed (9 models: seed 10 `augmented-r1`; seeds 11 and 12 all augmented arms) | 0.43–0.53 | 0.95–1.00 | 0.009–0.067 |
-| Other augmented (seed 10: `augmented-v4`, `augmented-4x`, `augmented-r1-4x`) | — | 0.94 / 0.95 / 0.97 | — |
+| Other augmented (seed 10: `augmented-v4`, `augmented-4x`, `augmented-r1-4x`) | — | 0.9375 / 0.953 / 0.969 | — |
 
-- **Output saturation and encoder.** In all 15 models, no pre-tanh heading was saturated (median \|raw\| about
-  0.01–0.09). No collapsed model had more than 22% constant encoder units.
+- **Output saturation and encoder.** In all 15 models, no pre-tanh heading was saturated (median \|raw\|
+  0.0066–0.117). No collapsed model had more than 22.1% constant encoder units.
 - **Layer 2 is fully dead in exactly four models:** v5 seed 11 `augmented-r1` and `augmented-r1-4x`, and seed 12
   `augmented-4x` and `augmented-r1-4x`. These are exactly the four models whose outputs are **exactly constant**.
   With every layer-2 ReLU at zero, the final `Linear(64→2)` emits only its bias, so the output is constant by
-  construction. That much is mechanical.
+  construction. That much is mechanical; the audit confirmed max\|output − final bias\| = 0.0.
+- **Two of those four are nearly one model.** v5 seed 11 `augmented-r1` and `augmented-r1-4x` are tensor-identical
+  except the final output bias (max difference 0.006). Layer 2 therefore died during their shared schedule prefix.
+  Once it is fully dead, no gradient reaches anything upstream, and only that bias keeps changing. For this pair the
+  most-alive layer-2 unit is dead by a margin of only about 6e-4, so "dead" holds on these 1,228 dev rows only.
 - **What D0 does not establish.**
   - What killed the units.
   - Why the other collapsed models, which are 95–98% dead, still carry almost no heading variation.
-  - Every augmented model, including seed 10 `augmented-4x`, which passed G1, has ≥ 94% of layer 2 dead. Healthy
-    models have 63–75%. So heavy layer-2 death goes with the augmented corpus generally, not only with collapse.
+  - Every augmented model, including seed 10 `augmented-4x`, which passed G1, has ≥ 93.75% of layer 2 dead.
+    Healthy models have 62.5–75%. So heavy layer-2 death goes with the augmented corpus generally, not only with
+    collapse.
 
-An independent read-only audit of this report is part of the v7 review. It is AI review, not human acceptance.
+An independent read-only audit confirmed the outcome, the counts, the rule defect and the mechanical fact. It recomputed
+the readout metrics without the script's hooks, and its descriptive corrections are applied above. It is AI review,
+not human acceptance.

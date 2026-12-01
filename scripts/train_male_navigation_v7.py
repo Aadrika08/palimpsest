@@ -58,7 +58,7 @@ def fragment_sources(a0_report, advice_sources):
     decision = a0_report.get('decision', {})
     if (a0_report.get('schema') != 'm7-navigation-v5-a0-v3' or decision.get('outcome') != A0_OUTCOME or
             decision.get('g1_calibrated') is not True):
-        raise Refusal('v5-A0 outcome does not authorise the v5-S1 screen')
+        raise Refusal('v5-A0 outcome does not authorise the v7-S1 screen')
     pinned = a0_report.get('r1_fragments')
     if not isinstance(pinned, list) or len(pinned) != len(advice_sources):
         raise Refusal('A0 R1 fragments must cover the 12 advice sources')
@@ -305,7 +305,7 @@ def check_go(path, protocol_sha, a0_sha, pin_sha, derivation_sha):
     expected = {'decision': 'GO', 'lane': LANE, 'stage': STAGE, 'protocol_sha256': protocol_sha,
                 'a0_report_sha256': a0_sha, 'corpus_pin_sha256': pin_sha, 'schedule_derivation_sha256': derivation_sha}
     if any(value.get(k) != v for k, v in expected.items()):
-        raise Refusal('GO record does not name v5-S1, this protocol, the A0 report, corpus pin and derivation')
+        raise Refusal('GO record does not name v7-S1, this protocol, the A0 report, corpus pin and derivation')
     for key in ('granted_by', 'granted_at'):
         if not isinstance(value.get(key), str) or not value[key].strip():
             raise Refusal(f'GO record lacks {key}')
@@ -407,7 +407,7 @@ def train(args, hooks, study, record, pin_sha, derivation, go_sha, a0_sha):
                       screen=select(report['models']),
                       wall_seconds_before_publication=time.monotonic() - started)
         if (output / 'failure.json').exists() or (output / 'report.json').exists():
-            raise FileExistsError('Fresh failure-free v5-S1 publication paths required')
+            raise FileExistsError('Fresh failure-free v7-S1 publication paths required')
         if [(m['seed'], m['arm'], m['status']) for m in report['models']] != [(s, a, 'completed') for s, a in planned_models()]:
             raise ValueError('Only a complete twelve-model report is publishable')
         payload = male_model.canonical(report)
