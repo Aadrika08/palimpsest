@@ -264,11 +264,14 @@ class OwnerCgroups:
         result['drained'] = not _leaf_pids(leaf)
         result.update(read_cpu_stat(leaf))
         result['cpu_seconds'] = result['usage_usec']/1e6
-        try:
-            _remove_leaf(leaf)
-            result['removed'] = True
-        except OSError as error:
-            result.update(removed=False, remove_error=str(error))
+        for attempt in range(5):  # Bounded EBUSY retry; removal still proves an empty leaf.
+            try:
+                _remove_leaf(leaf)
+                result.update(removed=True, remove_attempts=attempt+1)
+                break
+            except OSError as error:
+                result.update(removed=False, remove_error=str(error), remove_attempts=attempt+1)
+                time.sleep(.1)
         return result
 
 
@@ -898,6 +901,7 @@ def launch_owner(spec, plan, storage, deadline, cgroups, index, *, operation, co
     result = {'job_id': spec['id']+('/'+condition if condition else ''), 'run': job['output'],
         'run_id': job['run_id'], 'operation': operation, 'condition': condition, 'goal': False,
         'continuation_ticks': 0, 'status': 'failed', 'supervision': supervised, 'cpu': cpu}
+    audit_started = time.monotonic()
     try:
         if not cpu['drained'] or not cpu['removed'] or cpu['killed']:
             raise ValueError('Owner cgroup leaf did not drain and remove cleanly')
@@ -919,6 +923,7 @@ def launch_owner(spec, plan, storage, deadline, cgroups, index, *, operation, co
             except Exception as read_error:
                 result['failed_worker_report_error'] = str(read_error)
     result['supervision'], result['cpu'] = supervised, cpu  # Never overwritten by a worker report.
+    result['parent_audit_seconds'] = time.monotonic()-audit_started
     return result
 
 
@@ -964,7 +969,8 @@ def compact_owner(index, operation, kind, condition, status, result=None, reason
         'cpu': ({key: cpu.get(key) for key in ('cpu_seconds', 'usage_usec', 'user_usec', 'system_usec',
                  'rusage_children_seconds', 'drained', 'removed', 'killed')} if cpu else None),
         'wall': ({'owner_seconds': supervision.get('elapsed_seconds'), 'worker_seconds': result.get('wall_seconds'),
-                  'supervision_status': supervision.get('status'), 'returncode': supervision.get('returncode')}
+                  'supervision_status': supervision.get('status'), 'returncode': supervision.get('returncode'),
+                  'parent_audit_seconds': result.get('parent_audit_seconds')}
                  if supervision else None),
         'per_tick_wall': result.get('tick_timing')}
 

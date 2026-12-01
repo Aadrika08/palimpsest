@@ -205,7 +205,7 @@ def test_cgroup_collect_kills_survivors_and_reports_undrained(tmp_path, monkeypa
         raise OSError(16, 'Device or resource busy')
     monkeypatch.setattr(m, '_remove_leaf', busy)
     result = cgroups.collect(leaf, timeout=.1)
-    assert result['killed'] and not result['drained'] and not result['removed']
+    assert result['killed'] and not result['drained'] and not result['removed'] and result['remove_attempts'] == 5
     assert (leaf/'cgroup.kill').read_text() == '1'
 
 
@@ -547,6 +547,7 @@ def test_parent_runs_fifteen_owners_in_fixed_order_and_reports_contrasts(tmp_pat
     assert all(g['passed'] for g in report['gates']) and report['failed_gates'] == []
     for row in report['owners']:
         assert row['cpu']['cpu_seconds'] == 2.0 and row['cpu']['removed'] and row['wall']['owner_seconds'] > 0
+        assert row['wall']['parent_audit_seconds'] >= 0
         assert row['status'] in ('acquired', 'scored') and row['audit']['raw_audit_pass']
     assert report['cpu']['owner_cgroup_seconds'] == pytest.approx(30.)
     assert report['cpu']['owner_rusage_children_seconds'] > 0
@@ -683,3 +684,33 @@ def test_refused_job_removes_its_empty_leaf_and_stops(tmp_path, monkeypatch):
     assert launched == [] and report['owners'][0]['status'] == 'infrastructure_failure'
     assert report['status'] == 'infrastructure-stop'
     assert all(r['status'] == 'unattempted' for r in report['owners'][1:])
+
+
+def test_cgroup_remove_retries_a_transient_busy_leaf(tmp_path, monkeypatch):
+    cgroups = fake_cgroup(tmp_path, monkeypatch)
+    leaf = cgroups.create(2)
+    calls = []
+    def flaky(path):
+        calls.append(path)
+        if len(calls) < 3:
+            raise OSError(16, 'Device or resource busy')
+        shutil.rmtree(path)
+    monkeypatch.setattr(m, '_remove_leaf', flaky)
+    result = cgroups.collect(leaf)
+    assert result['removed'] and result['remove_attempts'] == 3 and not leaf.exists()
+
+
+def test_native_manifest_contract_uses_family_profile_and_m0_lineage(tmp_path, monkeypatch):
+    from palimpsest.profiles import validate_decision
+    job, _ = job_for(tmp_path, monkeypatch, operation='prefix')
+    manifest = {'run_id': job['run_id'], 'controller': 'flynn', 'requested_device': 'cpu',
+        'scenario': validate_decision('memory-decision-v2', 'checker', 'flynn', profile_sha256=world.FAMILY_PROFILE_HASHES[0]),
+        'recording_max_bytes': 512*1024**2, 'memory_decision_pilot_job': job, 'memory_case': job['case'],
+        'memory_decision_pilot_protocol_sha256': m.PROTOCOL_SHA256, 'historical_lineage': 'regenerated-memory-M0'}
+    assert job['case']['profile_sha256'] == world.FAMILY_PROFILE_HASHES[0]
+    assert m.native_manifest_matches(job, manifest)
+    for field, value in (('scenario', validate_decision('memory-decision-v2', 'checker', 'flynn')),
+                         ('historical_lineage', 'frozen-v1-historical-acquisition'),
+                         ('memory_decision_pilot_protocol_sha256', pilot.SELECTED_PILOT_PROTOCOL_SHA256),
+                         ('recording_max_bytes', 384*1024**2)):
+        assert not m.native_manifest_matches(job, {**manifest, field: value})
