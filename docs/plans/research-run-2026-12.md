@@ -43,10 +43,14 @@ The paper is merged and belongs to the owner. Do not touch it.
    - The v8 branch `study/navigation-v8` is cut from `study/navigation-v7`. Rebase onto main after both merge.
 
 ## Current state (update after every step)
-- 2026-12-02 00:50 IST: v8 worktree `.worktrees/navigation-v8` created. Next action: write the v8 protocol, trainer
-  and tests, then the combined review, then the v8-S1 GO and run.
-- Ledger: navigation 1,987.335 of 14,400; memory 0 of 43,200; puck 173.2 of 18,000. Aggregate about 1.9 of 24 CPU-h.
-- Open GOs: none.
+- 2026-12-02 ~01:20 IST: the v8 protocol, trainer (`scripts/train_male_navigation_v8.py`), 7 tests and manifest are
+  committed (HEAD `aaac010`). The protocol is `abde99e2…`, the trainer `aee4c4d1…`, the plan derivation
+  `e3f4763e…` and the manifest `cf96627c…`.
+- An independent review of v8-S1 is running.
+- **Next action:** apply the review, then record Claude's GO in `E/male-v8-s1/go-S1.json`. Run the pre-launch
+  checks (clean tree, ports, plan sha, GO dry check), then run once.
+- Ledger: navigation 1,987.335 of 14,400; memory 0 of 43,200; puck 173.2 of 18,000.
+- Open GOs: none. PRs #200 and #201 are waiting on CI; a background script merges them on green exact heads.
 
 ## Time boxes (IST)
 - v8-S1 started by 2026-12-04 23:59, otherwise skip v8.
