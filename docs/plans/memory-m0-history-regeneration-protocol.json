@@ -12,7 +12,9 @@
   "runtime_max_sec": 1600,
   "worst_case_cpu": 1605,
   "outputs": "two collector bundles {local_cue,paired_cue}-history.json with their sha256, observed support and fitted U rules, per-run reports; batch result.json",
-  "success": "batch status complete (both histories admitted); an empty fitted U is an honest result and is recorded, not repaired",
-  "next": "memory-M1 (one feasibility family) is decided after M0: if both fitted U are empty, own/swapped/sham coincide with no-U and M1's contrasts are uninformative, so M1 would only measure CPU",
-  "qualification_claims": []
+  "success": "batch status complete (both histories admitted). An empty fitted U is an honest result and is recorded, not repaired. A failed or timed-out child leaves that regime's group rejected with no bundle; that is recorded as such and blocks M1 for that regime (no retry).",
+  "next": "memory-M1 (one feasibility family) is decided after M0. The consumer load_histories (verify_memory_transfer.py:23-27, 149-152; used by memory_decision_pilot.py:375-377) refuses the new files by design; M1 must re-pin path and sha, the PROTOCOL_SHA256 that embeds history_inputs (verify_memory_transfer.py:62) and the pilot lineage label (memory_decision_pilot.py:447), and must not copy the new bytes into runs/m5-acquisition-batch-20261002/. If both fitted U are empty, own/swapped/sham coincide with no-U and M1 contrasts would be uninformative, so M1 would only measure CPU.",
+  "qualification_claims": [],
+  "drift": "original batch protocol 077c558... (1cb70a3) vs regenerated 97015fef...: the only differing component is case_protocol_sha256 (630cee6d -> 27d54d36) because memory_experiment.py changed; engine.py, records.py, memory_task.py, artifacts.py and memory_experiment.py changed since 1cb70a3, while the producer, collector (memory_history.py), memory.py and fit did not",
+  "notes": "children force OMP_NUM_THREADS=2 (acquire_memory_history.py:155), harmless under CPUQuota=100%; MUJOCO_LOG.TXT may land in the unit's working directory; the runner and a quiet host stand in for the original 'exclusive slot' (m5-acquisition-batch.md:36)"
 }
