@@ -1,19 +1,23 @@
-"""Navigation v5 stage A0: offline label diagnosis of the frozen v4 corpus. No training, no simulator.
+"""Navigation v5 stage A0: descriptive label census of the frozen v4 corpus, and the R1 fragment pin.
 
-Question: did the v4 augmented students collapse because squared-error training averaged the analytic
-teacher's two label modes (planner [0.7, steer] vs recovery [-0.35, +-0.1], switched by a private
-counter), because old and advice targets live in different spaces, or neither?
+No training, no simulator, no causal claim. A0 answers three narrow questions and pins one input:
 
-Reads (all retained, all re-verified before use):
-* the S0f data manifest (sha256 pinned below);
-* old arm arrays from S0f ``historical-arrays.npz`` -- every source must hash (features+targets bytes) to
-  its manifest ``feature_target_sha256``;
-* the 12 S0e advice recordings -- features recomputed with ``male_model.features`` (byte-identical to the
-  T-f port) and every source must hash to its manifest ``feature_target_sha256``;
-* the 12 v4 S2 augmented-arm evaluation recordings (recorded policy actions only).
+* Units gate: are every old and advice target a planner ([0.7, steer]) or recovery ([-0.35, +-0.1])
+  label with |turn| <= pi? If not, the arms do not share a target space and v5 stops (outcome b).
+* Census (reported only): recovery fraction of advice vs old rows, label means (linear forward,
+  circular turn -- the optimum of ``loss_for``'s 1-cos term), planner-turn spread, turn-vs-goal-bearing
+  correlation of the labels, and how predictable recovery is from contact edges in 32 vs 45 rows.
+* v4 S2 collapse, described (reported only): per-seed mean/std of the augmented policy's actions and
+  whether its turn still tracks the goal bearing. The S2 per-seed means were known before this script
+  was frozen; nothing here is gated on them.
+* Pin: ``r1_fragments``, maximal runs of planner-labelled rows per advice source, consumed by v5-S1.
 
-Writes one JSON report to ``--output`` (exclusive create). The decision rule and thresholds are
-``THRESHOLDS`` and ``decide`` below, frozen before the run.
+Which fix (if any) rescues the augmented arm is decided by the v5-S1 screen, not here.
+
+Inputs, each re-verified before use: the S0f data manifest (sha pinned); old arrays (each source's
+``feature_target_sha256``); the 12 S0e advice recordings (features recomputed with ``male_model.features``,
+byte-identical to the T-f port, then hashed against the manifest); the v4 S2 ``report.json`` (sha pinned)
+and its 12 augmented recordings (tick counts checked against the report).
 """
 from __future__ import annotations
 
@@ -23,20 +27,20 @@ import json
 import math
 import os
 from pathlib import Path
+import subprocess
 import sys
 
 import numpy as np
 
 DATA_MANIFEST_SHA256 = '4a1be0920f01a3d36df4f9a48b7906fefbd4efd128e1ffaa1ff2759a010e2fa3'
+V4_S2_REPORT_SHA256 = 'c96534b7657630d8babea1d89a827009611009fca277d0b3a937111a335feae3'
 PLANNER_FORWARD, RECOVERY_FORWARD = 0.7, -0.35
-THRESHOLDS = {
-    'min_recovery_fraction': 0.1,         # p: share of advice rows labelled by the recovery branch
-    'min_between_mode_share': 0.5,        # share of advice forward-label variance between the two modes
-    'collapse_tolerance': 0.1,            # |collapsed mean - augmented-arm label mean| per component
-    'turn_std_ratio_range': (0.5, 2.0),   # planner-mode turn-label std, advice vs old
-}
 SEEDS = (10, 11, 12)
 DEV_SCENES = (3160, 3161, 3162, 3163)
+
+
+def _finite(x):
+    return None if x is None or not math.isfinite(x) else float(x)
 
 
 def fts(features, targets):
@@ -45,28 +49,26 @@ def fts(features, targets):
 
 def mode_of(targets):
     """Label branch from the label itself: recovery labels have forward -0.35, planner labels 0.7."""
-    forward = targets[:, 0]
-    recovery = np.isclose(forward, RECOVERY_FORWARD, atol=1e-6)
-    planner = np.isclose(forward, PLANNER_FORWARD, atol=1e-6)
-    return recovery, planner
+    forward = np.asarray(targets)[:, 0]
+    return np.isclose(forward, RECOVERY_FORWARD, atol=1e-6), np.isclose(forward, PLANNER_FORWARD, atol=1e-6)
 
 
-def between_share(values, groups):
-    """Fraction of the variance of ``values`` explained by the boolean ``groups`` split."""
-    total = float(np.var(values))
-    if total == 0.0:
-        return 0.0
-    mean = float(np.mean(values))
-    between = sum(float(np.mean(g)) * (float(np.mean(values[g])) - mean) ** 2 for g in (groups, ~groups) if g.any())
-    return between / total
+def circular_mean(angles):
+    return float(np.arctan2(np.mean(np.sin(angles)), np.mean(np.cos(angles))))
+
+
+def corr(a, b):
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    if len(a) < 3 or a.std() == 0 or b.std() == 0:
+        return None
+    return _finite(np.corrcoef(a, b)[0, 1])
 
 
 def rising_edge_within(contact, k):
     """Per row: did a contact rising edge occur in the last k rows (inclusive)? A student-side mode predictor."""
     contact = np.asarray(contact, bool)
     edge = contact & ~np.concatenate([[False], contact[:-1]])
-    out = np.zeros(len(contact), bool)
-    last = -10**9
+    out, last = np.zeros(len(contact), bool), -10**9
     for i, e in enumerate(edge):
         if e:
             last = i
@@ -74,39 +76,10 @@ def rising_edge_within(contact, k):
     return out
 
 
-def label_metrics(old_targets, advice):
-    """old_targets: (n,2) old-arm train targets. advice: list of dicts with targets, before_count, contact, bearing."""
-    a_t = np.concatenate([x['targets'] for x in advice])
-    rec, plan = mode_of(a_t)
-    o_rec, o_plan = mode_of(old_targets)
-    aug = np.concatenate([old_targets, a_t])
-    state_rec = np.concatenate([x['before_count'] > 0 for x in advice])
-    pred = {k: float(np.mean(np.concatenate([rising_edge_within(x['contact'], k) for x in advice]) == rec)) for k in (32, 45)}
-    bearing = np.concatenate([x['bearing'] for x in advice])
-    turn_corr = float(np.corrcoef(a_t[plan, 1], bearing[plan])[0, 1]) if plan.sum() > 2 else None
-    return {
-        'advice_rows': int(len(a_t)), 'old_train_rows': int(len(old_targets)),
-        'advice_recovery_fraction': float(rec.mean()), 'advice_planner_fraction': float(plan.mean()),
-        'advice_unclassified_rows': int((~rec & ~plan).sum()),
-        'old_recovery_fraction': float(o_rec.mean()), 'old_planner_fraction': float(o_plan.mean()),
-        'old_unclassified_rows': int((~o_rec & ~o_plan).sum()),
-        # Consistency of the label-derived mode with the recorded private teacher counter.
-        'recovery_rows_with_counter_before': float(state_rec[rec].mean()) if rec.any() else None,
-        'counter_rows_labelled_recovery': float(rec[state_rec].mean()) if state_rec.any() else None,
-        'advice_between_mode_forward_share': between_share(a_t[:, 0], rec),
-        'label_mean': {'old': old_targets.mean(axis=0).tolist(), 'advice': a_t.mean(axis=0).tolist(), 'augmented': aug.mean(axis=0).tolist()},
-        'planner_turn_std': {'old': float(old_targets[o_plan, 1].std()) if o_plan.any() else None,
-                             'advice': float(a_t[plan, 1].std()) if plan.any() else None},
-        'turn_abs_max': {'old': float(np.abs(old_targets[:, 1]).max()), 'advice': float(np.abs(a_t[:, 1]).max())},
-        'reported_only': {'planner_turn_vs_goal_bearing_corr': turn_corr,
-                          'mode_predicted_by_contact_edge_within_k': pred},
-    }
-
-
 def r1_fragments(targets):
-    """Filter R1 as data: maximal runs [start, stop) of planner-labelled rows; recovery rows are dropped.
-    Each run becomes its own training fragment (hidden-state reset at its start) in v5-S1."""
-    _, planner = mode_of(np.asarray(targets))
+    """Maximal runs [start, stop) of planner-labelled rows; v5-S1 trains each run as its own source
+    (hidden-state reset at its start). Equals 'drop recovery rows' only when every row is classified."""
+    _, planner = mode_of(targets)
     runs, start = [], None
     for i, keep in enumerate(planner.tolist() + [False]):
         if keep and start is None:
@@ -116,26 +89,44 @@ def r1_fragments(targets):
     return runs
 
 
-def decide(m, collapsed, t=THRESHOLDS):
-    """Outcome (a) mode averaging -> R1 filter; (b) target-space mismatch; (c) neither. Pure."""
-    lo, hi = t['turn_std_ratio_range']
-    ps = m['planner_turn_std']
-    units_ok = (m['old_unclassified_rows'] == 0 and m['advice_unclassified_rows'] == 0 and
-                m['turn_abs_max']['old'] <= math.pi + 1e-6 and m['turn_abs_max']['advice'] <= math.pi + 1e-6 and
-                ps['old'] and ps['advice'] and lo <= ps['advice'] / ps['old'] <= hi)
-    mean = m['label_mean']['augmented']
-    explained = {str(s): all(abs(collapsed[str(s)]['mean'][i] - mean[i]) <= t['collapse_tolerance'] for i in (0, 1)) for s in SEEDS}
-    checks = {'units_consistent': bool(units_ok),
-              'recovery_fraction': m['advice_recovery_fraction'] >= t['min_recovery_fraction'],
-              'between_mode_share': m['advice_between_mode_forward_share'] >= t['min_between_mode_share'],
-              'collapse_explained_every_seed': all(explained.values())}
-    if not checks['units_consistent']:
-        outcome = 'b-target-space-mismatch'
-    elif all(checks.values()):
-        outcome = 'a-mode-averaging-apply-R1'
-    else:
-        outcome = 'c-neither-stop-v5'
-    return {'outcome': outcome, 'checks': checks, 'collapse_explained_by_seed': explained, 'thresholds': t}
+def label_metrics(old_targets, advice):
+    a_t = np.concatenate([x['targets'] for x in advice])
+    rec, plan = mode_of(a_t)
+    o_rec, o_plan = mode_of(old_targets)
+    aug = np.concatenate([old_targets, a_t])
+    state_rec = np.concatenate([x['before_count'] > 0 for x in advice])
+    bearing = np.concatenate([x['bearing'] for x in advice])
+    pred = {str(k): float(np.mean(np.concatenate([rising_edge_within(x['contact'], k) for x in advice]) == rec)) for k in (32, 45)}
+
+    def means(t):
+        return {'forward': float(t[:, 0].mean()), 'turn_circular': circular_mean(t[:, 1]), 'turn_linear': float(t[:, 1].mean())}
+
+    return {
+        'advice_rows': int(len(a_t)), 'old_train_rows': int(len(old_targets)),
+        'advice_recovery_fraction': float(rec.mean()), 'old_recovery_fraction': float(o_rec.mean()),
+        'advice_unclassified_rows': int((~rec & ~plan).sum()), 'old_unclassified_rows': int((~o_rec & ~o_plan).sum()),
+        'turn_abs_max': {'old': float(np.abs(old_targets[:, 1]).max()), 'advice': float(np.abs(a_t[:, 1]).max())},
+        'recovery_rows_with_counter_before': _finite(state_rec[rec].mean()) if rec.any() else None,
+        'counter_rows_labelled_recovery': _finite(rec[state_rec].mean()) if state_rec.any() else None,
+        'label_means': {'old': means(old_targets), 'advice': means(a_t), 'augmented': means(aug)},
+        'planner_turn_std': {'old': float(old_targets[o_plan, 1].std()) if o_plan.any() else None,
+                             'advice': float(a_t[plan, 1].std()) if plan.any() else None},
+        'planner_turn_vs_goal_bearing_corr_advice': corr(a_t[plan, 1], bearing[plan]),
+        'recovery_predicted_by_contact_edge_within_k': pred,
+    }
+
+
+def units_gate(m):
+    """The only A0 gate: one shared, bounded target space."""
+    ok = (m['old_unclassified_rows'] == 0 and m['advice_unclassified_rows'] == 0 and
+          m['turn_abs_max']['old'] <= math.pi + 1e-6 and m['turn_abs_max']['advice'] <= math.pi + 1e-6)
+    return {'outcome': 'proceed-to-S1-screen' if ok else 'b-target-space-mismatch', 'units_consistent': bool(ok)}
+
+
+def collapse_summary(actions, bearings):
+    a = np.asarray(actions, float)
+    return {'ticks': int(len(a)), 'mean_forward': float(a[:, 0].mean()), 'mean_turn_circular': circular_mean(a[:, 1]),
+            'std': [float(a[:, 0].std()), float(a[:, 1].std())], 'turn_vs_goal_bearing_corr': corr(a[:, 1], bearings)}
 
 
 def _sha(path):
@@ -157,35 +148,39 @@ def load(evidence_root):
     if male_model.digest(male_model.FEATURE_PROTOCOL) != manifest['feature_protocol_sha256']:
         raise SystemExit('feature protocol differs from S0f')
     hist = np.load(root / 'male-v4-data/S0f/data/historical-arrays.npz')
-    old_train = manifest['arms']['old']['train']
     old_targets = []
-    for i, src in enumerate(old_train):
+    for i, src in enumerate(manifest['arms']['old']['train']):
         f, t = hist[f'source{i:03d}_features'], hist[f'source{i:03d}_targets']
         if len(t) != src['ticks'] or fts(f, t) != src['feature_target_sha256']:
             raise SystemExit(f'old source {i} differs from its manifest hash')
         old_targets.append(t)
     advice = []
-    for src in manifest['new_sources']:
+    for src in manifest['new_sources']:  # absolute paths, as pinned in the manifest
         rows = list(records.iter_ticks(Path(src['path']) / 'recording'))
         feats = np.stack([male_model.features(r) for r in rows])
         targs = np.stack([np.asarray(r['nav_advice_action']) for r in rows])
         if len(rows) != src['ticks'] or fts(feats, targs) != src['feature_target_sha256']:
             raise SystemExit(f'advice source {src["run_id"]} differs from its manifest hash')
         sensors = np.stack([np.asarray(r['sensors'], np.float64) for r in rows])
-        advice.append({'run_id': src['run_id'], 'feature_target_sha256': src['feature_target_sha256'],
-                       'targets': targs, 'before_count': np.array([r['nav_teacher_before'][0] for r in rows]),
+        advice.append({'run_id': src['run_id'], 'feature_target_sha256': src['feature_target_sha256'], 'targets': targs,
+                       'before_count': np.array([r['nav_teacher_before'][0] for r in rows]),
                        'contact': sensors[:, 0] > 0.5, 'bearing': np.arctan2(sensors[:, 3], sensors[:, 2])})
+    s2 = root / 'male-v4-s2/eval'
+    if _sha(s2 / 'report.json') != V4_S2_REPORT_SHA256:
+        raise SystemExit('v4 S2 report differs from its pin')
+    cases = json.loads((s2 / 'report.json').read_text())['cases']
     collapsed = {}
     for seed in SEEDS:
-        acts = []
+        acts, bears = [], []
         for scene in DEV_SCENES:
-            case = root / f'male-v4-s2/eval/dev-{scene}-seed-{seed}-augmented'
-            runs = [p for p in case.iterdir() if (p / 'recording').is_dir()]
-            if len(runs) != 1:
-                raise SystemExit(f'{case.name}: expected one recording')
-            acts += [np.asarray(r['action'], np.float64) for r in records.iter_ticks(runs[0] / 'recording')]
-        a = np.stack(acts)
-        collapsed[str(seed)] = {'ticks': int(len(a)), 'mean': a.mean(axis=0).tolist(), 'std': a.std(axis=0).tolist()}
+            name = f'dev-{scene}-seed-{seed}-augmented'
+            runs = [p for p in (s2 / name).iterdir() if (p / 'recording').is_dir()]
+            rows = list(records.iter_ticks(runs[0] / 'recording')) if len(runs) == 1 else []
+            if len(runs) != 1 or len(rows) != cases[name]['ticks']:
+                raise SystemExit(f'{name}: recording differs from the pinned S2 report')
+            acts += [np.asarray(r['action'], np.float64) for r in rows]
+            bears += [math.atan2(float(r['sensors'][3]), float(r['sensors'][2])) for r in rows]
+        collapsed[str(seed)] = collapse_summary(acts, bears)
     return np.concatenate(old_targets), advice, collapsed
 
 
@@ -194,14 +189,16 @@ def main(argv=None):
     parser.add_argument('--evidence-root', required=True)
     parser.add_argument('--output', required=True)
     args = parser.parse_args(argv)
+    head = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=Path(__file__).resolve().parents[1],
+                          capture_output=True, text=True).stdout.strip()
     old_targets, advice, collapsed = load(args.evidence_root)
     metrics = label_metrics(old_targets, advice)
-    report = {'schema': 'm7-navigation-v5-a0-v1', 'metrics': metrics, 'collapsed_v4_s2_augmented': collapsed,
-              'decision': decide(metrics, collapsed), 'qualification_claims': [],
-              # Consumed by v5-S1 only when the outcome is (a); pure function of the pinned advice targets.
+    report = {'schema': 'm7-navigation-v5-a0-v2', 'script_sha256': _sha(__file__), 'git_head': head,
+              'metrics': metrics, 'v4_s2_augmented_collapse': collapsed, 'decision': units_gate(metrics),
+              'causal_claims': [], 'qualification_claims': [],
               'r1_fragments': [{'run_id': x['run_id'], 'feature_target_sha256': x['feature_target_sha256'],
                                 'rows': int(len(x['targets'])), 'fragments': r1_fragments(x['targets'])} for x in advice]}
-    data = (json.dumps(report, indent=1, sort_keys=True) + '\n').encode()
+    data = (json.dumps(report, indent=1, sort_keys=True, allow_nan=False) + '\n').encode()
     with open(args.output, 'xb') as f:
         f.write(data); f.flush(); os.fsync(f.fileno())
     print(json.dumps({'status': 'completed', 'outcome': report['decision']['outcome'],

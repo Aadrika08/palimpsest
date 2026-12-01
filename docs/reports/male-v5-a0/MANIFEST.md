@@ -2,8 +2,8 @@
 
 | Item | Value |
 | --- | --- |
-| Protocol | `docs/plans/m7-navigation-v5-mode-consistent-advice-protocol.json` sha256 `04ba60a53305d56b164a1db625b84f1b3d9773f82d6ed403d492466484269aca` |
-| Script | `scripts/analyze_male_navigation_v5_a0.py` sha256 `4b09b4f7bdc132d2620c8871870f23a407cf7cfd316276ca0e31ca6e3e6a1585` |
+| Protocol | `docs/plans/m7-navigation-v5-mode-consistent-advice-protocol.json` sha256 `9c219f903c5ff5fbfce33796a787fbf28913b545404ac39342be40249881952d` |
+| Script | `scripts/analyze_male_navigation_v5_a0.py` sha256 `1e180685e949a552e7cf951d060f8e12863ebe22cc5feb5e8d0af6fb26781cbd` |
 | Runner | `scripts/run_research_stage.py` sha256 `a76de323489141165ede9a64797bfb20443b86f3b291f9fb8b24022a0df8ed5a` |
 | Lane / stage | navigation / `v5-A0`, k = 1, RuntimeMaxSec 300, worst case 305 CPU-s |
 | Ledger | `/home/utkarsh/.local/state/palimpsest/research-ledger.jsonl` (navigation charged before: 1,250.835227) |
@@ -25,23 +25,26 @@
 - the 12 advice recordings named by the manifest's `new_sources[].path`: the features are recomputed with
   `male_model.features`, which is byte-identical to the T-f port, and every source must hash to its manifest
   `feature_target_sha256`.
-- the 12 v4 S2 augmented recordings `E/male-v4-s2/eval/dev-{3160..3163}-seed-{10,11,12}-augmented/*/recording`. Only their recorded `action` field is read.
+- the v4 S2 `report.json` (sha256 pinned, `c96534b7…`) and its 12 augmented recordings. Each recording's tick count must equal the report's, and only the `action` and `sensors` fields are read.
 
 Any mismatch makes the script exit non-zero before it writes a report. That counts as an operational failure.
 
-## Decision (frozen in the script: `THRESHOLDS`, `decide`)
+## Decision (frozen in the script: `units_gate`)
 
 | Outcome | Meaning and next step |
 | --- | --- |
-| `a-mode-averaging-apply-R1` | units are consistent, recovery fraction ≥ 0.1, between-mode forward share ≥ 0.5, and every seed's collapse is within 0.1 of the augmented label mean on both components. Prepare v5-S1. |
-| `b-target-space-mismatch` | stop; fixing the targets is a new owner decision. |
-| `c-neither-stop-v5` | stop; publish A0 as a refutation. |
+| `proceed-to-S1-screen` | every old and advice label is planner- or recovery-valued and \|turn\| ≤ π; prepare v5-S1 |
+| `b-target-space-mismatch` | stop; fixing the targets is a new owner decision |
+
+Everything else in the report is descriptive (`causal_claims: []`). The v4 S2 per-seed action means were
+known before this script was frozen. The report also records `script_sha256` and `git_head`; the owner checks
+these against the GO record by hand, because the runner only checks lane, stage and non-empty GO fields.
 
 ## GO record (`E5/go-A0.json`; placeholders replaced by the owner)
 
 ```json
 {"decision": "GO", "lane": "navigation", "stage": "v5-A0",
- "protocol_sha256": "04ba60a53305d56b164a1db625b84f1b3d9773f82d6ed403d492466484269aca",
+ "protocol_sha256": "9c219f903c5ff5fbfce33796a787fbf28913b545404ac39342be40249881952d",
  "manifest_sha256": "<sha256 of this file>", "current_tree_head": "<CUR HEAD>",
  "scientific_attempt": true, "granted_by": "<owner>", "granted_at": "<date>"}
 ```

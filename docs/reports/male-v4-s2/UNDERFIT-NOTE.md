@@ -25,7 +25,7 @@ protocol's one-attempt rule forbids one under `cd4eb130…`.
 3160 to 3163 were read and 3170 to 3177 are locked under v4). That is a new study with its own stage chain and
 budget, not a continuation of v4. No such protocol exists or is authorised.
 
-## Erratum (2 December 2026)
+## Erratum (1 December 2026)
 
 The "Train loss" column and the phrase "terminal training loss" above are wrong about what was measured.
 `run_update_units` (`scripts/train_male_navigation_v4.py:271-324`) returns the running mean of the training
