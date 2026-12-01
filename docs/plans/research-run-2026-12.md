@@ -43,21 +43,28 @@ The paper is merged and belongs to the owner. Do not touch it.
    - The v8 branch `study/navigation-v8` is cut from `study/navigation-v7`. Rebase onto main after both merge.
 
 ## Current state (update after every step)
-- **Canonical branch:** `study/navigation-v9`, in worktree `.worktrees/navigation-v9`.
-- **v9-S1 ran** (201.8 CPU-s) with verdict `no-candidate-passed-G1`.
-  - `clip-pi2` passed on seed 10 only. `clip-pi4` failed every seed. The controls were deterministic.
-  - No-go for S2. The audit and the RESULT are pending; the evidence copies are in `docs/reports/male-v9-s1`, uncommitted.
-- **Pattern across screens.** Seeds 11 and 12 collapse in every intervention tried across v5, v7, v8 and v9 (8
-  candidates). Seed 10 sometimes recovers.
-- **Running now:** the v9 audit, and an Explore agent assessing memory feasibility.
+- **Canonical branch:** `study/navigation-v10`, in worktree `.worktrees/navigation-v10`. It contains v8 and v9.
+- **v9 is done:** audit confirmed, no candidate passed. Seed pattern: seed 10 passed in 2 of 12 non-control augmented
+  arms; seeds 11 and 12 passed in none.
+- **Memory feasibility:**
+  - The registered v3 chain is weeks of work.
+  - A warm fork would not fix the budget, because ticks dominate (about 50.8k s for the development block).
+  - Feasible instead: one "memory feasibility family". Adapt the pilot-v2 worker (`scripts/memory_decision_pilot.py`)
+    to `make_family_case` (`src/palimpsest/memory_decision_world.py:155`). Run 3 acquisitions + 12 continuations
+    (own, swapped, no-U, sham) = 15 owners, about 1,100 CPU-s, under `run_research_stage.py`.
+  - It gives the first measured memory CPU, plus one-family primary contrasts.
+- **v10 is built.** It decomposes the collapse into init seed vs data-order seed: a 3×3 factorial plus diagonals for
+  13 seeds per corpus, 32 models. Manifest `b6da6dfe…` at HEAD `2fb69dd`. Review running.
 - **Next action:**
-  - Write the v9 RESULT once the audit is back.
-  - Decide whether the navigation line continues, for example with a cheap diagnostic of when the readout dies during
-    training, or whether to pivot to memory.
-- **Ledger:** navigation 2,565.993 of 14,400.
+  - Apply the v10 review, then the GO, then run.
+  - Then the audit computes A1–A3, followed by the v10 RESULT.
+  - Then start the memory feasibility family.
+- **Ledger:** navigation 2,565.993 of 14,400; memory 0 of 43,200.
 
 ## Time boxes (IST)
-- v8-S1 started by 2026-12-04 23:59, otherwise skip v8.
+- v8-S1 started by 2026-12-04 23:59, otherwise skip v8 (done).
+- v10-S1 started by 2026-12-03 23:59.
+- Memory feasibility family: built and reviewed by 2026-12-06, run by 2026-12-07.
 - v8-S2, if earned, started by 2026-12-07 23:59.
 - Memory feasibility decision by 2026-12-07.
 - Final follow-up report by 2026-12-11.
