@@ -43,18 +43,20 @@ def fake_cgroup(tmp_path, monkeypatch, usage=2_000_000):
     return m.OwnerCgroups.discover('0::/user.slice/run-test.service/work\n', root)
 
 
-def plan_for(tmp_path):
+def plan_for(tmp_path, protocol_sha256=None):
     phase = tmp_path/'phase'
     phase.mkdir(exist_ok=True)
-    return {'repo': str(REPO), 'assets': str(tmp_path/'assets'), 'history_root': str(REPO/m.HISTORY_DIR),
+    return {'protocol_sha256': protocol_sha256 or m.PROTOCOL_SHA256, 'repo': str(REPO), 'assets': str(tmp_path/'assets'), 'history_root': str(REPO/m.HISTORY_DIR),
             'output': str(phase/'family'), 'phase_root': str(phase), 'source_identity': {}}
 
 
-def job_for(tmp_path, monkeypatch, kind='change', operation='prefix', condition=None, source=None):
+def job_for(tmp_path, monkeypatch, kind='change', operation='prefix', condition=None, source=None,
+            protocol_sha256=None, row=m.ROW):
     cgroups = fake_cgroup(tmp_path, monkeypatch)
     leaf = cgroups.create(0)
-    spec = next(s for s in m.family_specs() if s['kind'] == kind)
-    return m.make_job(spec, plan_for(tmp_path), operation, condition, source, cgroup_leaf=leaf), leaf
+    spec = next(s for s in m.family_specs(row) if s['kind'] == kind)
+    plan = plan_for(tmp_path, protocol_sha256)
+    return m.make_job(spec, plan, operation, condition, source, cgroup_leaf=leaf), leaf
 
 
 # Protocol, specs, histories, schedule -------------------------------------------------
@@ -282,7 +284,7 @@ def patch_worker(monkeypatch, native, *, truncate_at=None):
         native.update(capture(engine))
     monkeypatch.setattr(m, 'source_identity', lambda *a: {})
     monkeypatch.setattr(m, 'case_histories', lambda case, repo: {'regime': case['regime']})
-    monkeypatch.setattr(m, 'selector_for', lambda c, h: {'condition': c})
+    monkeypatch.setattr(m, 'selector_for', lambda c, h, p=None: {'condition': c})
     monkeypatch.setattr(m, 'u_for', lambda c, h: {'u': c})
     monkeypatch.setattr(m, 'capture_engine', capture)
     monkeypatch.setattr(engine_module.Engine, 'open', open_engine)
@@ -461,7 +463,8 @@ STUB = textwrap.dedent('''
 ''')
 
 
-def run_stub_stage(tmp_path, monkeypatch, behaviours=None, *, seconds_per_owner=0., stage_seconds=None):
+def run_stub_stage(tmp_path, monkeypatch, behaviours=None, *, seconds_per_owner=0., stage_seconds=None,
+                   protocol_sha256=None, row=None):
     cgroups = fake_cgroup(tmp_path, monkeypatch)
     stub = tmp_path/'stub_worker.py'
     stub.write_text(STUB)
@@ -469,7 +472,8 @@ def run_stub_stage(tmp_path, monkeypatch, behaviours=None, *, seconds_per_owner=
     monkeypatch.setenv('FAKE_CGROUP_ROOT', str(m.CGROUP_ROOT))
     monkeypatch.setattr(m, 'worker_command', lambda job: [sys.executable, '-I', str(stub), json.dumps(job)])
     monkeypatch.setattr(m, 'source_identity', lambda *a: {'fake': True})
-    monkeypatch.setattr(m, 'check_plan_documents', lambda repo: None)
+    checked = []
+    monkeypatch.setattr(m, 'check_plan_documents', lambda *args: checked.append(args))
     monkeypatch.setattr(m, 'input_ledger', lambda repo: [{'path': 'stub', 'sha256': '0'*64}])
     monkeypatch.setattr(m, 'START_FREE_BYTES', 0)
     if stage_seconds is not None:
@@ -503,6 +507,7 @@ def run_stub_stage(tmp_path, monkeypatch, behaviours=None, *, seconds_per_owner=
         return {**report, 'raw_audit_pass': True, 'capped_ticks': pilot.capped_score(report),
                 'trace_digest': behaviour.get('digest', job['spec']['kind']+('-own' if job['condition'] in ('own', 'sham') else job['condition'])),
                 'path_length': 1., 'route_commits': [], 'post_event_samples': [],
+                'continuation_wall_seconds': behaviour.get('per_tick', .05)*report['continuation_ticks'],
                 'tick_timing': m.tick_timing([{'step_latency': .01, 'latency': .05}]*report['continuation_ticks'])}
     def audit_prefix_failure(job, supervised, deadline=None):
         assert supervised['status'] == 'failed'
@@ -512,7 +517,9 @@ def run_stub_stage(tmp_path, monkeypatch, behaviours=None, *, seconds_per_owner=
     monkeypatch.setattr(m, 'audit_prefix_failure', audit_prefix_failure)
     output = tmp_path/'phase/family'
     (tmp_path/'phase').mkdir(exist_ok=True)
-    report = m.run_family(REPO, tmp_path/'assets', output, tmp_path/'phase', cgroups=cgroups)
+    report = m.run_family(REPO, tmp_path/'assets', output, tmp_path/'phase', cgroups=cgroups,
+                          protocol_sha256=protocol_sha256 or m.PROTOCOL_SHA256, row=row)
+    assert checked and checked[0][1] == (protocol_sha256 or m.PROTOCOL_SHA256)
     assert pilot.read_json(output/'report.json', 16*pilot.MiB) == json.loads(json.dumps(report))
     assert not list(cgroups.work.glob('owner-*'))  # Every leaf drained and removed.
     return report, launched, output
@@ -645,6 +652,12 @@ def test_publish_is_atomic_and_never_overwrites(tmp_path):
 
 def test_committed_protocol_and_row_screen_bind_this_code():
     m.check_plan_documents(REPO)
+    m.check_plan_documents(REPO, m.SMOKE_PROTOCOL_SHA256, 12)
+    smoke = json.loads((REPO/m.SMOKE_PLAN).read_text())
+    assert smoke['code_protocol_sha256'] == m.SMOKE_PROTOCOL_SHA256 and smoke['base_protocol_sha256'] == m.PROTOCOL_SHA256
+    assert smoke['timing_rule']['condition_wall_per_tick_max_seconds'] == m.SMOKE_TIMING_RULE['condition_wall_per_tick_max_seconds']
+    assert smoke['timing_rule']['acquisition_wall_max_seconds'] == m.SMOKE_TIMING_RULE['acquisition_wall_max_seconds']
+    assert smoke['budget']['runtime_max_sec'] == 395 and smoke['budget']['worst_case_cpu'] == 400
     plan = json.loads((REPO/m.PROTOCOL_PLAN).read_text())
     assert plan['code_protocol_sha256'] == m.PROTOCOL_SHA256
     assert plan['labels'] == {'label': 'feasibility', 'v3_development_phase': False, 'r2_complete': False, 'retries': 0}
@@ -714,3 +727,160 @@ def test_native_manifest_contract_uses_family_profile_and_m0_lineage(tmp_path, m
                          ('memory_decision_pilot_protocol_sha256', pilot.SELECTED_PILOT_PROTOCOL_SHA256),
                          ('recording_max_bytes', 384*1024**2)):
         assert not m.native_manifest_matches(job, {**manifest, field: value})
+
+
+# Smoke stage ---------------------------------------------------------------------------
+
+def test_smoke_has_its_own_hash_and_leaves_the_m1_protocol_byte_identical():
+    assert m.PROTOCOL_SHA256 == 'f6cd8624028196596d04bf5f93953de681490f58aa7d5cdb9ba44be83c34bfe2'
+    assert m.SMOKE_PROTOCOL_SHA256 == pilot.sha(m.SMOKE_PROTOCOL) != m.PROTOCOL_SHA256
+    assert m.SMOKE_PROTOCOL['base_protocol_sha256'] == m.PROTOCOL_SHA256
+    assert m.MODE_HASHES == (m.PROTOCOL_SHA256, m.SMOKE_PROTOCOL_SHA256)
+    assert m.SMOKE_ORDER == (('prefix', 'change', None), ('condition', 'change', 'no-U'))
+    for operation in ('prefix', 'condition'):
+        assert m.owner_allocation(operation, m.SMOKE_PROTOCOL_SHA256) == m.owner_allocation(operation)
+    with pytest.raises(ValueError):
+        m.owner_allocation('prefix', pilot.SELECTED_PILOT_PROTOCOL_SHA256)
+    twelve = world.make_family_case('development', 0, 12, 'change')
+    four = world.make_family_case('development', 0, 4, 'change')
+    assert twelve['geometry'] == four['geometry'] and twelve['regime'] == 'local_cue'
+    assert m.arm_schedule(twelve) == {'event_offset': 1, 'decision_offset': 2}
+
+
+def test_smoke_refuses_the_m1_row_and_m1_refuses_other_rows(tmp_path, monkeypatch):
+    with pytest.raises(ValueError, match='memory-M1 row'):
+        m.protocol_specs(m.SMOKE_PROTOCOL_SHA256, 4)
+    assert [s['kind'] for s in m.protocol_specs(m.SMOKE_PROTOCOL_SHA256, 12)] == ['change']
+    with pytest.raises(ValueError):
+        m.protocol_specs(m.PROTOCOL_SHA256, 12)
+    with pytest.raises(ValueError):
+        m.run_family(REPO, tmp_path/'assets', tmp_path/'phase/family', tmp_path,
+                     cgroups=m.OwnerCgroups(tmp_path), protocol_sha256=m.SMOKE_PROTOCOL_SHA256, row=4)
+    called = []
+    monkeypatch.setattr(m.OwnerCgroups, 'discover', classmethod(lambda cls, *a, **k: called.append(1)))
+    code = m.main(['--stage', 'smoke', '--row', '4', '--repo', str(REPO), '--assets', str(tmp_path/'a'),
+                   '--output', str(tmp_path/'phase/family'), '--phase-root', str(tmp_path/'phase')])
+    assert code == 2 and not called and not (tmp_path/'phase').exists()
+    with pytest.raises(SystemExit):
+        m.main(['--stage', 'family', '--row', '12', '--repo', str(REPO), '--assets', str(tmp_path/'a'),
+                '--output', str(tmp_path/'phase/family'), '--phase-root', str(tmp_path/'phase')])
+
+
+def test_smoke_jobs_take_the_same_validation_path(tmp_path, monkeypatch):
+    job, _ = job_for(tmp_path, monkeypatch, protocol_sha256=m.SMOKE_PROTOCOL_SHA256, row=12)
+    assert m.validate_job(job)['stage'] == 'memory-M1-smoke' and job['case']['row'] == 12
+    assert job['protocol_sha256'] == m.SMOKE_PROTOCOL_SHA256
+    row4 = copy.deepcopy(job)
+    row4['spec'] = {**job['spec'], 'row': 4, 'id': 'family-d0-r4-change'}
+    row4['case'] = world.make_family_case('development', 0, 4, 'change')
+    null = copy.deepcopy(job)
+    null['spec'] = {**job['spec'], 'kind': 'null', 'id': 'family-d0-r12-null'}
+    null['case'] = world.make_family_case('development', 0, 12, 'null')
+    m1_row = {**copy.deepcopy(job), 'protocol_sha256': m.PROTOCOL_SHA256, 'stage': 'memory-M1'}
+    for bad in (row4, null, m1_row, {**job, 'stage': 'memory-M1'}):
+        with pytest.raises(ValueError, match='Unfrozen|stage'):
+            m.validate_job(bad)
+
+
+def test_smoke_condition_must_be_no_u_and_binds_smoke_provenance(tmp_path, monkeypatch):
+    native = {}
+    patch_worker(monkeypatch, native)
+    calls = []
+    monkeypatch.setattr(m, 'selector_for', lambda c, h, p: calls.append(p) or {'condition': c})
+    native.update({'application': {'memory': {'version': 3, 'u': {}, 'selector': {},
+        'supervisor': {'phase': 'await_decision'}}, 'source_run_id': 'b'*32, 'event_prefix': {},
+        'receipts': {}}, 'rng': [4]})
+    source = tmp_path/'phase/family/runs'/('c'*32)/'snapshots/initial.snp'
+    source.parent.mkdir(parents=True)
+    source.write_bytes(b'acquired')
+    record = {'snapshot_path': str(source), 'snapshot_sha256': pilot.file_hash(source),
+              'invariant': pilot.condition_digest(native)}
+    job, _ = job_for(tmp_path, monkeypatch, operation='condition', condition='no-U', source=record,
+                     protocol_sha256=m.SMOKE_PROTOCOL_SHA256, row=12)
+    with pytest.raises(ValueError, match='owner order'):
+        m.validate_job({**job, 'condition': 'own'})
+    assert m.worker(job) == 0 and calls == [m.SMOKE_PROTOCOL_SHA256]
+    report = pilot.read_json(Path(job['output'])/'worker-report.json')
+    assert report['continuation_wall_seconds'] >= 0 and report['capped_ticks'] == 1
+
+
+def test_smoke_no_u_selector_replay_uses_the_smoke_hash():
+    import test_memory_decision as decision_fixtures
+    fixture = decision_fixtures.DecisionTests()
+    fixture.setUp()
+    fixture.case = world.make_family_case('development', 0, 12, 'change')
+    fixture.position = fixture.case['start_pose'][:2]
+    state = fixture.acquired()
+    histories = m.case_histories(fixture.case, REPO)
+    smoke = m.selector_for('no-U', histories, m.SMOKE_PROTOCOL_SHA256)
+    assert smoke['provenance_sha256'] == m.SMOKE_PROTOCOL_SHA256
+    u = m.u_for('no-U', histories)
+    job = {'snapshot_path': '/x.snp', 'case': fixture.case, 'condition': 'no-U', 'repo': str(REPO),
+           'protocol_sha256': m.SMOKE_PROTOCOL_SHA256}
+    snapshot = {'application': {'episode_step': fixture.tick, 'memory': state}}
+    final = decision.configure_selector(state, smoke, u)
+    event = {'kind': 'memory_selector_configured', 'selector': smoke, 'u': u}
+    m.replay_memory_audit(job, {'events': [event]}, snapshot, {'goal': False, 'final_memory': final})
+    with pytest.raises(ValueError, match='selector'):
+        m.replay_memory_audit({**job, 'protocol_sha256': m.PROTOCOL_SHA256}, {'events': [event]}, snapshot,
+                              {'goal': False, 'final_memory': final})
+
+
+def test_smoke_parent_runs_two_owners_end_to_end_and_evaluates_the_timing_rule(tmp_path, monkeypatch):
+    plan = {'change/no-U': {'ticks': 700, 'per_tick': .05}}
+    report, launched, output = run_stub_stage(tmp_path, monkeypatch, plan,
+                                              protocol_sha256=m.SMOKE_PROTOCOL_SHA256)
+    assert launched == ['change/acquisition', 'change/no-U']
+    assert report['status'] == 'complete' and report['label'] == 'smoke' and report['stage'] == 'memory-M1-smoke'
+    assert report['protocol_sha256'] == m.SMOKE_PROTOCOL_SHA256 and report['family']['row'] == 12
+    assert len(report['owners']) == 2 and all(r['audit']['raw_audit_pass'] for r in report['owners'])
+    condition = report['owners'][1]
+    assert condition['cpu']['cpu_seconds'] == 2.0 and condition['wall']['owner_seconds'] > 0
+    assert condition['per_tick_wall']['step_latency_seconds']['count'] == 700
+    assert condition['per_tick_wall']['step_latency_seconds']['median'] == pytest.approx(.01)
+    rule = report['timing_rule']
+    assert rule['condition_wall_per_tick_seconds'] == pytest.approx(.05)
+    assert rule['measured'] and rule['raise_m1_caps'] is False and rule['exceeded'] == []
+    assert report['family_contrasts']['own_minus_no_u']['value'] is None
+
+
+def test_smoke_timing_rule_triggers_on_slow_condition_ticks(tmp_path, monkeypatch):
+    report, _, _ = run_stub_stage(tmp_path, monkeypatch, {'change/no-U': {'ticks': 100, 'per_tick': .13}},
+                                  protocol_sha256=m.SMOKE_PROTOCOL_SHA256, row=13)
+    assert report['family']['row'] == 13
+    assert report['timing_rule']['exceeded'] == ['condition_wall_per_tick']
+    assert report['timing_rule']['raise_m1_caps'] is True
+
+
+# Launch robustness ----------------------------------------------------------------------
+
+def test_collect_failure_keeps_supervision_and_stops(tmp_path, monkeypatch):
+    real_collect = m.OwnerCgroups.collect
+    calls = []
+    def collect(self, leaf, timeout=5.):
+        calls.append(leaf)
+        if len(calls) == 1:
+            real_collect(self, leaf, timeout)  # Clean up the leaf, then report a failure.
+            raise OSError('cgroupfs vanished')
+        return real_collect(self, leaf, timeout)
+    monkeypatch.setattr(m.OwnerCgroups, 'collect', collect)
+    report, launched, output = run_stub_stage(tmp_path, monkeypatch, scored_plan())
+    first = report['owners'][0]
+    assert launched == ['change/acquisition'] and first['status'] == 'infrastructure_failure'
+    assert first['wall']['supervision_status'] == 'completed' and first['cpu']['collect_error']
+    assert report['status'] == 'infrastructure-stop'
+    saved = json.loads((output/'owners/00.json').read_text())
+    assert saved['result']['supervision']['status'] == 'completed'
+
+
+def test_process_launch_failure_removes_the_leaf(tmp_path, monkeypatch):
+    def explode(*args, **kwargs):
+        raise OSError('cannot spawn')
+    cgroups = fake_cgroup(tmp_path, monkeypatch)
+    monkeypatch.setattr(m, '_run_owner_process', explode)
+    plan = {**plan_for(tmp_path), 'row': m.ROW}
+    Path(plan['output']).mkdir()
+    with pytest.raises(OSError, match='spawn'):
+        m.launch_owner(m.family_specs()[0], plan, pilot.phase_budget(plan['phase_root']), m._now()+1000,
+                       cgroups, 0, operation='prefix')
+    assert not list(cgroups.work.glob('owner-*'))

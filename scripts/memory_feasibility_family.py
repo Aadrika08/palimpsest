@@ -23,10 +23,20 @@ and a source_identity wrapper. Everything else is imported unchanged. The declar
   (pilot :722 and worker event_tick :630);
 * owner caps: acquisition 180 s internal / 190 s outer, condition 150 s / 160 s;
 * each worker joins its own cgroup leaf ``work/owner-NN`` as its first statement; the
-  parent reads that leaf's cpu.stat after exit and rmdirs it.
+  parent reads that leaf's cpu.stat after exit and rmdirs it;
+* the pilot's selected/travel/waypoint protocol and version branches in validate_job
+  (pilot :457-467), the worker's selected-pilot storage branch (:566) and selected-pilot
+  capped-score exception (:664), and launch_owner's owner_allocation lookup (:1137) are
+  replaced by the M1/smoke protocol set (MODES) below.
+
+``--stage smoke --row R`` (memory-M1-smoke, SMOKE_PROTOCOL, own hash) runs the same code path
+for two owners on another row (default 12, never ROW): one change acquisition, then one
+no-U condition. PROTOCOL itself is unchanged by the smoke. Every M1 hash check accepts
+exactly {PROTOCOL_SHA256, SMOKE_PROTOCOL_SHA256}.
 No native work happens at import time or in --stage screen.
 """
 import argparse
+import contextlib
 import copy
 import json
 import math
@@ -95,6 +105,36 @@ PROTOCOL = {'version': 1, 'id': 'memory-M1-feasibility-family',
     'score': 'continuation ticks if goal else 900', 'v3_development_phase': False,
     'r2_complete': False, 'qualifier': QUALIFIER}
 PROTOCOL_SHA256 = sha(PROTOCOL)
+SMOKE_STAGE = 'memory-M1-smoke'
+SMOKE_DEFAULT_ROW = 12
+SMOKE_INTERNAL_SECONDS = 340
+SMOKE_ORDER = (('prefix', 'change', None), ('condition', 'change', 'no-U'))
+SMOKE_PLAN = 'docs/plans/memory-m1-smoke-protocol.json'
+SMOKE_TIMING_RULE = {'condition_wall_per_tick_max_seconds': .12, 'acquisition_wall_max_seconds': 150,
+    'condition_metric': 'condition worker continuation-loop wall seconds / continuation ticks',
+    'acquisition_metric': 'acquisition owner wall seconds (bounded_process elapsed)',
+    'consequence': 'raise the memory-M1 caps before the M1 GO; infrastructure-only change with a delta review'}
+SMOKE_QUALIFIER = ('Infrastructure smoke for memory-M1 only: two owners on a non-M1 row; no scientific, '
+                   'feasibility-contrast, R2 or v3-development claim.')
+SMOKE_PROTOCOL = {'version': 1, 'id': 'memory-M1-smoke',
+    'scope': 'infrastructure-smoke-for-memory-M1-not-a-result', 'label': 'smoke',
+    'base_protocol_sha256': PROTOCOL_SHA256, 'scenario': 'memory-decision-v2',
+    'case_generator': 'memory_decision_world.make_family_case', 'split': SPLIT, 'block': BLOCK,
+    'row': 'cli --row R; default 12; never the M1 row', 'default_row': SMOKE_DEFAULT_ROW,
+    'excluded_rows': [ROW], 'kinds': ['change'], 'conditions': ['no-U'],
+    'owner_order': [list(item) for item in SMOKE_ORDER], 'controller': 'flynn', 'device': 'cpu',
+    'retries': 0, 'acquisition_cap': 1200, 'continuation_cap': 900,
+    'arm_schedule': PROTOCOL['arm_schedule'], 'history_inputs': PROTOCOL['history_inputs'],
+    'history_lineage': LINEAGE, 'history_key': 'case.regime',
+    'acquisition_internal_seconds': ACQUISITION_SECONDS[0], 'acquisition_external_seconds': ACQUISITION_SECONDS[1],
+    'condition_internal_seconds': CONDITION_SECONDS[0], 'condition_external_seconds': CONDITION_SECONDS[1],
+    'stage_internal_seconds': SMOKE_INTERNAL_SECONDS, 'admission_margin_seconds': ADMISSION_MARGIN_SECONDS,
+    'phase_max_bytes': 8*GiB, 'start_free_bytes': 10*GiB, 'min_free_bytes': 2*GiB,
+    'headroom_bytes': 64*MiB, 'prefix_max_bytes': 512*MiB, 'continuation_max_bytes': 384*MiB,
+    'snapshot_max_bytes': 16*MiB, 'log_max_bytes': MiB, 'timing_rule': SMOKE_TIMING_RULE,
+    'v3_development_phase': False, 'r2_complete': False, 'qualifier': SMOKE_QUALIFIER}
+SMOKE_PROTOCOL_SHA256 = sha(SMOKE_PROTOCOL)
+MODE_HASHES = (PROTOCOL_SHA256, SMOKE_PROTOCOL_SHA256)
 JOB_FIELDS = pilot.JOB_FIELDS | {'cgroup_leaf'}
 CGROUP_ROOT = Path('/sys/fs/cgroup')
 LEAF_NAME = re.compile(r'owner-\d{2}')
@@ -106,9 +146,36 @@ def _now():
 
 # Specs, cases and histories ---------------------------------------------------------
 
-def family_specs():
-    return [{'id': f'family-d{BLOCK}-r{ROW}-{kind}', 'split': SPLIT, 'block': BLOCK, 'row': ROW,
+def family_specs(row=ROW):
+    return [{'id': f'family-d{BLOCK}-r{row}-{kind}', 'split': SPLIT, 'block': BLOCK, 'row': row,
              'kind': kind} for kind in KINDS]
+
+
+def protocol_mode(protocol_sha256):
+    """The only two admitted protocols; resolved at call time so tests can shorten caps."""
+    if protocol_sha256 == PROTOCOL_SHA256:
+        return {'name': 'family', 'protocol': PROTOCOL, 'stage': STAGE, 'order': OWNER_ORDER,
+                'internal_seconds': STAGE_INTERNAL_SECONDS, 'label': 'feasibility', 'qualifier': QUALIFIER,
+                'default_row': ROW, 'schema': 'memory-m1-feasibility-family-report-v1'}
+    if protocol_sha256 == SMOKE_PROTOCOL_SHA256:
+        return {'name': 'smoke', 'protocol': SMOKE_PROTOCOL, 'stage': SMOKE_STAGE, 'order': SMOKE_ORDER,
+                'internal_seconds': SMOKE_INTERNAL_SECONDS, 'label': 'smoke', 'qualifier': SMOKE_QUALIFIER,
+                'default_row': SMOKE_DEFAULT_ROW, 'schema': 'memory-m1-smoke-report-v1'}
+    raise ValueError('Unknown memory-M1 protocol')
+
+
+def protocol_specs(protocol_sha256, row):
+    """M1 admits only ROW (three kinds); the smoke admits any other development row, change only."""
+    mode = protocol_mode(protocol_sha256)
+    if type(row) is not int or not 0 <= row < 48:
+        raise ValueError('Unfrozen family row')
+    if mode['name'] == 'family':
+        if row != ROW:
+            raise ValueError('Unfrozen family row for memory-M1')
+        return family_specs(ROW)
+    if row == ROW:
+        raise ValueError('The smoke may not use the memory-M1 row')
+    return [spec for spec in family_specs(row) if spec['kind'] == 'change']
 
 
 def family_case(spec):
@@ -145,14 +212,16 @@ def case_histories(case, repo):
     return mapped_histories(case['regime'], load_histories(repo))
 
 
-def selector_for(condition, histories):
+def selector_for(condition, histories, protocol_sha256=PROTOCOL_SHA256):
+    protocol_mode(protocol_sha256)
     result = common_helpers().selector_config(condition, histories)
     if condition not in ('own', 'swapped', 'sham'):
-        result['provenance_sha256'] = PROTOCOL_SHA256
+        result['provenance_sha256'] = protocol_sha256
     return result
 
 
-def owner_allocation(operation):
+def owner_allocation(operation, protocol_sha256=PROTOCOL_SHA256):
+    protocol_mode(protocol_sha256)
     if operation == 'prefix':
         return ACQUISITION_SECONDS
     if operation == 'condition':
@@ -306,19 +375,26 @@ def validate_job(raw, *, read_only=False):
     if type(raw) is not dict or set(raw) != JOB_FIELDS or len(canonical(raw)) > 256*1024:
         raise ValueError('Unknown/missing or oversized private worker fields')
     job = copy.deepcopy(raw)
-    if type(job['version']) is not int or job['version'] != JOB_VERSION or job['protocol_sha256'] != PROTOCOL_SHA256:
+    if type(job['version']) is not int or job['version'] != JOB_VERSION or job['protocol_sha256'] not in MODE_HASHES:
         raise ValueError('Worker protocol differs')
-    if job['stage'] != STAGE or job['operation'] not in ('prefix', 'condition'):
+    mode = protocol_mode(job['protocol_sha256'])
+    if job['stage'] != mode['stage'] or job['operation'] not in ('prefix', 'condition'):
         raise ValueError('Unsupported worker stage/operation')
-    owner_allocation(job['operation'])
+    owner_allocation(job['operation'], job['protocol_sha256'])
     if job['condition'] not in (*CONDITIONS, None):
         raise ValueError('Unsupported condition')
     if job['operation'] == 'condition' and job['condition'] is None:
         raise ValueError('Scored branches require a condition')
     if job['operation'] != 'condition' and job['condition'] is not None:
         raise ValueError('Acquisition has no selector condition')
-    if job['spec'] not in family_specs():
+    try:
+        specs = protocol_specs(job['protocol_sha256'], job['spec'].get('row') if type(job['spec']) is dict else None)
+    except ValueError as error:
+        raise ValueError('Unfrozen family row, held-out or v2 case: '+str(error)) from error
+    if job['spec'] not in specs:
         raise ValueError('Unfrozen family row, held-out or v2 case')
+    if (job['operation'], job['spec']['kind'], job['condition']) not in mode['order']:
+        raise ValueError('Owner is not in this protocol\'s owner order')
     for key in ('repo', 'assets', 'history_root', 'output', 'stage_output', 'phase_root'):
         if type(job[key]) is not str or not Path(job[key]).is_absolute() or str(checked_path(job[key])) != job[key]:
             raise ValueError('Worker paths must be absolute and have no symlinks')
@@ -358,7 +434,7 @@ def worker(raw):
     started = time.monotonic()
     join_cgroup(raw['cgroup_leaf'] if type(raw) is dict else None)  # First statement: own CPU leaf.
     job = validate_job(raw)  # Must precede model import, allocation and any other write.
-    internal, _ = owner_allocation(job['operation'])
+    internal, _ = owner_allocation(job['operation'], job['protocol_sha256'])
     deadline = started+internal
     storage = phase_budget(job['phase_root'])  # Parent lease; no child lock.
     if source_identity(job['repo'], job['assets']) != job['source_identity']:
@@ -416,20 +492,22 @@ def worker(raw):
             invariant=condition_digest(initial), acquisition_ticks=engine.episode_step)
         if job['operation'] == 'condition':
             condition = job['condition']
-            engine.configure_memory_selector(selector_for(condition, histories), u=u_for(condition, histories))
+            engine.configure_memory_selector(selector_for(condition, histories, job['protocol_sha256']),
+                                             u=u_for(condition, histories))
             if condition_digest(capture_engine(engine)) != report['invariant']:
                 raise ValueError('Selector/U substitution changed preserved continuation state')
             engine.arm_memory_decision()
             report['event_tick'] = (engine.episode_step+schedule['event_offset']
                                     if job['case']['event_enabled'] else None)
             report['decision_tick'] = engine.episode_step+schedule['decision_offset']
-            start_tick = engine.episode_step
+            start_tick, loop_started = engine.episode_step, time.monotonic()
             for _ in range(900):
                 deadline_check(deadline)
                 if engine.phase != 'paused':
                     break
                 policy_step(engine)
             report['continuation_ticks'] = engine.episode_step-start_tick
+            report['continuation_wall_seconds'] = time.monotonic()-loop_started
         report['status'] = 'recorded'
     except Exception as error:
         report['error'] = {'type': type(error).__name__, 'message': str(error)}
@@ -473,7 +551,8 @@ def replay_memory_audit(job, data, snapshot, report, *, require_terminal_cue=Fal
         elif kind == 'memory_selector_configured':
             histories = case_histories(job['case'], job['repo'])
             condition = job['condition'] or 'no-U'
-            if event['selector'] != selector_for(condition, histories) or event['u'] != u_for(condition, histories):
+            if (event['selector'] != selector_for(condition, histories, job['protocol_sha256'])
+                    or event['u'] != u_for(condition, histories)):
                 raise ValueError('Retained selector substitution differs from regenerated M0 resources')
             state = memory_decision.configure_selector(state, event['selector'], event['u'])
         elif kind == 'memory_decision_armed':
@@ -584,7 +663,7 @@ def audit_prefix_failure(job, supervised, deadline=None):
     if cue_failure and [e['episode_step'] for e in packets] != list(range(total+1)):
         raise ValueError('Terminal sensor-only failure packet is missing')
     replay_memory_audit(job, data, None, report, require_terminal_cue=cue_failure)
-    if job['protocol_sha256'] == PROTOCOL_SHA256 and (cue_failure or declared_failure):
+    if job['protocol_sha256'] in MODE_HASHES and (cue_failure or declared_failure):
         reason = audit_travel_task_failure(data, report)
     result = {'status': 'failed', 'raw_audit_pass': True, 'retained_task_failure': True,
         'acquired': False, 'goal': False, 'continuation_ticks': 0, 'total_ticks': total,
@@ -690,7 +769,7 @@ def audit_run(job, supervised, deadline=None):
             if fact.get('estimate') != 'open' or evidence is None or not candidates:
                 raise ValueError('Acquired belief lacks a real initial open sample')
     replay_memory_audit(job, data, snapshot, report,
-        require_terminal_cue=job['protocol_sha256'] == PROTOCOL_SHA256
+        require_terminal_cue=job['protocol_sha256'] in MODE_HASHES
             and (report.get('outcome') or {}).get('type') == 'CueUnavailable')
     details = [e['detail'] for e in data['events'] if e['kind'] == 'memory_decision']
     commits = [d for d in details if d['kind'] == 'memory_commitment']
@@ -856,9 +935,10 @@ def make_job(spec, plan, operation, condition=None, source=None, *, cgroup_leaf)
     return {'version': JOB_VERSION, 'repo': plan['repo'], 'assets': plan['assets'],
         'history_root': plan['history_root'], 'stage_output': plan['output'], 'phase_root': plan['phase_root'],
         'output': str(Path(plan['output'])/'runs'/identifier), 'run_id': identifier,
-        'stage': STAGE, 'operation': operation, 'condition': condition, 'spec': spec,
+        'stage': protocol_mode(plan['protocol_sha256'])['stage'], 'operation': operation,
+        'condition': condition, 'spec': spec,
         'case': family_case(spec), 'source_identity': plan['source_identity'],
-        'protocol_sha256': PROTOCOL_SHA256,
+        'protocol_sha256': plan['protocol_sha256'],
         'snapshot_path': None if source is None else source['snapshot_path'],
         'snapshot_sha256': None if source is None else source['snapshot_sha256'],
         'expected_invariant': None if source is None else source['invariant'],
@@ -876,7 +956,7 @@ def _run_owner_process(command, output, outer, environment, storage):
 
 
 def launch_owner(spec, plan, storage, deadline, cgroups, index, *, operation, condition=None, source=None):
-    _, outer = owner_allocation(operation)
+    _, outer = owner_allocation(operation, plan['protocol_sha256'])
     if not admit_time(_now(), deadline, outer, ADMISSION_MARGIN_SECONDS):
         raise TimeoutError('Remaining stage allocation cannot accommodate owner and margin')
     leaf = cgroups.create(index)
@@ -893,17 +973,26 @@ def launch_owner(spec, plan, storage, deadline, cgroups, index, *, operation, co
         'NUMEXPR_NUM_THREADS': '1', 'MUJOCO_GL': 'egl', 'CUDA_VISIBLE_DEVICES': '',
         'PYTHONDONTWRITEBYTECODE': '1'}
     before = children_cpu_seconds()
-    supervised = _run_owner_process(worker_command(job), output/'supervision'/job['run_id'], outer,
-                                    environment, storage)
+    try:
+        supervised = _run_owner_process(worker_command(job), output/'supervision'/job['run_id'], outer,
+                                        environment, storage)
+    except BaseException:
+        with contextlib.suppress(Exception):
+            cgroups.collect(leaf)  # Remove the leaf (killing any member) before stopping.
+        raise
     rusage = children_cpu_seconds()-before
-    cpu = cgroups.collect(leaf)
+    try:
+        cpu = cgroups.collect(leaf)
+    except Exception as error:  # Keep the supervision record; the audit below then stops the stage.
+        cpu = {'leaf': str(leaf), 'drained': False, 'removed': False, 'killed': False,
+               'collect_error': {'type': type(error).__name__, 'message': str(error)}}
     cpu['rusage_children_seconds'] = rusage
     result = {'job_id': spec['id']+('/'+condition if condition else ''), 'run': job['output'],
         'run_id': job['run_id'], 'operation': operation, 'condition': condition, 'goal': False,
         'continuation_ticks': 0, 'status': 'failed', 'supervision': supervised, 'cpu': cpu}
     audit_started = time.monotonic()
     try:
-        if not cpu['drained'] or not cpu['removed'] or cpu['killed']:
+        if 'collect_error' in cpu or not cpu['drained'] or not cpu['removed'] or cpu['killed']:
             raise ValueError('Owner cgroup leaf did not drain and remove cleanly')
         owner = read_json(Path(job['output'])/'owner.json')
         if owner.get('cgroup') != cgroup_line(leaf, cgroups.root) or owner.get('run_id') != job['run_id']:
@@ -967,20 +1056,22 @@ def compact_owner(index, operation, kind, condition, status, result=None, reason
         'path_length_m': result.get('path_length'), 'trace_digest': result.get('trace_digest'),
         'post_event_samples': result.get('post_event_samples'),
         'cpu': ({key: cpu.get(key) for key in ('cpu_seconds', 'usage_usec', 'user_usec', 'system_usec',
-                 'rusage_children_seconds', 'drained', 'removed', 'killed')} if cpu else None),
+                 'rusage_children_seconds', 'drained', 'removed', 'killed', 'collect_error')} if cpu else None),
         'wall': ({'owner_seconds': supervision.get('elapsed_seconds'), 'worker_seconds': result.get('wall_seconds'),
                   'supervision_status': supervision.get('status'), 'returncode': supervision.get('returncode'),
-                  'parent_audit_seconds': result.get('parent_audit_seconds')}
+                  'parent_audit_seconds': result.get('parent_audit_seconds'),
+                  'continuation_wall_seconds': result.get('continuation_wall_seconds')}
                  if supervision else None),
         'per_tick_wall': result.get('tick_timing')}
 
 
 def run_owners(plan, storage, deadline, cgroups, *, launch=None):
     launch = launch_owner if launch is None else launch
-    specs = {spec['kind']: spec for spec in family_specs()}
+    mode = protocol_mode(plan['protocol_sha256'])
+    specs = {spec['kind']: spec for spec in protocol_specs(plan['protocol_sha256'], plan['row'])}
     sources, rows, full, stop = {}, [], [], None
-    for index, (operation, kind, condition) in enumerate(OWNER_ORDER):
-        outer = owner_allocation(operation)[1]
+    for index, (operation, kind, condition) in enumerate(mode['order']):
+        outer = owner_allocation(operation, plan['protocol_sha256'])[1]
         reason = None
         if stop is not None:
             reason = 'stopped-after-infrastructure-failure: '+stop
@@ -1043,10 +1134,10 @@ def family_contrasts(per_kind):
     return result
 
 
-def pair_audits(full):
+def pair_audits(full, specs):
     """Pilot pair audit only when all four conditions are scored; records ordered as CONDITIONS."""
     audits = {}
-    for spec in family_specs():
+    for spec in specs:
         kind = spec['kind']
         by_condition = {entry['result'].get('condition'): entry['result'] for entry in full
                         if entry['status'] == 'scored' and entry['label'].startswith(kind+'/')}
@@ -1069,10 +1160,32 @@ def worker_report_hashes(full):
     return hashes
 
 
+def smoke_timing(rows):
+    """Pre-declared rule: raise the M1 caps if either measured wall exceeds its threshold."""
+    acquisition = next((r for r in rows if r['operation'] == 'prefix' and r['wall']), None)
+    condition = next((r for r in rows if r['operation'] == 'condition' and r['status'] == 'scored'
+                      and r['wall'] and r['continuation_ticks']), None)
+    acquisition_wall = acquisition['wall']['owner_seconds'] if acquisition else None
+    per_tick = None
+    if condition and condition['wall'].get('continuation_wall_seconds') is not None:
+        per_tick = condition['wall']['continuation_wall_seconds']/condition['continuation_ticks']
+    exceeded = []
+    if acquisition_wall is not None and acquisition_wall > SMOKE_TIMING_RULE['acquisition_wall_max_seconds']:
+        exceeded.append('acquisition_wall')
+    if per_tick is not None and per_tick > SMOKE_TIMING_RULE['condition_wall_per_tick_max_seconds']:
+        exceeded.append('condition_wall_per_tick')
+    measured = acquisition_wall is not None and per_tick is not None
+    return {'rule': SMOKE_TIMING_RULE, 'acquisition_wall_seconds': acquisition_wall,
+            'condition_wall_per_tick_seconds': per_tick,
+            'condition_owner_wall_seconds': condition['wall']['owner_seconds'] if condition else None,
+            'exceeded': exceeded, 'measured': measured,
+            'raise_m1_caps': True if exceeded else (False if measured else None)}
+
+
 INPUT_FILES = ('scripts/memory_feasibility_family.py', 'scripts/memory_decision_pilot.py',
     'scripts/verify_memory_transfer.py', 'scripts/verify_flynn_memory_transfer.py',
     'scripts/memory_waypoint_study.py', 'scripts/run_research_stage.py',
-    HISTORY_INPUTS['own'][0], HISTORY_INPUTS['swapped'][0], PROTOCOL_PLAN, ROW_SCREEN,
+    HISTORY_INPUTS['own'][0], HISTORY_INPUTS['swapped'][0], PROTOCOL_PLAN, SMOKE_PLAN, ROW_SCREEN,
     'src/palimpsest/engine.py', 'src/palimpsest/memory.py', 'src/palimpsest/memory_decision.py',
     'src/palimpsest/memory_decision_world.py', 'src/palimpsest/memory_task.py',
     'src/palimpsest/snapshots.py', 'src/palimpsest/replay.py', 'src/palimpsest/records.py',
@@ -1083,13 +1196,21 @@ def input_ledger(repo):
     return [{'path': relative, 'sha256': file_hash(Path(repo)/relative)} for relative in INPUT_FILES]
 
 
-def check_plan_documents(repo):
+def check_plan_documents(repo, protocol_sha256=PROTOCOL_SHA256, row=ROW):
     plan = read_json(Path(repo)/PROTOCOL_PLAN, 4*MiB)
     screen = read_json(Path(repo)/ROW_SCREEN, 16*MiB)
     if plan.get('code_protocol_sha256') != PROTOCOL_SHA256 or plan.get('row') != ROW:
         raise ValueError('Protocol document does not bind this code protocol/row')
     if screen.get('chosen_row') != ROW or screen.get('chosen_row_passes') is not True:
         raise ValueError('Row screen does not admit the hard-coded ROW')
+    if protocol_mode(protocol_sha256)['name'] == 'smoke':
+        smoke = read_json(Path(repo)/SMOKE_PLAN, 4*MiB)
+        if (smoke.get('code_protocol_sha256') != SMOKE_PROTOCOL_SHA256
+                or smoke.get('base_protocol_sha256') != PROTOCOL_SHA256
+                or smoke.get('default_row') != SMOKE_DEFAULT_ROW):
+            raise ValueError('Smoke protocol document does not bind this code')
+        if row not in screen.get('passing_rows', []):
+            raise ValueError('Smoke row does not pass the committed row screen')
 
 
 def publish_json(path, value):
@@ -1112,9 +1233,13 @@ def publish_json(path, value):
         os.close(descriptor)
 
 
-def run_family(repo, assets, output, phase_root, *, cgroups, started=None, launch=None):
+def run_family(repo, assets, output, phase_root, *, cgroups, started=None, launch=None,
+               protocol_sha256=PROTOCOL_SHA256, row=None):
+    mode = protocol_mode(protocol_sha256)
+    row = mode['default_row'] if row is None else row
+    specs = protocol_specs(protocol_sha256, row)
     started = _now() if started is None else started
-    deadline = started+STAGE_INTERNAL_SECONDS
+    deadline = started+mode['internal_seconds']
     repo, assets, phase_root = checked_path(repo), checked_path(assets), checked_path(phase_root)
     if repo != REPO:
         raise ValueError('Runner checkout and --repo must match exactly')
@@ -1126,16 +1251,16 @@ def run_family(repo, assets, output, phase_root, *, cgroups, started=None, launc
         raise ValueError('Phase root overlaps immutable source inputs')
     if shutil.disk_usage(phase_root).free < START_FREE_BYTES:
         raise ValueError('Stage requires at least 10 GiB free at admission')
-    check_plan_documents(repo)
+    check_plan_documents(repo, protocol_sha256, row)
     identity = source_identity(repo, assets)
     load_histories(repo)
     from palimpsest import memory_decision_world as world
-    cases = {spec['kind']: family_case(spec) for spec in family_specs()}
+    cases = {spec['kind']: family_case(spec) for spec in specs}
     if not all(world.geometry_check(case)['valid'] for case in cases.values()):
         raise ValueError('Family geometry invalid; no native owner')
     inputs = input_ledger(repo)
-    plan = {'schema': 'memory-m1-feasibility-family-plan-v1', 'protocol': PROTOCOL,
-        'protocol_sha256': PROTOCOL_SHA256, 'repo': str(repo), 'assets': str(assets),
+    plan = {'schema': 'memory-m1-feasibility-family-plan-v1', 'protocol': mode['protocol'],
+        'protocol_sha256': protocol_sha256, 'stage': mode['stage'], 'row': row, 'repo': str(repo), 'assets': str(assets),
         'history_root': str(history_root), 'output': str(output), 'phase_root': str(phase_root),
         'source_identity': identity, 'cases': cases, 'input_hash_ledger': inputs}
     storage = phase_budget(phase_root)
@@ -1157,7 +1282,7 @@ def run_family(repo, assets, output, phase_root, *, cgroups, started=None, launc
             unchanged = source_identity(repo, assets) == identity and input_ledger(repo) == inputs
         except Exception as error:
             errors.append({'type': type(error).__name__, 'message': str(error)})
-        owners_cpu = [row['cpu'] for row in rows if row['cpu']]
+        owners_cpu = [r['cpu'] for r in rows if r['cpu'] and r['cpu'].get('cpu_seconds') is not None]
         parent = resource.getrusage(resource.RUSAGE_SELF)
         cpu = {'owner_cgroup_seconds': sum(c['cpu_seconds'] for c in owners_cpu),
             'owner_cgroup_user_seconds': sum(c['user_usec'] for c in owners_cpu)/1e6,
@@ -1170,24 +1295,26 @@ def run_family(repo, assets, output, phase_root, *, cgroups, started=None, launc
                                  'the remainder is interpreter start-up before each worker joins its leaf.')
         gates = [{'kind': kind, 'gate': 'own-sham-identical', 'passed': per_kind[kind]['own_sham_identical']}
                  for kind in KINDS]
-        report = {'schema': 'memory-m1-feasibility-family-report-v1', 'stage': STAGE,
-            'label': 'feasibility', 'v3_development_phase': False, 'r2_complete': False, 'retries': 0,
-            'qualifier': QUALIFIER, 'protocol': PROTOCOL, 'protocol_sha256': PROTOCOL_SHA256,
-            'family': {'split': SPLIT, 'block': BLOCK, 'row': ROW,
+        report = {'schema': mode['schema'], 'stage': mode['stage'],
+            'label': mode['label'], 'v3_development_phase': False, 'r2_complete': False, 'retries': 0,
+            'qualifier': mode['qualifier'], 'protocol': mode['protocol'], 'protocol_sha256': protocol_sha256,
+            'family': {'split': SPLIT, 'block': BLOCK, 'row': row,
                        'cases': {kind: case['case_sha256'] for kind, case in cases.items()},
                        'profile_sha256': cases['change']['profile_sha256'],
                        'arm_schedule': arm_schedule(cases['change'])},
             'owners': rows, 'per_kind': per_kind, 'family_contrasts': family_contrasts(per_kind),
-            'pair_audits': pair_audits(full), 'gates': gates,
+            'pair_audits': pair_audits(full, specs), 'gates': gates,
             'failed_gates': [g for g in gates if g['passed'] is False],
             'infrastructure_stop': stop, 'cpu': cpu, 'input_hash_ledger': inputs,
             'source_identity_unchanged': unchanged, 'errors': errors,
             'unattempted': [row['label'] for row in rows if row['status'] == 'unattempted'],
             'owner_worker_report_sha256': worker_report_hashes(full),
-            'stage_internal_seconds': STAGE_INTERNAL_SECONDS, 'wall_seconds': _now()-started}
+            'stage_internal_seconds': mode['internal_seconds'], 'wall_seconds': _now()-started}
+        if mode['name'] == 'smoke':
+            report['timing_rule'] = smoke_timing(rows)
         attempted = len(rows)-len(report['unattempted'])
         report['status'] = ('infrastructure-stop' if stop or errors or unchanged is not True else
-                            'complete' if attempted == len(OWNER_ORDER) else 'partial-unattempted')
+                            'complete' if attempted == len(mode['order']) else 'partial-unattempted')
         publish_json(output/'report.json', report)
     return report
 
@@ -1195,9 +1322,10 @@ def run_family(repo, assets, output, phase_root, *, cgroups, started=None, launc
 def main(argv=None):
     started = time.monotonic()
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    parser.add_argument('--stage', required=True, choices=('family', 'worker', 'screen'))
+    parser.add_argument('--stage', required=True, choices=('family', 'smoke', 'worker', 'screen'))
     for name in ('repo', 'assets', 'output', 'phase-root'):
         parser.add_argument('--'+name, type=Path)
+    parser.add_argument('--row', type=int, help='smoke row (default 12; never the memory-M1 row)')
     parser.add_argument('--worker', help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
     if args.stage == 'worker':
@@ -1212,15 +1340,26 @@ def main(argv=None):
         publish_json(safe_output(args.output, []), screen_rows())
         return 0
     if any(getattr(args, key) is None for key in ('repo', 'assets', 'output', 'phase_root')):
-        parser.error('--stage family requires --repo --assets --output --phase-root')
+        parser.error('--stage family/smoke requires --repo --assets --output --phase-root')
+    if args.stage == 'family' and args.row is not None:
+        parser.error('--row is only for --stage smoke; memory-M1 uses its frozen row')
+    protocol_sha256 = SMOKE_PROTOCOL_SHA256 if args.stage == 'smoke' else PROTOCOL_SHA256
+    row = (SMOKE_DEFAULT_ROW if args.row is None else args.row) if args.stage == 'smoke' else ROW
+    try:
+        protocol_specs(protocol_sha256, row)
+    except ValueError as error:
+        print(json.dumps({'refused': str(error)}), file=sys.stderr)
+        return 2
     try:
         cgroups = OwnerCgroups.discover()
     except CgroupUnavailable as error:
         print(json.dumps({'refused': str(error)}), file=sys.stderr)
         return 2
-    report = run_family(args.repo, args.assets, args.output, args.phase_root, cgroups=cgroups, started=started)
+    report = run_family(args.repo, args.assets, args.output, args.phase_root, cgroups=cgroups, started=started,
+                        protocol_sha256=protocol_sha256, row=row)
     print(json.dumps({'report': str(Path(args.output)/'report.json'), 'status': report['status'],
-                      'family_contrasts': {k: v['value'] for k, v in report['family_contrasts'].items()}}))
+                      'family_contrasts': {k: v['value'] for k, v in report['family_contrasts'].items()},
+                      'timing_rule': report.get('timing_rule')}))
     return 0 if report['status'] in ('complete', 'partial-unattempted') else 1
 
 
