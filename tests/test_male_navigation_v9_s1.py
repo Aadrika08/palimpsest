@@ -43,16 +43,16 @@ def test_clip_arm_schedules_equal_v4_augmented():
     d9, d4 = v9.derive(raw, SHA, A0.read_bytes()), budget.derive(raw, SHA)
     for seed in budget.SEEDS:
         assert d9['schedules'][seed, 'old-corpus'].sha256 == d4['schedules'][seed, 'old-corpus'].sha256
-        for arm in ('augmented-v4', 'clip-pi2', 'clip-pi8'):
+        for arm in ('augmented-v4', 'clip-pi2', 'clip-pi4'):
             assert d9['schedules'][seed, arm].sha256 == d4['schedules'][seed, 'augmented'].sha256
 
 
 def test_select_order():
     m = lambda arm, ps: [{'arm': arm, 'gate_G1': {'passed': bool(p)}} for p in ps]
     base = m('old-corpus', [1, 1, 1]) + m('augmented-v4', [0, 0, 0])
-    assert v9.select(base + m('clip-pi2', [1, 1, 1]) + m('clip-pi8', [1, 1, 1]))['selected_arm'] == 'clip-pi2'
-    assert v9.select(base + m('clip-pi2', [1, 0, 1]) + m('clip-pi8', [1, 1, 1]))['selected_arm'] == 'clip-pi8'
-    assert v9.select(base + m('clip-pi2', [0, 0, 0]) + m('clip-pi8', [1, 1, 0]))['verdict'] == 'no-candidate-passed-G1'
+    assert v9.select(base + m('clip-pi2', [1, 1, 1]) + m('clip-pi4', [1, 1, 1]))['selected_arm'] == 'clip-pi2'
+    assert v9.select(base + m('clip-pi2', [1, 0, 1]) + m('clip-pi4', [1, 1, 1]))['selected_arm'] == 'clip-pi4'
+    assert v9.select(base + m('clip-pi2', [0, 0, 0]) + m('clip-pi4', [1, 1, 0]))['verdict'] == 'no-candidate-passed-G1'
 
 
 def test_end_to_end_synthetic_v9(tmp_path, monkeypatch):

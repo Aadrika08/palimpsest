@@ -2,11 +2,11 @@
 
 A copy of ``train_male_navigation_v8.py`` with declared edits only (see the v9 protocol):
 * arms (ReLU readout, v4 clock 1,440 x 32, lr 1e-3, cap 1): controls ``old-corpus`` (v4 old corpus) and
-  ``augmented-v4`` (v4 augmented corpus); candidates ``clip-pi2`` and ``clip-pi8``: the v4 augmented corpus with the
-  heading target of every advice row clipped to +-pi/2 or +-pi/8 (velocity targets, features, rows and schedules
+  ``augmented-v4`` (v4 augmented corpus); candidates ``clip-pi2`` and ``clip-pi4``: the v4 augmented corpus with the
+  heading target of every advice row clipped to +-pi/2 or +-pi/4 (velocity targets, features, rows and schedules
   unchanged; old-corpus rows untouched). ``clip-pi2`` was mapped before v6-D0 ran (v6 protocol, ``r1-turnclip``,
-  here on the full advice corpus); ``clip-pi8`` is new (disclosed);
-* G1 and v5 ``select`` unchanged; candidates in order (clip-pi2, clip-pi8); readout metrics reported as in v8.
+  here on the full advice corpus); ``clip-pi4`` is new (disclosed);
+* G1 and v5 ``select`` unchanged; candidates in order (clip-pi2, clip-pi4); readout metrics reported as in v8.
 """
 import argparse
 import hashlib
@@ -29,13 +29,13 @@ LANE, STAGE = 'navigation', 'v9-S1'
 REPORT_ID, PUBLICATION_ID = 'male-navigation-v9-s1-report-v1', 'male-navigation-v9-s1-publication-v1'
 DERIVATION_SCHEMA = 'm7-navigation-v9-schedule-derivation-1'
 A0_OUTCOME = 'proceed-to-S1-screen'
-ARMS = ('old-corpus', 'augmented-v4', 'clip-pi2', 'clip-pi8')
-CONTROL, CANDIDATES = 'augmented-v4', ('clip-pi2', 'clip-pi8')
-DOSE = {'old-corpus': 0, 'augmented-v4': 12, 'clip-pi2': 12, 'clip-pi8': 12}
+ARMS = ('old-corpus', 'augmented-v4', 'clip-pi2', 'clip-pi4')
+CONTROL, CANDIDATES = 'augmented-v4', ('clip-pi2', 'clip-pi4')
+DOSE = {'old-corpus': 0, 'augmented-v4': 12, 'clip-pi2': 12, 'clip-pi4': 12}
 SCALE = {arm: 1 for arm in ARMS}
 CORPUS = {arm: f'd{DOSE[arm]}' for arm in ARMS}
 KNOBS = {arm: {'readout_activation': 'relu'} for arm in ARMS}
-HEADING_CLIP = {'clip-pi2': math.pi / 2, 'clip-pi8': math.pi / 8}
+HEADING_CLIP = {'clip-pi2': math.pi / 2, 'clip-pi4': math.pi / 4}
 LEAKY_FORMAT = 'palimpsest-male-reduced-leaky0.01-v1'
 PLANNER_FORWARD = 0.7
 # Heading only: every recorded-dev teacher target has forward exactly 0.7 (no contacts), so velocity spread is undefined.
