@@ -1,0 +1,18 @@
+{
+  "schema": "memory-regeneration-protocol-v1",
+  "protocol_id": "memory-m0-history-regeneration",
+  "status": "frozen",
+  "drafted": "2026-12-02",
+  "decision_authority": "Claude under owner delegation of 2026-12-01",
+  "why": "The two historical E/U bundles (runs/m5-acquisition-batch-20261002/{local_cue,paired_cue}-history.json, sha 016c5b5e... and 64628e37...) that own/swapped/sham memory conditions need were lost with the former brain checkout; no copy exists on this host. M0 regenerates them with the unchanged committed producer at current HEAD. The bytes will differ (fresh UUID runs, current source); they get new pins and are never presented as the 2026-10-02 bundles.",
+  "producer": "scripts/acquire_memory_history.py (unchanged; batch protocol sha computed at HEAD: 97015fefd3c207a027528517e9174baf610c8a0955d172a095bff3f1dabba599)",
+  "jobs": "8 fresh manual-controller development-history change cases: seeds 0..3 x regimes local_cue, paired_cue; one episode each; max 600 ticks; 150 s internal / 160 s child deadline; no retries",
+  "lane": "memory",
+  "stage": "memory-M0",
+  "runtime_max_sec": 1600,
+  "worst_case_cpu": 1605,
+  "outputs": "two collector bundles {local_cue,paired_cue}-history.json with their sha256, observed support and fitted U rules, per-run reports; batch result.json",
+  "success": "batch status complete (both histories admitted); an empty fitted U is an honest result and is recorded, not repaired",
+  "next": "memory-M1 (one feasibility family) is decided after M0: if both fitted U are empty, own/swapped/sham coincide with no-U and M1's contrasts are uninformative, so M1 would only measure CPU",
+  "qualification_claims": []
+}
