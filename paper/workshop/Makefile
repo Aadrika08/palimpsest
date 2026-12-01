@@ -1,4 +1,5 @@
 # AAAI-27 W23 build. Needs aaai2027.{sty,bst} from https://aaai.org/authorkit27/ (not committed).
+export TZ := UTC
 .PHONY: pdf
 pdf:
 	cd .. && python3 -B scripts/build_component_ablation.py --check
