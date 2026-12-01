@@ -1,0 +1,36 @@
+{
+  "schema": "m7-navigation-protocol-v5",
+  "protocol_id": "m7-navigation-v5-mode-consistent-advice",
+  "status": "frozen-for-A0",
+  "drafted": "2026-12-02",
+  "base_commit": "63d06ef",
+  "supersedes_draft": "docs/plans/m7-navigation-v5-budget-diagnostic.md (never run)",
+  "v4": {"protocol_sha256": "cd4eb1307f4be6f2d924142eb4202e001918c81660145db26764a410b9dcd477", "s2": "failed-gate", "s3": "locked-permanently",
+         "scenes_never_used": [3160, 3161, 3162, 3163, 3170, 3171, 3172, 3173, 3174, 3175, 3176, 3177]},
+  "corpus": {"data_manifest_sha256": "4a1be0920f01a3d36df4f9a48b7906fefbd4efd128e1ffaa1ff2759a010e2fa3",
+             "old_arrays": "male-v4-data/S0f/data/historical-arrays.npz", "advice_recordings": "male-v4-runs/S0e/collection",
+             "verify_each_source": "feature_target_sha256", "never_read": "male-v4-data/S1/train/transient-arrays.npz"},
+  "ledger": "/home/utkarsh/.local/state/palimpsest/research-ledger.jsonl",
+  "runner": "scripts/run_research_stage.py",
+  "lane": "navigation",
+  "stages": [
+    {"stage": "v5-A0", "script": "scripts/analyze_male_navigation_v5_a0.py", "runtime_max_sec": 300, "worst_case_cpu": 305,
+     "continue_if": "decision.outcome == a-mode-averaging-apply-R1", "decision_function": "decide", "thresholds": {
+       "min_recovery_fraction": 0.1, "min_between_mode_share": 0.5, "collapse_tolerance": 0.1, "turn_std_ratio_range": [0.5, 2.0]}},
+    {"stage": "v5-S1", "runtime_max_sec": 2160, "worst_case_cpu": 2165, "clock": {"updates": 1440, "rows_per_update": 32,
+     "remainder_domain": "M7-NAV-V4-REGEN-MATCHED-BUDGET-1", "seeds": [10, 11, 12], "lr": 0.001, "gradient_cap": 1},
+     "filter_R1": "drop advice rows whose label forward component equals the recovery value -0.35",
+     "gate_G1": {"split": "recorded-dev 1008-1011", "velocity_std_ratio_min": 0.5, "wrapped_heading_std_ratio_min": 0.5,
+                 "reference": "teacher-target std on the same rows", "per_channel_correlation": "> 0", "every_seed": true}},
+    {"stage": "v5-P6", "runtime_max_sec": 120, "worst_case_cpu": 125, "content": "v5 binding + one engine.py allow-list line (v4 amendment-2 invariants)"},
+    {"stage": "v5-S2", "runtime_max_sec": 4430, "worst_case_cpu": 4435, "scenes": [3180, 3181, 3182, 3183], "owners": 24,
+     "gate": "each augmented seed >= 3 of 4 goals; all owners normal"},
+    {"stage": "v5-S3", "runtime_max_sec": 8750, "worst_case_cpu": 8755, "scenes": [3190, 3191, 3192, 3193, 3194, 3195, 3196, 3197], "owners": 48,
+     "gate": "each augmented seed >= 6 of 8 goals; all owners normal", "requires": ["v5-S2 pass", "separate owner GO",
+     "measured v5 charge through v5-S2 <= 4394.164773"]}
+  ],
+  "budget": {"lane_cap": 14400, "charged_by_v4": 1250.835227, "remaining": 13149.164773, "worst_through_S2": 7030,
+             "s3_ceiling_measured_through_S2": 4394.164773},
+  "thresholds_unchanged": {"development": "3/4 per augmented seed", "heldout": "6/8 per augmented seed", "relaxation": "none"},
+  "qualification_claims": []
+}
