@@ -1,0 +1,95 @@
+{
+  "schema": "memory-feasibility-protocol-v1",
+  "protocol_id": "memory-m1-feasibility-family",
+  "status": "draft-awaiting-review-and-GO",
+  "drafted": "2026-12-02",
+  "decision_authority": "Claude under owner delegation of 2026-12-01 (GO only after an independent review)",
+  "code_protocol_sha256": "f6cd8624028196596d04bf5f93953de681490f58aa7d5cdb9ba44be83c34bfe2",
+  "code_protocol_note": "sha256 of the PROTOCOL dict in scripts/memory_feasibility_family.py (canonical JSON). The driver refuses to start unless this field and 'row' match the code.",
+  "row": 4,
+  "question": "Can one v3 development family (row 4, block 0) be acquired and continued under own / swapped / no-U / sham with real CPU FLYNN inside one memory-lane unit, and what do per-owner CPU, per-tick wall and the two primary contrasts look like for that one family?",
+  "labels": {
+    "label": "feasibility",
+    "v3_development_phase": false,
+    "r2_complete": false,
+    "retries": 0
+  },
+  "scope": "feasibility-family-not-v3-development: labelled feasibility, NOT the registered v3 development phase (docs/plans/memory-confirmatory-v3-design.md). No result here counts toward v3 development or confirmation.",
+  "design": {
+    "cases": "make_family_case('development', 0, 4, kind) for kind in (change, null, no-event); profile FAMILY_PROFILE_HASHES[0] = 4273a6211c76ddb7974cf80f98e8aa3859d11fb9250cd7882c3f5c13d4851905 (arm schedule event +1, decision +2); regime local_cue; seed 536870916",
+    "case_sha256": {
+      "change": "77ba5affe7bcf8d62cf39a5d66ae9a819d36d769d56570136b37968c95d6ab90",
+      "null": "6f4ca9fdc9e3acf86671b90f381679de6f03ba14f050c315791fd46b939e48a2",
+      "no-event": "8364797b4facc1257e36ab52e0f74a76631db94dd2cd3941c9f03c3818cc6350"
+    },
+    "row_choice": "docs/reports/memory-m1/row-screen.json: all 48 rows pass geometry_check and have a legitimate visible arrival for every authored handoff (arrival_analysis include_routes); row 4 preferred (loop radius 1.4 m, schedule +1/+2, detour x 0.6 m as in the natively run selected travel case); its worst unsafe-heading fraction equals the reference exactly. A symbolic (evaluator-only) probe with the actual M0 U shows own committing away from the closure subject while no-U and swapped commit to it on change, own != no-U/swapped on null, and all four identical on no-event.",
+    "owners": "15 sequential fresh processes: 3 acquisitions (CPU FLYNN until the memory supervisor reaches await_decision, then register the initial snapshot); then own, no-U, swapped for change, null, no-event; then the 3 shams last. Each condition owner restores its kind's acquired snapshot, configures selector + U at the boundary, arms with the profile schedule and continues to a natural outcome capped at 900 ticks.",
+    "conditions": {
+      "own": "U fitted from the case-regime M0 history; selector 'own', provenance = that bundle's sha256",
+      "swapped": "U from the other regime's M0 history; provenance = that bundle's sha256",
+      "no-U": "empty-v1 U; provenance = code_protocol_sha256",
+      "sham": "own U with selector label 'sham'; must reproduce own exactly"
+    },
+    "histories": {
+      "local_cue": ["docs/reports/memory-m0/local_cue-history.json", "055b32ef3e3554234b3eb70df15b9d2b424cebc8e5a4901e7edfc3ab42267621"],
+      "paired_cue": ["docs/reports/memory-m0/paired_cue-history.json", "c7d85452157d7beceacf3be8b3e667008f0d555fa77bcaf26b6a2468912e2729"],
+      "key": "case['regime'] (own = the case regime's bundle)",
+      "lineage_label": "regenerated-memory-M0"
+    },
+    "caps": {
+      "acquisition_ticks": 1200,
+      "continuation_ticks": 900,
+      "acquisition_seconds": "180 internal / 190 outer",
+      "condition_seconds": "150 internal / 160 outer",
+      "stage_internal_seconds": 1740,
+      "admission": "before each owner, time left to the 1,740 s internal deadline must cover the owner's outer cap + 30 s, else the owner is recorded unattempted",
+      "storage": "one storage lock; 8 GiB phase budget; recordings 512 MiB acquisition / 384 MiB condition; >= 10 GiB free at admission"
+    },
+    "measurements": [
+      "per-owner CPU from the owner's own cgroup leaf work/owner-NN (cpu.stat usage/user/system usec; leaf rmdir proves drain) plus a getrusage(RUSAGE_CHILDREN) cross-check",
+      "per-tick wall from recorded step_latency rows (env.step only; median, p95, sum), with policy latency and owner wall / ticks alongside",
+      "goal, continuation ticks and capped ticks per condition",
+      "parent getrusage(RUSAGE_SELF); the auditor reconciles owners + parent against the receipt work_cpu_seconds"
+    ]
+  },
+  "contrasts": {
+    "primary": ["own - no-U", "own - swapped"],
+    "score": "S = continuation ticks if goal else 900 (natural failures, including CueUnavailable and stall, score 900)",
+    "family_value": "equal-weight average over change, null and no-event (docs/plans/memory-confirmatory-v3-design.md:143-147)",
+    "incomplete": "if either condition of a contrast is missing for any kind, that family contrast is null and marked incomplete; never averaged over fewer kinds. A missing sham does not null the primary contrasts.",
+    "secondary": ["paired goal-success differences", "own/sham identity gate per kind", "per-kind contrasts", "pilot pair audit when all four conditions are scored"],
+    "sign": "negative = lower capped cost for own"
+  },
+  "one_attempt_rules": [
+    "no owner is ever re-run; retries 0",
+    "a natural acquisition failure marks that kind's 4 conditions unattempted; the other kinds continue",
+    "an infrastructure or audit failure (non-natural outcome, timeout, missing proof, cgroup leaf not drained/removed or not joined) stops all remaining owners",
+    "a natural task failure scores 900",
+    "an own/sham mismatch is recorded as a failed gate and the run continues",
+    "the output directory must not exist beforehand; report.json is published atomically with no overwrite"
+  ],
+  "budget": {
+    "lane": "memory",
+    "stage": "memory-M1",
+    "cpu_quota_k": 1,
+    "runtime_max_sec": 1795,
+    "worst_case_cpu": 1800,
+    "ledger_before": "memory 64.958 of 43,200 CPU-s",
+    "expected_cpu_seconds": "about 1,350-1,450 (design estimate from pilot-v2 walls: acquisition about 100 s, condition about 63 s average and up to 121 s at 900 ticks, plus parent audits and source hashing)",
+    "notes": [
+      "owner walls alone are about 3 x 100 + 12 x 63 = 1,056 s; at k = 1 CPU cannot exceed wall, so the estimate includes parent audit and hashing time",
+      "memory-M0 measured CPU at only about 29% of wall, so the measured charge may be well below the estimate",
+      "worst case 3 x 100 + 12 x 121 = 1,752 s of owner wall exceeds the 1,740 s internal deadline; time admission then records the last owners (the shams) unattempted rather than overrunning"
+    ]
+  },
+  "disclosures": [
+    "Histories are the memory-M0 regenerated bundles (2026-12-02), not the lost 2026-10-02 bundles (016c5b5e..., 64628e37...); they are new bytes with new pins.",
+    "One family only: no inferential claim, no between-family variance, no generalization.",
+    "The three cases share one family, seed and geometry; they are correlated, not independent replicates.",
+    "The oracle and broad baselines of the v3 design are dropped; only own, swapped, no-U and sham run.",
+    "Row 4 is local_cue with schedule +1/+2, so the paired_cue history mapping and the +2/+3 schedule are exercised only by unit tests, not natively.",
+    "Native family-v3 execution is unvalidated before this stage; the row screen is analytic and the symbolic probe is evaluator-only.",
+    "The driver is a declared-edit copy of scripts/memory_decision_pilot.py; that file is unchanged."
+  ],
+  "qualification_claims": []
+}
