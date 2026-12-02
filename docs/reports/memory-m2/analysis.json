@@ -1,0 +1,301 @@
+{
+ "c1": {
+  "checks": [
+   {
+    "diffs": {},
+    "owner": [
+     "change",
+     "acquisition"
+    ],
+    "passed": true
+   },
+   {
+    "diffs": {},
+    "owner": [
+     "null",
+     "acquisition"
+    ],
+    "passed": true
+   },
+   {
+    "diffs": {},
+    "owner": [
+     "no-event",
+     "acquisition"
+    ],
+    "passed": true
+   },
+   {
+    "diffs": {},
+    "owner": [
+     "change",
+     "no-U"
+    ],
+    "passed": true
+   },
+   {
+    "diffs": {},
+    "owner": [
+     "change",
+     "swapped"
+    ],
+    "passed": true
+   },
+   {
+    "diffs": {},
+    "owner": [
+     "null",
+     "no-U"
+    ],
+    "passed": true
+   },
+   {
+    "diffs": {},
+    "owner": [
+     "null",
+     "swapped"
+    ],
+    "passed": true
+   },
+   {
+    "diffs": {},
+    "owner": [
+     "no-event",
+     "no-U"
+    ],
+    "passed": true
+   },
+   {
+    "diffs": {},
+    "owner": [
+     "no-event",
+     "swapped"
+    ],
+    "passed": true
+   },
+   {
+    "diffs": {},
+    "owner": [
+     "no-event",
+     "own"
+    ],
+    "passed": true
+   },
+   {
+    "diffs": {},
+    "owner": [
+     "no-event",
+     "sham"
+    ],
+    "passed": true
+   }
+  ],
+  "passed": true
+ },
+ "contrasts_descriptive": {
+  "family_mean": {
+   "goal_own_minus_no_u": 0.0,
+   "goal_own_minus_swapped": 0.0,
+   "own_minus_no_u": -99.66666666666667,
+   "own_minus_swapped": -99.66666666666667
+  },
+  "per_kind": {
+   "change": {
+    "goal_own_minus_no_u": 0,
+    "goal_own_minus_swapped": 0,
+    "own_minus_no_u": -315,
+    "own_minus_swapped": -315
+   },
+   "no-event": {
+    "goal_own_minus_no_u": 0,
+    "goal_own_minus_swapped": 0,
+    "own_minus_no_u": 0,
+    "own_minus_swapped": 0
+   },
+   "null": {
+    "goal_own_minus_no_u": 0,
+    "goal_own_minus_swapped": 0,
+    "own_minus_no_u": 16,
+    "own_minus_swapped": 16
+   }
+  }
+ },
+ "failure_reasons": {
+  "change/acquisition": null,
+  "no-event/acquisition": null,
+  "null/acquisition": null
+ },
+ "g_sham": {
+  "passed": true,
+  "per_kind": {
+   "change": true,
+   "no-event": true,
+   "null": true
+  }
+ },
+ "infrastructure_stop": null,
+ "reacquire": {
+  "change/acquisition": {
+   "episodes": 0,
+   "first_tick": null,
+   "last_tick": null,
+   "phases": [],
+   "sides": [],
+   "targets": [],
+   "ticks": 0
+  },
+  "change/no-U": {
+   "episodes": 0,
+   "first_tick": null,
+   "last_tick": null,
+   "phases": [],
+   "sides": [],
+   "targets": [],
+   "ticks": 0
+  },
+  "change/own": {
+   "episodes": 1,
+   "first_tick": 874,
+   "last_tick": 881,
+   "phases": [
+    "follow_route"
+   ],
+   "sides": [
+    -1
+   ],
+   "targets": [
+    "memory-family-v3-a54cb2f83098a2346a9cc46e-change-goal"
+   ],
+   "ticks": 8
+  },
+  "change/sham": {
+   "episodes": 1,
+   "first_tick": 874,
+   "last_tick": 881,
+   "phases": [
+    "follow_route"
+   ],
+   "sides": [
+    -1
+   ],
+   "targets": [
+    "memory-family-v3-a54cb2f83098a2346a9cc46e-change-goal"
+   ],
+   "ticks": 8
+  },
+  "change/swapped": {
+   "episodes": 0,
+   "first_tick": null,
+   "last_tick": null,
+   "phases": [],
+   "sides": [],
+   "targets": [],
+   "ticks": 0
+  },
+  "no-event/acquisition": {
+   "episodes": 0,
+   "first_tick": null,
+   "last_tick": null,
+   "phases": [],
+   "sides": [],
+   "targets": [],
+   "ticks": 0
+  },
+  "no-event/no-U": {
+   "episodes": 0,
+   "first_tick": null,
+   "last_tick": null,
+   "phases": [],
+   "sides": [],
+   "targets": [],
+   "ticks": 0
+  },
+  "no-event/own": {
+   "episodes": 0,
+   "first_tick": null,
+   "last_tick": null,
+   "phases": [],
+   "sides": [],
+   "targets": [],
+   "ticks": 0
+  },
+  "no-event/sham": {
+   "episodes": 0,
+   "first_tick": null,
+   "last_tick": null,
+   "phases": [],
+   "sides": [],
+   "targets": [],
+   "ticks": 0
+  },
+  "no-event/swapped": {
+   "episodes": 0,
+   "first_tick": null,
+   "last_tick": null,
+   "phases": [],
+   "sides": [],
+   "targets": [],
+   "ticks": 0
+  },
+  "null/acquisition": {
+   "episodes": 0,
+   "first_tick": null,
+   "last_tick": null,
+   "phases": [],
+   "sides": [],
+   "targets": [],
+   "ticks": 0
+  },
+  "null/no-U": {
+   "episodes": 0,
+   "first_tick": null,
+   "last_tick": null,
+   "phases": [],
+   "sides": [],
+   "targets": [],
+   "ticks": 0
+  },
+  "null/own": {
+   "episodes": 1,
+   "first_tick": 872,
+   "last_tick": 882,
+   "phases": [
+    "follow_route"
+   ],
+   "sides": [
+    -1
+   ],
+   "targets": [
+    "memory-family-v3-a54cb2f83098a2346a9cc46e-null-goal"
+   ],
+   "ticks": 11
+  },
+  "null/sham": {
+   "episodes": 1,
+   "first_tick": 872,
+   "last_tick": 882,
+   "phases": [
+    "follow_route"
+   ],
+   "sides": [
+    -1
+   ],
+   "targets": [
+    "memory-family-v3-a54cb2f83098a2346a9cc46e-null-goal"
+   ],
+   "ticks": 11
+  },
+  "null/swapped": {
+   "episodes": 0,
+   "first_tick": null,
+   "last_tick": null,
+   "phases": [],
+   "sides": [],
+   "targets": [],
+   "ticks": 0
+  }
+ },
+ "reading": "R-b: memory contrast measured",
+ "schema": "memory-m2-analysis-v1",
+ "unattempted": []
+}

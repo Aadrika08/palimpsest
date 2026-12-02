@@ -1,0 +1,20 @@
+{
+ "decision": "GO",
+ "lane": "memory",
+ "stage": "memory-M2",
+ "protocol_sha256": "2f18083324b88d13dfa5415e9c5c7a3272426aae61291f2ca785ab4744068ce9",
+ "protocol_md_sha256": "c14d712961e8167b480aa2a6f392512cb38dd1fa951e8fc612885f14d5d78799",
+ "manifest_sha256": "e78e0e193d08b5cabebd0668fd8582f8cea8f2058a45d0aa93a79b3742bbf316",
+ "code_protocol_sha256": "da20791d6440cc8175881d58c1e75faa8f78c1a1907935e29efec77d6d970fda",
+ "runtime_sha256": "55d4cdf5e4e1e2860e910d35188ceee9e31ac23bbc20f235852dd1efb50eaa0a",
+ "analysis_sha256": "e472febcfde8a2926d0763115f4a9b0edff528bbfde37fa772febe1b3f8ed324",
+ "current_tree_head": "522eb5b15b702a4c808525f71e090930f6b3c31e",
+ "cpu_quota_k": 1,
+ "scientific_attempt": true,
+ "label": "feasibility (not the registered v3 development phase)",
+ "granted_by": "Claude (AI) under owner delegation of 2026-12-01",
+ "owner_delegation_words": "decide yourself for go and no-go this point onwards",
+ "basis": "independent pre-GO review APPROVE WITH CHANGES (B1 last-side rule, S1-S4 applied) and delta review APPROVE WITH CHANGES (acquisition C1 fields, stray files) applied; shared-code hunks (engine.py memory_runtime, replay.py forwarding) reviewed in both; pre-launch tests 131 passed",
+ "ai_review_note": "AI review is recorded as AI review, not human acceptance",
+ "granted_at": "2026-12-02"
+}

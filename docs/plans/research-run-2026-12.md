@@ -60,18 +60,20 @@ The paper is merged and belongs to the owner. Do not touch it.
   - Cost: v3 dev block about 51k CPU-s (1.19x the 43.2k lane); fixed per-owner overhead about 83%.
   - Memory lane: 721.522 of 43,200.
 - **Findings report written:** `docs/reports/research-run-2026-12-findings.md` (commit `a663f60`).
-- **memory-M2 (reacquire rerun of row 4)**, decided 2026-12-02 after an advisor check:
-  - Pre-registration: `docs/plans/memory-m2-reacquire-protocol.md` and `.json`. Code protocol `da20791d…`.
-  - Runtime variant `src/palimpsest/memory_decision_reacquire.py`; the frozen `memory_decision.py` is untouched.
-    Engine gains a `memory_runtime` option. The driver is `scripts/memory_m2_reacquire_family.py`, a declared-edit copy
-    of the M1 driver. Tests pin the frozen sha, the one-hunk copy, the engine diff and the driver diff.
-  - Commits `01da6a4`, `c922044`, `4c84ebb`, not pushed.
-  - An independent pre-GO review (code, protocol and hazard-screen re-derivation) is running.
+- **memory-M2 complete and audited (2026-12-02).** Reading R-b, recorded in `docs/reports/memory-m2/RESULT.md`.
+  - C1 and G-sham pass.
+  - own − no-U = own − swapped: change −315, null +16, no-event 0; all goals reached. The null +16 is a hand-off
+    cost.
+  - 566.072 CPU-s. Memory lane 1,287.594 of 43,200.
+  - The findings report is updated.
 - **Next action:**
-  1. Apply the review. Then write the manifest and GO record (`E/memory-m2/go-M2.json`, hashes from computed files only),
-     run the pre-launch checks and run once.
-  2. After PR #203 merges, rebase this branch onto main and open a PR.
-  3. Audit, write the RESULT, and update the findings report.
+  1. PR #203 merges on a green exact head (watcher running, head `6276e5b`).
+  2. Then rebase `study/memory-reacquire` onto main and open its PR.
+  3. Decide the next stage before 2026-12-11. Candidates:
+     - (a) replicate M2 on 2–3 more rows with a rule not fitted to M1 (last-seen side of the target), within the
+       memory lane;
+     - (b) close the run with the findings report.
+     Pick by expected information per CPU-s, and keep the paper untouched.
 
 ## Time boxes (IST)
 - v8-S1 started by 2026-12-04 23:59, otherwise skip v8 (done).
