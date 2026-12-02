@@ -8,7 +8,8 @@ delegation ("decide yourself for go and no-go this point onwards"). Every stage 
 - a frozen protocol and an execution manifest;
 - at least one independent AI review before it ran;
 - one attempt;
-- an independent read-only audit afterwards.
+- an independent read-only audit afterwards, except M1-smoke, which has no recorded audit. The memory hazard
+  screen in section 2 is a post-hoc script with no RESULT and no audit.
 
 Reviews and audits are AI review, not human acceptance. Thresholds were never relaxed and no paid compute was used.
 **No capability or qualification claim is made.**
@@ -28,11 +29,11 @@ checkpoints. A model passes when its heading circular-std ratio is ≥ 0.5 and i
 
 | Stage | Question | Outcome |
 | --- | --- | --- |
-| v5 (A0, S1) | Do recovery-label filtering (R1), 4× updates or both fix the collapse? | No. R1 lowers velocity error, but heading stays collapsed. |
-| v6 (D0) | Where is the signal lost? | Readout layer 2 is ≥ 93.75% never-positive in every augmented model. In the 4 models with exactly constant output it is 100%, so the output is the final bias by construction. The rule could not fire on layer 2, a calibration defect that is recorded. |
+| v5 (A0, S1) | Do recovery-label filtering (R1), 4× updates or both fix the collapse? | Not on every seed. R1 lowers velocity error, but heading stays collapsed on seeds 11–12; `augmented-4x` passes G1 on seed 10 only. |
+| v6 (D0) | Where is the signal lost? | Readout layer 2 is ≥ 93.75% never-positive in every augmented v5-S1 model. In the 4 models with exactly constant output it is 100%, so the output is the final bias by construction. The rule could not fire on layer 2, a calibration defect that is recorded. |
 | v7 | Do lr 1e-4 or gradient cap 0.1 fix it? | No. lr 1e-4 keeps layer 2 alive but barely trains; with cap 0.1, layer 2 dies anyway. |
-| v8 | Advice dose × LeakyReLU readout | Any dose ≥ 3 advice sources (1,581 rows, one scene) collapses heading under both activations. A leaky readout neither rescues nor harms. |
-| v9 | Clip advice heading targets to ±π/2 or ±π/4? | No. Advice targets are far wider than the old corpus's: median \|target\| 1.20 rad vs 0.019. |
+| v8 | Advice dose × LeakyReLU readout | Any dose ≥ 3 advice sources (1,581 rows, one scene) fails G1 under both activations. Four of those cells stay above the v10 collapse cut (ratio < 0.1) but still fail G1. A leaky readout neither rescues nor harms. |
+| v9 | Clip advice heading targets to ±π/2 or ±π/4? | Not on every seed: ±π/2 passes G1 on seed 10 only. Advice targets are far wider than the old corpus's: median \|target\| 1.20 rad vs 0.019. |
 | **v10** | **Init seed vs data-order seed** | **The initialisation seed decides (A0 init-determined; A1 9.3×).** |
 
 **Headline (v10, audited; pre-registered A0–A3).**
@@ -46,7 +47,8 @@ checkpoints. A model passes when its heading circular-std ratio is ≥ 0.5 and i
 - Data order changes the size of the escape, not whether it happens.
 
 **Reading.** Adding learner-state advice labels with wide heading targets drives this frozen-recurrence student into an
-input-independent heading output in almost every initialisation. None of the single-knob fixes tried prevents it:
+input-independent heading output in almost every initialisation. None of the single-knob fixes tried prevents it on every seed. Two arms passed G1 on seed 10 only (v5 `augmented-4x`,
+v9 `clip-pi2`). The fixes tried were:
 
 - data filtering;
 - longer training;
@@ -55,8 +57,8 @@ input-independent heading output in almost every initialisation. None of the sin
 - a leaky readout;
 - target clipping.
 
-Whether a model escapes is fixed at initialisation. This explains the v2–v4 navigation gate failures: augmented arms
-scored 0/4 on every seed.
+Whether a model escapes is fixed at initialisation. This is consistent with the v4 S2 failure, where augmented arms
+scored 0/4 on every seed. v2 used a different update budget, and v3 never reached a gate.
 
 **Scope.** Open-loop G1 only; closed-loop navigation was not tested after v4. Fixed corpus and model. The recorded-dev
 rows were reused for every look.
@@ -65,7 +67,7 @@ rows were reused for every look.
 
 **M0: recovery of the lost histories (65 CPU-s).**
 
-- The two E/U history bundles, lost with a deleted checkout, were regenerated with the unchanged producer.
+- The two E/U history bundles, lost, were regenerated with the unchanged producer.
 - The fitted U payloads are **byte-identical** to the lost 2026-10-02 bundles.
 - The bundles are now in the repository: `docs/reports/memory-m0/`.
 
@@ -83,6 +85,8 @@ rows were reused for every look.
 
 **Structural hazard (pure screen of all 48 v3 rows).**
 
+- A post-hoc pure screen (`scripts/screen_memory_exit_goal_hazard.py`), with no RESULT or audit. The per-row figure is
+  the worst case over kinds and sides.
 - In every row, 86.5–88.0% of legitimate visible exit arrivals have the goal unavailable at the hand-off; row 4 is
   87.7%.
 - A different row cannot avoid this. The v3 contrasts cannot measure memory until the hand-off is fixed.
@@ -119,6 +123,6 @@ Total: about 8,645 CPU-s, or 2.4 of 24 CPU-hours.
   new protocol. Closed-loop testing of any G1-passing model.
 - **Memory:** a reviewed hand-off reacquisition rule, followed by a reduction in per-owner overhead. Only then the
   registered v3 blocks.
-- **Puck v4:** not attempted. It uses the same analytic teacher, so the navigation findings likely apply.
+- **Puck v4:** stopped after scene-ID admission (173 CPU-s charged); no training. It uses the same analytic teacher, so the navigation findings likely apply.
 - **Owner and co-author gates:** the paper submission (due 2026-12-10), the Apache-2.0 attestations, the six-artwork
   review, second-machine reproduction and a public archive.
