@@ -1,0 +1,17 @@
+{
+ "decision": "GO",
+ "lane": "memory",
+ "stage": "memory-M1",
+ "protocol_sha256": "c89510af7fb282187982c9e849694a83ddca297f13dfa193246c1916c3268f6f",
+ "manifest_sha256": "bc37fc9c0e7d2ad8487c27b5505ef1b520bafbd5e1531b7d3f110c8cea0936f2",
+ "code_protocol_sha256_prefix": "f6cd8624",
+ "smoke_report_sha256": "aa4768321b31a48fe30748b0d455569f043161a9685b55dd9e7635e069459e88",
+ "current_tree_head": "7009625bd4aeb4151500c73e093cbe6601d9a5f5",
+ "cpu_quota_k": 1,
+ "scientific_attempt": true,
+ "label": "feasibility (not the registered v3 development phase)",
+ "granted_by": "Claude (AI) under owner delegation of 2026-12-01",
+ "owner_delegation_words": "decide yourself for go and no-go this point onwards",
+ "basis": "independent M1 review APPROVE WITH CHANGES (all applied), smoke delta review applied, memory-M1-smoke passed (audits pass, raise_m1_caps false)",
+ "granted_at": "2026-12-02"
+}
