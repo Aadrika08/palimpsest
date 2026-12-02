@@ -1,0 +1,50 @@
+{"event": "dry-run", "row": 32, "command": ["/home/utkarsh/Work/shraddha/palimpsest/.venv/bin/python", "/home/utkarsh/Work/shraddha/palimpsest/.worktrees/memory-m4/scripts/run_research_stage.py", "--lane", "memory", "--stage", "memory-M4-r32", "--cpu-quota-k", "1", "--runtime-max-sec", "1795", "--worst-case-cpu", "1800", "--ledger", "/home/utkarsh/.local/state/palimpsest/research-ledger.jsonl", "--go-record", "/home/utkarsh/Work/shraddha/palimpsest-authored-test-evidence/memory-m4-r32/go-M4-r32.json", "--receipt-dir", "/home/utkarsh/Work/shraddha/palimpsest-authored-test-evidence/memory-m4-r32/receipt", "--", "/usr/bin/env", "PYTHONDONTWRITEBYTECODE=1", "CUDA_VISIBLE_DEVICES=", "MUJOCO_GL=egl", "OMP_NUM_THREADS=1", "OPENBLAS_NUM_THREADS=1", "MKL_NUM_THREADS=1", "NUMEXPR_NUM_THREADS=1", "PYTHONPATH=/home/utkarsh/Work/shraddha/palimpsest/.worktrees/memory-m4/src:/home/utkarsh/Work/shraddha/palimpsest/.worktrees/memory-m4/scripts", "/home/utkarsh/Work/shraddha/palimpsest/.venv/bin/python", "-B", "/home/utkarsh/Work/shraddha/palimpsest/.worktrees/memory-m4/scripts/memory_m4_family.py", "--stage", "family", "--row", "32", "--repo", "/home/utkarsh/Work/shraddha/palimpsest/.worktrees/memory-m4", "--assets", "/home/utkarsh/Work/shraddha/palimpsest/data/assets/flynn", "--output", "/home/utkarsh/Work/shraddha/palimpsest-authored-test-evidence/memory-m4-r32/family", "--phase-root", "/home/utkarsh/Work/shraddha/palimpsest-authored-test-evidence/memory-m4-r32"], "at": 1796190945.5169892}
+{"event": "launch", "row": 32, "at": 1796190951.1872592}
+{"event": "done", "row": 32, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796191831.2880323}
+{"event": "launch", "row": 39, "at": 1796191831.4061835}
+{"event": "done", "row": 39, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796192556.2716446}
+{"event": "launch", "row": 15, "at": 1796192556.3276021}
+{"event": "done", "row": 15, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796193289.5354288}
+{"event": "launch", "row": 3, "at": 1796193289.5895522}
+{"event": "done", "row": 3, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796194000.8980508}
+{"event": "launch", "row": 30, "at": 1796194000.9514856}
+{"event": "done", "row": 30, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796194776.7876647}
+{"event": "launch", "row": 45, "at": 1796194776.8439054}
+{"event": "done", "row": 45, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796195564.7063115}
+{"event": "launch", "row": 6, "at": 1796195564.7573023}
+{"event": "done", "row": 6, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796196316.8056765}
+{"event": "launch", "row": 36, "at": 1796196316.8713086}
+{"event": "done", "row": 36, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796197066.5665126}
+{"event": "launch", "row": 13, "at": 1796197066.6183138}
+{"event": "done", "row": 13, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796197907.0796316}
+{"event": "launch", "row": 10, "at": 1796197907.1440096}
+{"event": "done", "row": 10, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796198680.8243155}
+{"event": "launch", "row": 24, "at": 1796198680.9082153}
+{"event": "done", "row": 24, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796199499.4208968}
+{"event": "launch", "row": 46, "at": 1796199499.529827}
+{"event": "done", "row": 46, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796200433.8782687}
+{"event": "launch", "row": 7, "at": 1796200433.9800177}
+{"event": "done", "row": 7, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796201762.797656}
+{"event": "launch", "row": 33, "at": 1796201762.979348}
+{"event": "done", "row": 33, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796203155.4984026}
+{"event": "launch", "row": 31, "at": 1796203155.766874}
+{"event": "done", "row": 31, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796204564.1190882}
+{"event": "launch", "row": 0, "at": 1796204564.2452052}
+{"event": "done", "row": 0, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796206900.308473}
+{"event": "launch", "row": 18, "at": 1796206900.486838}
+{"event": "done", "row": 18, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796208198.231641}
+{"event": "launch", "row": 21, "at": 1796208198.3478026}
+{"event": "done", "row": 21, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796209370.086335}
+{"event": "launch", "row": 26, "at": 1796209370.1941462}
+{"event": "done", "row": 26, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796210625.7171516}
+{"event": "launch", "row": 25, "at": 1796210625.888464}
+{"event": "done", "row": 25, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796211869.7320952}
+{"event": "launch", "row": 22, "at": 1796211869.8447726}
+{"event": "done", "row": 22, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796213389.0038774}
+{"event": "launch", "row": 1, "at": 1796213389.152195}
+{"event": "done", "row": 1, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796214691.2356343}
+{"event": "launch", "row": 12, "at": 1796214691.421566}
+{"event": "done", "row": 12, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796216095.2237554}
+{"event": "launch", "row": 20, "at": 1796216095.3502755}
+{"event": "done", "row": 20, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796217593.7235343}
+{"event": "batch-complete", "at": 1796217593.723644}

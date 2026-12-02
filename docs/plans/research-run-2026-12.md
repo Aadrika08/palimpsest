@@ -47,8 +47,6 @@ The paper is merged and belongs to the owner. Do not touch it.
   - Key finding (v10): the collapse is set by the initialisation seed. 12 of 13 advice-augmented seeds collapse;
     0 of 13 on the old corpus.
   - Navigation lane: 3,076.891 of 14,400.
-- **Canonical branch for this state file is now `study/memory-reacquire`** (worktree `.worktrees/memory-reacquire`,
-  cut from `study/memory-feasibility` at `822ecdd`).
 - **Memory** (worktree `.worktrees/memory-feasibility`, branch `study/memory-feasibility`, PR #203):
   - **M0:** E/U bundles regenerated; U byte-identical to the lost 2026-10-02 bundles (65 CPU-s, audited).
   - **M1-smoke:** row 12, 97.8 CPU-s; audits pass on real v3 recordings; cgroup CPU measured.
@@ -67,14 +65,36 @@ The paper is merged and belongs to the owner. Do not touch it.
   - Caveats: three independent trajectories; the side rule went the long way in 2 of 4 searches (row 9).
   - `docs/reports/memory-m3/RESULT.md`.
   - Memory lane 2,956.627 of 43,200.
-- PR #203 is merged (main `e878b2b`).
+- PRs #203 and #204 (M0–M3 and findings) are merged; main `ba76bc9`.
+- **Canonical branch for this state file is now `study/memory-m4`** (worktree `.worktrees/memory-m4`).
+- **Git identity from 2026-12-02 (owner):** commits are authored by Aadrika Maurya <aadrikamaurya@gmail.com> and pushed
+  as Aadrika08, in this project only.
+  - Repo-local `user.*`, plus `credential.https://github.com.username=Aadrika08`.
+  - gh commands for this project run with `GH_TOKEN=$(gh auth token --user Aadrika08)`.
+- **memory-M4 complete and audited (2026-12-02, PASS WITH NOTES).** `docs/reports/memory-m4/RESULT.md`.
+  - 24 seeded rows of unregistered development block 1, run 11:26–18:49 IST from tree `837c785`; no HALT.
+  - 22/24 complete (95% CI 0.730–0.990); probe/native agreement 288/288; 22/22 rows with every checked prediction
+    met (33/33 registered count); 11/11 determinism checks.
+  - Rows 12 and 22 are one exit-orbit geometry (`waypoint_timeout`), not two independent failures.
+  - The side rule went the long way in 7 of 32 physically distinct searches, always on goal searches with the goal
+    behind-left.
+  - Cost 19,913.386 CPU-s (+45%): the host ran on battery from 14:02, with a low-battery suspend 15:30–15:45. Part of
+    the slowdown persisted after recharge, unexplained.
+  - Memory lane 22,870.013 of 43,200. Ledger total 26,120.1 CPU-s (7.26 CPU-h); about 8.55 CPU-h including the
+    report-based charges.
+- **Precondition for any further native stage:** AC power and a confirmed per-tick CPU near ~100 ms. One owner used
+  128.6 s of its 150 s deadline in the slow regime.
+- **Owner decisions pending (in the findings report and the M4 RESULT):**
+  - whether M2–M4 enter the paper (freeze 2026-12-08);
+  - whether a registered phase excludes block-0 rows 4, 9, 17 and 42 (run by M1–M3 under a different runtime and 4
+    of 9 conditions);
+  - lingering is off, so a long batch assumes the owner stays logged in.
+- **Possible next stage (not decided):** the other 24 block-1 rows. btrfs compression made the real disk cost about
+  0.3 GiB per row, so they would likely fit. It needs its own manifest, review and GO, after the host precondition.
 - **Next action:**
-  1. Merge main into `study/memory-reacquire` (never rebase: GO records pin `522eb5b` and `cc3682c`), then open its
-     PR. A background watcher merges it on a green exact head.
-  2. Remaining window to 2026-12-11. Options:
-     - (a) a better non-privileged hand-off rule (v-next; needs a state field, hence a runtime review);
-     - (b) stop and polish the findings report.
-     Decide by expected information per CPU-s. The paper stays the owner's.
+  1. Merge the M4 PR from `study/memory-m4` on a green exact head, as Aadrika08.
+  2. Then decide on the remaining block-1 rows or a better hand-off rule, or close memory and write the final
+     follow-up report (due 2026-12-11).
 
 ## Time boxes (IST)
 - v8-S1 started by 2026-12-04 23:59, otherwise skip v8 (done).

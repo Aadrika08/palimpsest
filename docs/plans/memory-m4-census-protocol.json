@@ -1,0 +1,378 @@
+{
+ "schema": "memory-m4-census-plan-v1",
+ "protocol_id": "memory-M4-block1-census",
+ "status": "pre-registration",
+ "drafted": "2026-12-02",
+ "decision_authority": "Claude (AI) under owner delegation of 2026-12-01; AI review is not human acceptance",
+ "code_protocol_sha256": "e0e73aa5756dfb0a11f54fd856fd0fa1f33ecc779aebb0fe791bd8dc65420b36",
+ "block": 1,
+ "rows": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47
+ ],
+ "human_protocol": "docs/plans/memory-m4-census-protocol.md",
+ "block_choice": "development block 1: unregistered (grep of scripts/src/tests/docs/plans finds no claim; the registered v3 phases use development block 0 and a separately drawn held-out block in the held-out seed partition)",
+ "row_screen": {
+  "path": "docs/reports/memory-m4/row-screen-block1.json",
+  "sha256": "c3b3990552422c2016716d5ae942881ba366e4dd429bf755d412dd04dde67131",
+  "passing_rows": 48
+ },
+ "probe": {
+  "path": "docs/reports/memory-m4/commitment-probe-block1.json",
+  "sha256": "1f9e30070aec9388f3379a5d0f3bf0b13f5fd4839e0ed3fe6bbf775af81463c7",
+  "summary": {
+   "local_cue/avoid/specific-change=True": 12,
+   "local_cue/same/specific-change=True": 12,
+   "paired_cue/avoid/specific-change=True": 12,
+   "paired_cue/same/specific-change=True": 12
+  }
+ },
+ "predictions_change_kind": {
+  "0": {
+   "no-U": "<0",
+   "swapped": "<0"
+  },
+  "1": {
+   "no-U": "<0",
+   "swapped": "<0"
+  },
+  "2": {
+   "no-U": "0",
+   "swapped": "<0"
+  },
+  "3": {
+   "no-U": "0",
+   "swapped": "<0"
+  },
+  "4": {
+   "no-U": "<0",
+   "swapped": "<0"
+  },
+  "5": {
+   "no-U": "<0",
+   "swapped": "<0"
+  },
+  "6": {
+   "no-U": "0",
+   "swapped": "<0"
+  },
+  "7": {
+   "no-U": "0",
+   "swapped": "<0"
+  },
+  "8": {
+   "no-U": "<0",
+   "swapped": "<0"
+  },
+  "9": {
+   "no-U": "<0",
+   "swapped": "<0"
+  },
+  "10": {
+   "no-U": "0",
+   "swapped": "<0"
+  },
+  "11": {
+   "no-U": "0",
+   "swapped": "<0"
+  },
+  "12": {
+   "no-U": "<0",
+   "swapped": "<0"
+  },
+  "13": {
+   "no-U": "<0",
+   "swapped": "<0"
+  },
+  "14": {
+   "no-U": "0",
+   "swapped": "<0"
+  },
+  "15": {
+   "no-U": "0",
+   "swapped": "<0"
+  },
+  "16": {
+   "no-U": "0",
+   "swapped": "<0"
+  },
+  "17": {
+   "no-U": "0",
+   "swapped": "<0"
+  },
+  "18": {
+   "no-U": "<0",
+   "swapped": "<0"
+  },
+  "19": {
+   "no-U": "<0",
+   "swapped": "<0"
+  },
+  "20": {
+   "no-U": "0",
+   "swapped": "<0"
+  },
+  "21": {
+   "no-U": "0",
+   "swapped": "<0"
+  },
+  "22": {
+   "no-U": "<0",
+   "swapped": "<0"
+  },
+  "23": {
+   "no-U": "<0",
+   "swapped": "<0"
+  },
+  "24": {
+   "no-U": "0",
+   "swapped": "<0"
+  },
+  "25": {
+   "no-U": "0",
+   "swapped": "<0"
+  },
+  "26": {
+   "no-U": "<0",
+   "swapped": "<0"
+  },
+  "27": {
+   "no-U": "<0",
+   "swapped": "<0"
+  },
+  "28": {
+   "no-U": "0",
+   "swapped": "<0"
+  },
+  "29": {
+   "no-U": "0",
+   "swapped": "<0"
+  },
+  "30": {
+   "no-U": "<0",
+   "swapped": "<0"
+  },
+  "31": {
+   "no-U": "<0",
+   "swapped": "<0"
+  },
+  "32": {
+   "no-U": "<0",
+   "swapped": "<0"
+  },
+  "33": {
+   "no-U": "<0",
+   "swapped": "<0"
+  },
+  "34": {
+   "no-U": "0",
+   "swapped": "<0"
+  },
+  "35": {
+   "no-U": "0",
+   "swapped": "<0"
+  },
+  "36": {
+   "no-U": "<0",
+   "swapped": "<0"
+  },
+  "37": {
+   "no-U": "<0",
+   "swapped": "<0"
+  },
+  "38": {
+   "no-U": "0",
+   "swapped": "<0"
+  },
+  "39": {
+   "no-U": "0",
+   "swapped": "<0"
+  },
+  "40": {
+   "no-U": "0",
+   "swapped": "<0"
+  },
+  "41": {
+   "no-U": "0",
+   "swapped": "<0"
+  },
+  "42": {
+   "no-U": "<0",
+   "swapped": "<0"
+  },
+  "43": {
+   "no-U": "<0",
+   "swapped": "<0"
+  },
+  "44": {
+   "no-U": "0",
+   "swapped": "<0"
+  },
+  "45": {
+   "no-U": "0",
+   "swapped": "<0"
+  },
+  "46": {
+   "no-U": "<0",
+   "swapped": "<0"
+  },
+  "47": {
+   "no-U": "<0",
+   "swapped": "<0"
+  }
+ },
+ "prediction_counts": {
+  "signed": 72,
+  "zero_determinism": 24,
+  "unspecified": 0
+ },
+ "launch_order": {
+  "rule": "random.Random(20261203).shuffle(list(range(48)))",
+  "order": [
+   32,
+   39,
+   15,
+   3,
+   30,
+   45,
+   6,
+   36,
+   13,
+   10,
+   24,
+   46,
+   7,
+   33,
+   31,
+   0,
+   18,
+   21,
+   26,
+   25,
+   22,
+   1,
+   12,
+   20,
+   4,
+   16,
+   14,
+   29,
+   38,
+   43,
+   37,
+   42,
+   35,
+   9,
+   28,
+   27,
+   40,
+   41,
+   47,
+   23,
+   34,
+   5,
+   44,
+   17,
+   19,
+   11,
+   2,
+   8
+  ]
+ },
+ "analysis": "scripts/analyze_memory_m4.py",
+ "search_screen": "scripts/memory_search_sides.py",
+ "budget": {
+  "lane": "memory",
+  "expected_cpu_seconds_per_row": 570,
+  "worst_case_cpu_seconds_per_row": 1800,
+  "lane_charged_before": 2956.627,
+  "expected_total_cpu_seconds": 13680,
+  "aggregate_before": {
+   "ledger_cpu_seconds": 6206.7,
+   "with_report_based_audit_final_cpu_hours": 3.0
+  }
+ },
+ "qualification_claims": "none; feasibility census of one unregistered development block, n=1 per cell",
+ "sample": {
+  "rule": "first 24 rows of launch_order.order",
+  "rows": [
+   32,
+   39,
+   15,
+   3,
+   30,
+   45,
+   6,
+   36,
+   13,
+   10,
+   24,
+   46,
+   7,
+   33,
+   31,
+   0,
+   18,
+   21,
+   26,
+   25,
+   22,
+   1,
+   12,
+   20
+  ],
+  "reason": "disk: ~1.2 GiB raw evidence per row, ~44 GiB free, driver start floor 10 GiB; no evidence deleted or compressed",
+  "denominator": 24,
+  "prediction_counts": {
+   "signed": 37,
+   "zero_determinism": 11
+  }
+ },
+ "stop_rules": "halt (HALT file) on kill/timeout, incomplete receipt, driver infrastructure stop (rc 1), launcher refusal or exception, free disk < 11.5 GiB; resume only after review with the halted row in decision.reviewed_halted_rows; never relaunched"
+}

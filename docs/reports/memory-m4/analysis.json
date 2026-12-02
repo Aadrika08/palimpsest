@@ -1,0 +1,2576 @@
+{
+ "block": 1,
+ "completion": {
+  "clopper_pearson_95": [
+   0.7300271984423963,
+   0.9897436587187498
+  ],
+  "complete": 22,
+  "of": 24
+ },
+ "determinism_checks": {
+  "checked": 11,
+  "met": 11
+ },
+ "probe_native_agreement_all_cells": {
+  "agree": 288,
+  "checked": 288,
+  "mismatches": []
+ },
+ "readings": {
+  "complete": 22,
+  "incomplete: descriptive only": 2
+ },
+ "rows": [
+  {
+   "all_cell_agreement": {
+    "agree": 12,
+    "checked": 12,
+    "mismatches": []
+   },
+   "change_pattern": "avoid",
+   "change_predictions": {
+    "own_minus_no_u": {
+     "checked": true,
+     "met": true,
+     "observed": -316,
+     "predicted": "<0",
+     "role": "substantive"
+    },
+    "own_minus_swapped": {
+     "checked": true,
+     "met": true,
+     "observed": -316,
+     "predicted": "<0",
+     "role": "substantive"
+    }
+   },
+   "complete": true,
+   "contrasts": {
+    "change": {
+     "own_minus_no_u": -316,
+     "own_minus_swapped": -316
+    },
+    "no-event": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": 0
+    },
+    "null": {
+     "own_minus_no_u": 95,
+     "own_minus_swapped": 95
+    }
+   },
+   "controls": {
+    "g_sham": {
+     "change": true,
+     "no-event": true,
+     "null": true
+    },
+    "no_event_identical": true,
+    "passed": true
+   },
+   "failures": {},
+   "infrastructure_stop": null,
+   "probe_native_agreement": {
+    "no-U": true,
+    "own": true,
+    "sham": true,
+    "swapped": true
+   },
+   "reacquire": {
+    "change/no-U": {
+     "episodes": 2,
+     "first_tick": 1204,
+     "last_tick": 1305,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-2c13ab0bfaf45f0d101bff25-change-goal",
+      "memory-family-v3-2c13ab0bfaf45f0d101bff25-change-subject-z-exit"
+     ],
+     "ticks": 66
+    },
+    "change/own": {
+     "episodes": 2,
+     "first_tick": 876,
+     "last_tick": 989,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-2c13ab0bfaf45f0d101bff25-change-goal",
+      "memory-family-v3-2c13ab0bfaf45f0d101bff25-change-subject-z-exit"
+     ],
+     "ticks": 83
+    },
+    "change/sham": {
+     "episodes": 2,
+     "first_tick": 876,
+     "last_tick": 989,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-2c13ab0bfaf45f0d101bff25-change-goal",
+      "memory-family-v3-2c13ab0bfaf45f0d101bff25-change-subject-z-exit"
+     ],
+     "ticks": 83
+    },
+    "change/swapped": {
+     "episodes": 2,
+     "first_tick": 1204,
+     "last_tick": 1305,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-2c13ab0bfaf45f0d101bff25-change-goal",
+      "memory-family-v3-2c13ab0bfaf45f0d101bff25-change-subject-z-exit"
+     ],
+     "ticks": 66
+    },
+    "null/own": {
+     "episodes": 2,
+     "first_tick": 875,
+     "last_tick": 992,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-2c13ab0bfaf45f0d101bff25-null-goal",
+      "memory-family-v3-2c13ab0bfaf45f0d101bff25-null-subject-z-exit"
+     ],
+     "ticks": 86
+    },
+    "null/sham": {
+     "episodes": 2,
+     "first_tick": 875,
+     "last_tick": 992,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-2c13ab0bfaf45f0d101bff25-null-goal",
+      "memory-family-v3-2c13ab0bfaf45f0d101bff25-null-subject-z-exit"
+     ],
+     "ticks": 86
+    }
+   },
+   "reading": "complete",
+   "regime": "local_cue",
+   "row": 32,
+   "search_sides": {
+    "distinct_episodes": 8,
+    "distinct_long_way": 4,
+    "distinct_search_ticks": 301
+   },
+   "unattempted": []
+  },
+  {
+   "all_cell_agreement": {
+    "agree": 12,
+    "checked": 12,
+    "mismatches": []
+   },
+   "change_pattern": "same",
+   "change_predictions": {
+    "own_minus_no_u": {
+     "checked": true,
+     "met": true,
+     "observed": 0,
+     "predicted": "0",
+     "role": "determinism-check"
+    },
+    "own_minus_swapped": {
+     "checked": true,
+     "met": true,
+     "observed": -350,
+     "predicted": "<0",
+     "role": "substantive"
+    }
+   },
+   "complete": true,
+   "contrasts": {
+    "change": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": -350
+    },
+    "no-event": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": 0
+    },
+    "null": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": -7
+    }
+   },
+   "controls": {
+    "g_sham": {
+     "change": true,
+     "no-event": true,
+     "null": true
+    },
+    "no_event_identical": true,
+    "passed": true
+   },
+   "failures": {},
+   "infrastructure_stop": null,
+   "probe_native_agreement": {
+    "no-U": true,
+    "own": true,
+    "sham": true,
+    "swapped": true
+   },
+   "reacquire": {},
+   "reading": "complete",
+   "regime": "paired_cue",
+   "row": 39,
+   "search_sides": {
+    "distinct_episodes": 0,
+    "distinct_long_way": 0,
+    "distinct_search_ticks": 0
+   },
+   "unattempted": []
+  },
+  {
+   "all_cell_agreement": {
+    "agree": 12,
+    "checked": 12,
+    "mismatches": []
+   },
+   "change_pattern": "same",
+   "change_predictions": {
+    "own_minus_no_u": {
+     "checked": true,
+     "met": true,
+     "observed": 0,
+     "predicted": "0",
+     "role": "determinism-check"
+    },
+    "own_minus_swapped": {
+     "checked": true,
+     "met": true,
+     "observed": -329,
+     "predicted": "<0",
+     "role": "substantive"
+    }
+   },
+   "complete": true,
+   "contrasts": {
+    "change": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": -329
+    },
+    "no-event": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": 0
+    },
+    "null": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": -40
+    }
+   },
+   "controls": {
+    "g_sham": {
+     "change": true,
+     "no-event": true,
+     "null": true
+    },
+    "no_event_identical": true,
+    "passed": true
+   },
+   "failures": {},
+   "infrastructure_stop": null,
+   "probe_native_agreement": {
+    "no-U": true,
+    "own": true,
+    "sham": true,
+    "swapped": true
+   },
+   "reacquire": {
+    "null/swapped": {
+     "episodes": 1,
+     "first_tick": 839,
+     "last_tick": 839,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-d0a96cd94a5f3dc285249f0e-null-subject-z-exit"
+     ],
+     "ticks": 1
+    }
+   },
+   "reading": "complete",
+   "regime": "paired_cue",
+   "row": 15,
+   "search_sides": {
+    "distinct_episodes": 1,
+    "distinct_long_way": 0,
+    "distinct_search_ticks": 1
+   },
+   "unattempted": []
+  },
+  {
+   "all_cell_agreement": {
+    "agree": 12,
+    "checked": 12,
+    "mismatches": []
+   },
+   "change_pattern": "same",
+   "change_predictions": {
+    "own_minus_no_u": {
+     "checked": true,
+     "met": true,
+     "observed": 0,
+     "predicted": "0",
+     "role": "determinism-check"
+    },
+    "own_minus_swapped": {
+     "checked": true,
+     "met": true,
+     "observed": -301,
+     "predicted": "<0",
+     "role": "substantive"
+    }
+   },
+   "complete": true,
+   "contrasts": {
+    "change": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": -301
+    },
+    "no-event": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": 0
+    },
+    "null": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": -19
+    }
+   },
+   "controls": {
+    "g_sham": {
+     "change": true,
+     "no-event": true,
+     "null": true
+    },
+    "no_event_identical": true,
+    "passed": true
+   },
+   "failures": {},
+   "infrastructure_stop": null,
+   "probe_native_agreement": {
+    "no-U": true,
+    "own": true,
+    "sham": true,
+    "swapped": true
+   },
+   "reacquire": {},
+   "reading": "complete",
+   "regime": "paired_cue",
+   "row": 3,
+   "search_sides": {
+    "distinct_episodes": 0,
+    "distinct_long_way": 0,
+    "distinct_search_ticks": 0
+   },
+   "unattempted": []
+  },
+  {
+   "all_cell_agreement": {
+    "agree": 12,
+    "checked": 12,
+    "mismatches": []
+   },
+   "change_pattern": "avoid",
+   "change_predictions": {
+    "own_minus_no_u": {
+     "checked": true,
+     "met": true,
+     "observed": -347,
+     "predicted": "<0",
+     "role": "substantive"
+    },
+    "own_minus_swapped": {
+     "checked": true,
+     "met": true,
+     "observed": -347,
+     "predicted": "<0",
+     "role": "substantive"
+    }
+   },
+   "complete": true,
+   "contrasts": {
+    "change": {
+     "own_minus_no_u": -347,
+     "own_minus_swapped": -347
+    },
+    "no-event": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": 0
+    },
+    "null": {
+     "own_minus_no_u": -1,
+     "own_minus_swapped": -1
+    }
+   },
+   "controls": {
+    "g_sham": {
+     "change": true,
+     "no-event": true,
+     "null": true
+    },
+    "no_event_identical": true,
+    "passed": true
+   },
+   "failures": {},
+   "infrastructure_stop": null,
+   "probe_native_agreement": {
+    "no-U": true,
+    "own": true,
+    "sham": true,
+    "swapped": true
+   },
+   "reacquire": {},
+   "reading": "complete",
+   "regime": "local_cue",
+   "row": 30,
+   "search_sides": {
+    "distinct_episodes": 0,
+    "distinct_long_way": 0,
+    "distinct_search_ticks": 0
+   },
+   "unattempted": []
+  },
+  {
+   "all_cell_agreement": {
+    "agree": 12,
+    "checked": 12,
+    "mismatches": []
+   },
+   "change_pattern": "same",
+   "change_predictions": {
+    "own_minus_no_u": {
+     "checked": true,
+     "met": true,
+     "observed": 0,
+     "predicted": "0",
+     "role": "determinism-check"
+    },
+    "own_minus_swapped": {
+     "checked": true,
+     "met": true,
+     "observed": -269,
+     "predicted": "<0",
+     "role": "substantive"
+    }
+   },
+   "complete": true,
+   "contrasts": {
+    "change": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": -269
+    },
+    "no-event": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": 0
+    },
+    "null": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": 68
+    }
+   },
+   "controls": {
+    "g_sham": {
+     "change": true,
+     "no-event": true,
+     "null": true
+    },
+    "no_event_identical": true,
+    "passed": true
+   },
+   "failures": {},
+   "infrastructure_stop": null,
+   "probe_native_agreement": {
+    "no-U": true,
+    "own": true,
+    "sham": true,
+    "swapped": true
+   },
+   "reacquire": {
+    "change/no-U": {
+     "episodes": 1,
+     "first_tick": 877,
+     "last_tick": 899,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-ca7ba393352b7e6ab7ff9608-change-subject-a-exit"
+     ],
+     "ticks": 23
+    },
+    "change/own": {
+     "episodes": 1,
+     "first_tick": 877,
+     "last_tick": 899,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-ca7ba393352b7e6ab7ff9608-change-subject-a-exit"
+     ],
+     "ticks": 23
+    },
+    "change/sham": {
+     "episodes": 1,
+     "first_tick": 877,
+     "last_tick": 899,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-ca7ba393352b7e6ab7ff9608-change-subject-a-exit"
+     ],
+     "ticks": 23
+    },
+    "no-event/no-U": {
+     "episodes": 1,
+     "first_tick": 875,
+     "last_tick": 904,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-ca7ba393352b7e6ab7ff9608-no-event-subject-a-exit"
+     ],
+     "ticks": 30
+    },
+    "no-event/own": {
+     "episodes": 1,
+     "first_tick": 875,
+     "last_tick": 904,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-ca7ba393352b7e6ab7ff9608-no-event-subject-a-exit"
+     ],
+     "ticks": 30
+    },
+    "no-event/sham": {
+     "episodes": 1,
+     "first_tick": 875,
+     "last_tick": 904,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-ca7ba393352b7e6ab7ff9608-no-event-subject-a-exit"
+     ],
+     "ticks": 30
+    },
+    "no-event/swapped": {
+     "episodes": 1,
+     "first_tick": 875,
+     "last_tick": 904,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-ca7ba393352b7e6ab7ff9608-no-event-subject-a-exit"
+     ],
+     "ticks": 30
+    },
+    "null/no-U": {
+     "episodes": 1,
+     "first_tick": 875,
+     "last_tick": 904,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-ca7ba393352b7e6ab7ff9608-null-subject-a-exit"
+     ],
+     "ticks": 30
+    },
+    "null/own": {
+     "episodes": 1,
+     "first_tick": 875,
+     "last_tick": 904,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-ca7ba393352b7e6ab7ff9608-null-subject-a-exit"
+     ],
+     "ticks": 30
+    },
+    "null/sham": {
+     "episodes": 1,
+     "first_tick": 875,
+     "last_tick": 904,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-ca7ba393352b7e6ab7ff9608-null-subject-a-exit"
+     ],
+     "ticks": 30
+    }
+   },
+   "reading": "complete",
+   "regime": "paired_cue",
+   "row": 45,
+   "search_sides": {
+    "distinct_episodes": 7,
+    "distinct_long_way": 0,
+    "distinct_search_ticks": 196
+   },
+   "unattempted": []
+  },
+  {
+   "all_cell_agreement": {
+    "agree": 12,
+    "checked": 12,
+    "mismatches": []
+   },
+   "change_pattern": "same",
+   "change_predictions": {
+    "own_minus_no_u": {
+     "checked": true,
+     "met": true,
+     "observed": 0,
+     "predicted": "0",
+     "role": "determinism-check"
+    },
+    "own_minus_swapped": {
+     "checked": true,
+     "met": true,
+     "observed": -353,
+     "predicted": "<0",
+     "role": "substantive"
+    }
+   },
+   "complete": true,
+   "contrasts": {
+    "change": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": -353
+    },
+    "no-event": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": 0
+    },
+    "null": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": -71
+    }
+   },
+   "controls": {
+    "g_sham": {
+     "change": true,
+     "no-event": true,
+     "null": true
+    },
+    "no_event_identical": true,
+    "passed": true
+   },
+   "failures": {},
+   "infrastructure_stop": null,
+   "probe_native_agreement": {
+    "no-U": true,
+    "own": true,
+    "sham": true,
+    "swapped": true
+   },
+   "reacquire": {
+    "null/swapped": {
+     "episodes": 2,
+     "first_tick": 876,
+     "last_tick": 953,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1,
+      1
+     ],
+     "targets": [
+      "memory-family-v3-e2a39a44c9c044fb27c55728-null-goal",
+      "memory-family-v3-e2a39a44c9c044fb27c55728-null-subject-a-exit"
+     ],
+     "ticks": 34
+    }
+   },
+   "reading": "complete",
+   "regime": "local_cue",
+   "row": 6,
+   "search_sides": {
+    "distinct_episodes": 2,
+    "distinct_long_way": 0,
+    "distinct_search_ticks": 34
+   },
+   "unattempted": []
+  },
+  {
+   "all_cell_agreement": {
+    "agree": 12,
+    "checked": 12,
+    "mismatches": []
+   },
+   "change_pattern": "avoid",
+   "change_predictions": {
+    "own_minus_no_u": {
+     "checked": true,
+     "met": true,
+     "observed": -301,
+     "predicted": "<0",
+     "role": "substantive"
+    },
+    "own_minus_swapped": {
+     "checked": true,
+     "met": true,
+     "observed": -301,
+     "predicted": "<0",
+     "role": "substantive"
+    }
+   },
+   "complete": true,
+   "contrasts": {
+    "change": {
+     "own_minus_no_u": -301,
+     "own_minus_swapped": -301
+    },
+    "no-event": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": 0
+    },
+    "null": {
+     "own_minus_no_u": 45,
+     "own_minus_swapped": 45
+    }
+   },
+   "controls": {
+    "g_sham": {
+     "change": true,
+     "no-event": true,
+     "null": true
+    },
+    "no_event_identical": true,
+    "passed": true
+   },
+   "failures": {},
+   "infrastructure_stop": null,
+   "probe_native_agreement": {
+    "no-U": true,
+    "own": true,
+    "sham": true,
+    "swapped": true
+   },
+   "reacquire": {},
+   "reading": "complete",
+   "regime": "local_cue",
+   "row": 36,
+   "search_sides": {
+    "distinct_episodes": 0,
+    "distinct_long_way": 0,
+    "distinct_search_ticks": 0
+   },
+   "unattempted": []
+  },
+  {
+   "all_cell_agreement": {
+    "agree": 12,
+    "checked": 12,
+    "mismatches": []
+   },
+   "change_pattern": "avoid",
+   "change_predictions": {
+    "own_minus_no_u": {
+     "checked": true,
+     "met": true,
+     "observed": -172,
+     "predicted": "<0",
+     "role": "substantive"
+    },
+    "own_minus_swapped": {
+     "checked": true,
+     "met": true,
+     "observed": -172,
+     "predicted": "<0",
+     "role": "substantive"
+    }
+   },
+   "complete": true,
+   "contrasts": {
+    "change": {
+     "own_minus_no_u": -172,
+     "own_minus_swapped": -172
+    },
+    "no-event": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": 0
+    },
+    "null": {
+     "own_minus_no_u": 98,
+     "own_minus_swapped": 98
+    }
+   },
+   "controls": {
+    "g_sham": {
+     "change": true,
+     "no-event": true,
+     "null": true
+    },
+    "no_event_identical": true,
+    "passed": true
+   },
+   "failures": {},
+   "infrastructure_stop": null,
+   "probe_native_agreement": {
+    "no-U": true,
+    "own": true,
+    "sham": true,
+    "swapped": true
+   },
+   "reacquire": {
+    "change/own": {
+     "episodes": 2,
+     "first_tick": 794,
+     "last_tick": 891,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-61079a1eeb64d4f32e9ce7a6-change-goal",
+      "memory-family-v3-61079a1eeb64d4f32e9ce7a6-change-subject-z-exit"
+     ],
+     "ticks": 57
+    },
+    "change/sham": {
+     "episodes": 2,
+     "first_tick": 794,
+     "last_tick": 891,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-61079a1eeb64d4f32e9ce7a6-change-goal",
+      "memory-family-v3-61079a1eeb64d4f32e9ce7a6-change-subject-z-exit"
+     ],
+     "ticks": 57
+    },
+    "null/own": {
+     "episodes": 2,
+     "first_tick": 790,
+     "last_tick": 891,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-61079a1eeb64d4f32e9ce7a6-null-goal",
+      "memory-family-v3-61079a1eeb64d4f32e9ce7a6-null-subject-z-exit"
+     ],
+     "ticks": 63
+    },
+    "null/sham": {
+     "episodes": 2,
+     "first_tick": 790,
+     "last_tick": 891,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-61079a1eeb64d4f32e9ce7a6-null-goal",
+      "memory-family-v3-61079a1eeb64d4f32e9ce7a6-null-subject-z-exit"
+     ],
+     "ticks": 63
+    }
+   },
+   "reading": "complete",
+   "regime": "paired_cue",
+   "row": 13,
+   "search_sides": {
+    "distinct_episodes": 4,
+    "distinct_long_way": 2,
+    "distinct_search_ticks": 120
+   },
+   "unattempted": []
+  },
+  {
+   "all_cell_agreement": {
+    "agree": 12,
+    "checked": 12,
+    "mismatches": []
+   },
+   "change_pattern": "same",
+   "change_predictions": {
+    "own_minus_no_u": {
+     "checked": true,
+     "met": true,
+     "observed": 0,
+     "predicted": "0",
+     "role": "determinism-check"
+    },
+    "own_minus_swapped": {
+     "checked": true,
+     "met": true,
+     "observed": -351,
+     "predicted": "<0",
+     "role": "substantive"
+    }
+   },
+   "complete": true,
+   "contrasts": {
+    "change": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": -351
+    },
+    "no-event": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": 0
+    },
+    "null": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": -63
+    }
+   },
+   "controls": {
+    "g_sham": {
+     "change": true,
+     "no-event": true,
+     "null": true
+    },
+    "no_event_identical": true,
+    "passed": true
+   },
+   "failures": {},
+   "infrastructure_stop": null,
+   "probe_native_agreement": {
+    "no-U": true,
+    "own": true,
+    "sham": true,
+    "swapped": true
+   },
+   "reacquire": {
+    "null/swapped": {
+     "episodes": 1,
+     "first_tick": 874,
+     "last_tick": 901,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-1467564a73c1455b35643ce6-null-subject-z-exit"
+     ],
+     "ticks": 28
+    }
+   },
+   "reading": "complete",
+   "regime": "local_cue",
+   "row": 10,
+   "search_sides": {
+    "distinct_episodes": 1,
+    "distinct_long_way": 0,
+    "distinct_search_ticks": 28
+   },
+   "unattempted": []
+  },
+  {
+   "all_cell_agreement": {
+    "agree": 12,
+    "checked": 12,
+    "mismatches": []
+   },
+   "change_pattern": "same",
+   "change_predictions": {
+    "own_minus_no_u": {
+     "checked": true,
+     "met": true,
+     "observed": 0,
+     "predicted": "0",
+     "role": "determinism-check"
+    },
+    "own_minus_swapped": {
+     "checked": true,
+     "met": true,
+     "observed": -318,
+     "predicted": "<0",
+     "role": "substantive"
+    }
+   },
+   "complete": true,
+   "contrasts": {
+    "change": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": -318
+    },
+    "no-event": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": 0
+    },
+    "null": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": -8
+    }
+   },
+   "controls": {
+    "g_sham": {
+     "change": true,
+     "no-event": true,
+     "null": true
+    },
+    "no_event_identical": true,
+    "passed": true
+   },
+   "failures": {},
+   "infrastructure_stop": null,
+   "probe_native_agreement": {
+    "no-U": true,
+    "own": true,
+    "sham": true,
+    "swapped": true
+   },
+   "reacquire": {},
+   "reading": "complete",
+   "regime": "local_cue",
+   "row": 24,
+   "search_sides": {
+    "distinct_episodes": 0,
+    "distinct_long_way": 0,
+    "distinct_search_ticks": 0
+   },
+   "unattempted": []
+  },
+  {
+   "all_cell_agreement": {
+    "agree": 12,
+    "checked": 12,
+    "mismatches": []
+   },
+   "change_pattern": "avoid",
+   "change_predictions": {
+    "own_minus_no_u": {
+     "checked": true,
+     "met": true,
+     "observed": -342,
+     "predicted": "<0",
+     "role": "substantive"
+    },
+    "own_minus_swapped": {
+     "checked": true,
+     "met": true,
+     "observed": -342,
+     "predicted": "<0",
+     "role": "substantive"
+    }
+   },
+   "complete": true,
+   "contrasts": {
+    "change": {
+     "own_minus_no_u": -342,
+     "own_minus_swapped": -342
+    },
+    "no-event": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": 0
+    },
+    "null": {
+     "own_minus_no_u": -117,
+     "own_minus_swapped": -117
+    }
+   },
+   "controls": {
+    "g_sham": {
+     "change": true,
+     "no-event": true,
+     "null": true
+    },
+    "no_event_identical": true,
+    "passed": true
+   },
+   "failures": {},
+   "infrastructure_stop": null,
+   "probe_native_agreement": {
+    "no-U": true,
+    "own": true,
+    "sham": true,
+    "swapped": true
+   },
+   "reacquire": {
+    "no-event/no-U": {
+     "episodes": 2,
+     "first_tick": 877,
+     "last_tick": 991,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-81434338920382b03e241f79-no-event-goal",
+      "memory-family-v3-81434338920382b03e241f79-no-event-subject-a-exit"
+     ],
+     "ticks": 83
+    },
+    "no-event/own": {
+     "episodes": 2,
+     "first_tick": 877,
+     "last_tick": 991,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-81434338920382b03e241f79-no-event-goal",
+      "memory-family-v3-81434338920382b03e241f79-no-event-subject-a-exit"
+     ],
+     "ticks": 83
+    },
+    "no-event/sham": {
+     "episodes": 2,
+     "first_tick": 877,
+     "last_tick": 991,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-81434338920382b03e241f79-no-event-goal",
+      "memory-family-v3-81434338920382b03e241f79-no-event-subject-a-exit"
+     ],
+     "ticks": 83
+    },
+    "no-event/swapped": {
+     "episodes": 2,
+     "first_tick": 877,
+     "last_tick": 991,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-81434338920382b03e241f79-no-event-goal",
+      "memory-family-v3-81434338920382b03e241f79-no-event-subject-a-exit"
+     ],
+     "ticks": 83
+    },
+    "null/no-U": {
+     "episodes": 2,
+     "first_tick": 877,
+     "last_tick": 991,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-81434338920382b03e241f79-null-goal",
+      "memory-family-v3-81434338920382b03e241f79-null-subject-a-exit"
+     ],
+     "ticks": 83
+    },
+    "null/swapped": {
+     "episodes": 2,
+     "first_tick": 877,
+     "last_tick": 991,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-81434338920382b03e241f79-null-goal",
+      "memory-family-v3-81434338920382b03e241f79-null-subject-a-exit"
+     ],
+     "ticks": 83
+    }
+   },
+   "reading": "complete",
+   "regime": "local_cue",
+   "row": 46,
+   "search_sides": {
+    "distinct_episodes": 10,
+    "distinct_long_way": 5,
+    "distinct_search_ticks": 415
+   },
+   "unattempted": []
+  },
+  {
+   "all_cell_agreement": {
+    "agree": 12,
+    "checked": 12,
+    "mismatches": []
+   },
+   "change_pattern": "same",
+   "change_predictions": {
+    "own_minus_no_u": {
+     "checked": true,
+     "met": true,
+     "observed": 0,
+     "predicted": "0",
+     "role": "determinism-check"
+    },
+    "own_minus_swapped": {
+     "checked": true,
+     "met": true,
+     "observed": -324,
+     "predicted": "<0",
+     "role": "substantive"
+    }
+   },
+   "complete": true,
+   "contrasts": {
+    "change": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": -324
+    },
+    "no-event": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": 0
+    },
+    "null": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": -118
+    }
+   },
+   "controls": {
+    "g_sham": {
+     "change": true,
+     "no-event": true,
+     "null": true
+    },
+    "no_event_identical": true,
+    "passed": true
+   },
+   "failures": {},
+   "infrastructure_stop": null,
+   "probe_native_agreement": {
+    "no-U": true,
+    "own": true,
+    "sham": true,
+    "swapped": true
+   },
+   "reacquire": {
+    "null/swapped": {
+     "episodes": 2,
+     "first_tick": 831,
+     "last_tick": 944,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-80dd5bf3f7c8ffa5cbe38156-null-goal",
+      "memory-family-v3-80dd5bf3f7c8ffa5cbe38156-null-subject-a-exit"
+     ],
+     "ticks": 81
+    }
+   },
+   "reading": "complete",
+   "regime": "paired_cue",
+   "row": 7,
+   "search_sides": {
+    "distinct_episodes": 2,
+    "distinct_long_way": 1,
+    "distinct_search_ticks": 81
+   },
+   "unattempted": []
+  },
+  {
+   "all_cell_agreement": {
+    "agree": 12,
+    "checked": 12,
+    "mismatches": []
+   },
+   "change_pattern": "avoid",
+   "change_predictions": {
+    "own_minus_no_u": {
+     "checked": true,
+     "met": true,
+     "observed": -317,
+     "predicted": "<0",
+     "role": "substantive"
+    },
+    "own_minus_swapped": {
+     "checked": true,
+     "met": true,
+     "observed": -317,
+     "predicted": "<0",
+     "role": "substantive"
+    }
+   },
+   "complete": true,
+   "contrasts": {
+    "change": {
+     "own_minus_no_u": -317,
+     "own_minus_swapped": -317
+    },
+    "no-event": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": 0
+    },
+    "null": {
+     "own_minus_no_u": 10,
+     "own_minus_swapped": 10
+    }
+   },
+   "controls": {
+    "g_sham": {
+     "change": true,
+     "no-event": true,
+     "null": true
+    },
+    "no_event_identical": true,
+    "passed": true
+   },
+   "failures": {},
+   "infrastructure_stop": null,
+   "probe_native_agreement": {
+    "no-U": true,
+    "own": true,
+    "sham": true,
+    "swapped": true
+   },
+   "reacquire": {},
+   "reading": "complete",
+   "regime": "paired_cue",
+   "row": 33,
+   "search_sides": {
+    "distinct_episodes": 0,
+    "distinct_long_way": 0,
+    "distinct_search_ticks": 0
+   },
+   "unattempted": []
+  },
+  {
+   "all_cell_agreement": {
+    "agree": 12,
+    "checked": 12,
+    "mismatches": []
+   },
+   "change_pattern": "avoid",
+   "change_predictions": {
+    "own_minus_no_u": {
+     "checked": true,
+     "met": true,
+     "observed": -326,
+     "predicted": "<0",
+     "role": "substantive"
+    },
+    "own_minus_swapped": {
+     "checked": true,
+     "met": true,
+     "observed": -326,
+     "predicted": "<0",
+     "role": "substantive"
+    }
+   },
+   "complete": true,
+   "contrasts": {
+    "change": {
+     "own_minus_no_u": -326,
+     "own_minus_swapped": -326
+    },
+    "no-event": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": 0
+    },
+    "null": {
+     "own_minus_no_u": -18,
+     "own_minus_swapped": -18
+    }
+   },
+   "controls": {
+    "g_sham": {
+     "change": true,
+     "no-event": true,
+     "null": true
+    },
+    "no_event_identical": true,
+    "passed": true
+   },
+   "failures": {},
+   "infrastructure_stop": null,
+   "probe_native_agreement": {
+    "no-U": true,
+    "own": true,
+    "sham": true,
+    "swapped": true
+   },
+   "reacquire": {},
+   "reading": "complete",
+   "regime": "paired_cue",
+   "row": 31,
+   "search_sides": {
+    "distinct_episodes": 0,
+    "distinct_long_way": 0,
+    "distinct_search_ticks": 0
+   },
+   "unattempted": []
+  },
+  {
+   "all_cell_agreement": {
+    "agree": 12,
+    "checked": 12,
+    "mismatches": []
+   },
+   "change_pattern": "avoid",
+   "change_predictions": {
+    "own_minus_no_u": {
+     "checked": true,
+     "met": true,
+     "observed": -314,
+     "predicted": "<0",
+     "role": "substantive"
+    },
+    "own_minus_swapped": {
+     "checked": true,
+     "met": true,
+     "observed": -314,
+     "predicted": "<0",
+     "role": "substantive"
+    }
+   },
+   "complete": true,
+   "contrasts": {
+    "change": {
+     "own_minus_no_u": -314,
+     "own_minus_swapped": -314
+    },
+    "no-event": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": 0
+    },
+    "null": {
+     "own_minus_no_u": 9,
+     "own_minus_swapped": 9
+    }
+   },
+   "controls": {
+    "g_sham": {
+     "change": true,
+     "no-event": true,
+     "null": true
+    },
+    "no_event_identical": true,
+    "passed": true
+   },
+   "failures": {},
+   "infrastructure_stop": null,
+   "probe_native_agreement": {
+    "no-U": true,
+    "own": true,
+    "sham": true,
+    "swapped": true
+   },
+   "reacquire": {},
+   "reading": "complete",
+   "regime": "local_cue",
+   "row": 0,
+   "search_sides": {
+    "distinct_episodes": 0,
+    "distinct_long_way": 0,
+    "distinct_search_ticks": 0
+   },
+   "unattempted": []
+  },
+  {
+   "all_cell_agreement": {
+    "agree": 12,
+    "checked": 12,
+    "mismatches": []
+   },
+   "change_pattern": "avoid",
+   "change_predictions": {
+    "own_minus_no_u": {
+     "checked": true,
+     "met": true,
+     "observed": -316,
+     "predicted": "<0",
+     "role": "substantive"
+    },
+    "own_minus_swapped": {
+     "checked": true,
+     "met": true,
+     "observed": -316,
+     "predicted": "<0",
+     "role": "substantive"
+    }
+   },
+   "complete": true,
+   "contrasts": {
+    "change": {
+     "own_minus_no_u": -316,
+     "own_minus_swapped": -316
+    },
+    "no-event": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": 0
+    },
+    "null": {
+     "own_minus_no_u": 27,
+     "own_minus_swapped": 27
+    }
+   },
+   "controls": {
+    "g_sham": {
+     "change": true,
+     "no-event": true,
+     "null": true
+    },
+    "no_event_identical": true,
+    "passed": true
+   },
+   "failures": {},
+   "infrastructure_stop": null,
+   "probe_native_agreement": {
+    "no-U": true,
+    "own": true,
+    "sham": true,
+    "swapped": true
+   },
+   "reacquire": {},
+   "reading": "complete",
+   "regime": "local_cue",
+   "row": 18,
+   "search_sides": {
+    "distinct_episodes": 0,
+    "distinct_long_way": 0,
+    "distinct_search_ticks": 0
+   },
+   "unattempted": []
+  },
+  {
+   "all_cell_agreement": {
+    "agree": 12,
+    "checked": 12,
+    "mismatches": []
+   },
+   "change_pattern": "same",
+   "change_predictions": {
+    "own_minus_no_u": {
+     "checked": true,
+     "met": true,
+     "observed": 0,
+     "predicted": "0",
+     "role": "determinism-check"
+    },
+    "own_minus_swapped": {
+     "checked": true,
+     "met": true,
+     "observed": -304,
+     "predicted": "<0",
+     "role": "substantive"
+    }
+   },
+   "complete": true,
+   "contrasts": {
+    "change": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": -304
+    },
+    "no-event": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": 0
+    },
+    "null": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": -8
+    }
+   },
+   "controls": {
+    "g_sham": {
+     "change": true,
+     "no-event": true,
+     "null": true
+    },
+    "no_event_identical": true,
+    "passed": true
+   },
+   "failures": {},
+   "infrastructure_stop": null,
+   "probe_native_agreement": {
+    "no-U": true,
+    "own": true,
+    "sham": true,
+    "swapped": true
+   },
+   "reacquire": {},
+   "reading": "complete",
+   "regime": "paired_cue",
+   "row": 21,
+   "search_sides": {
+    "distinct_episodes": 0,
+    "distinct_long_way": 0,
+    "distinct_search_ticks": 0
+   },
+   "unattempted": []
+  },
+  {
+   "all_cell_agreement": {
+    "agree": 12,
+    "checked": 12,
+    "mismatches": []
+   },
+   "change_pattern": "avoid",
+   "change_predictions": {
+    "own_minus_no_u": {
+     "checked": true,
+     "met": true,
+     "observed": -328,
+     "predicted": "<0",
+     "role": "substantive"
+    },
+    "own_minus_swapped": {
+     "checked": true,
+     "met": true,
+     "observed": -328,
+     "predicted": "<0",
+     "role": "substantive"
+    }
+   },
+   "complete": true,
+   "contrasts": {
+    "change": {
+     "own_minus_no_u": -328,
+     "own_minus_swapped": -328
+    },
+    "no-event": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": 0
+    },
+    "null": {
+     "own_minus_no_u": 5,
+     "own_minus_swapped": 5
+    }
+   },
+   "controls": {
+    "g_sham": {
+     "change": true,
+     "no-event": true,
+     "null": true
+    },
+    "no_event_identical": true,
+    "passed": true
+   },
+   "failures": {},
+   "infrastructure_stop": null,
+   "probe_native_agreement": {
+    "no-U": true,
+    "own": true,
+    "sham": true,
+    "swapped": true
+   },
+   "reacquire": {},
+   "reading": "complete",
+   "regime": "local_cue",
+   "row": 26,
+   "search_sides": {
+    "distinct_episodes": 0,
+    "distinct_long_way": 0,
+    "distinct_search_ticks": 0
+   },
+   "unattempted": []
+  },
+  {
+   "all_cell_agreement": {
+    "agree": 12,
+    "checked": 12,
+    "mismatches": []
+   },
+   "change_pattern": "same",
+   "change_predictions": {
+    "own_minus_no_u": {
+     "checked": true,
+     "met": true,
+     "observed": 0,
+     "predicted": "0",
+     "role": "determinism-check"
+    },
+    "own_minus_swapped": {
+     "checked": true,
+     "met": true,
+     "observed": -323,
+     "predicted": "<0",
+     "role": "substantive"
+    }
+   },
+   "complete": true,
+   "contrasts": {
+    "change": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": -323
+    },
+    "no-event": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": 0
+    },
+    "null": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": -16
+    }
+   },
+   "controls": {
+    "g_sham": {
+     "change": true,
+     "no-event": true,
+     "null": true
+    },
+    "no_event_identical": true,
+    "passed": true
+   },
+   "failures": {},
+   "infrastructure_stop": null,
+   "probe_native_agreement": {
+    "no-U": true,
+    "own": true,
+    "sham": true,
+    "swapped": true
+   },
+   "reacquire": {
+    "change/no-U": {
+     "episodes": 1,
+     "first_tick": 874,
+     "last_tick": 876,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-e23f12894a3406cc2bab68ee-change-goal"
+     ],
+     "ticks": 3
+    },
+    "change/own": {
+     "episodes": 1,
+     "first_tick": 874,
+     "last_tick": 876,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-e23f12894a3406cc2bab68ee-change-goal"
+     ],
+     "ticks": 3
+    },
+    "change/sham": {
+     "episodes": 1,
+     "first_tick": 874,
+     "last_tick": 876,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-e23f12894a3406cc2bab68ee-change-goal"
+     ],
+     "ticks": 3
+    },
+    "no-event/no-U": {
+     "episodes": 1,
+     "first_tick": 871,
+     "last_tick": 879,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-e23f12894a3406cc2bab68ee-no-event-goal"
+     ],
+     "ticks": 9
+    },
+    "no-event/own": {
+     "episodes": 1,
+     "first_tick": 871,
+     "last_tick": 879,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-e23f12894a3406cc2bab68ee-no-event-goal"
+     ],
+     "ticks": 9
+    },
+    "no-event/sham": {
+     "episodes": 1,
+     "first_tick": 871,
+     "last_tick": 879,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-e23f12894a3406cc2bab68ee-no-event-goal"
+     ],
+     "ticks": 9
+    },
+    "no-event/swapped": {
+     "episodes": 1,
+     "first_tick": 871,
+     "last_tick": 879,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-e23f12894a3406cc2bab68ee-no-event-goal"
+     ],
+     "ticks": 9
+    },
+    "null/no-U": {
+     "episodes": 1,
+     "first_tick": 871,
+     "last_tick": 879,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-e23f12894a3406cc2bab68ee-null-goal"
+     ],
+     "ticks": 9
+    },
+    "null/own": {
+     "episodes": 1,
+     "first_tick": 871,
+     "last_tick": 879,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-e23f12894a3406cc2bab68ee-null-goal"
+     ],
+     "ticks": 9
+    },
+    "null/sham": {
+     "episodes": 1,
+     "first_tick": 871,
+     "last_tick": 879,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-e23f12894a3406cc2bab68ee-null-goal"
+     ],
+     "ticks": 9
+    }
+   },
+   "reading": "complete",
+   "regime": "paired_cue",
+   "row": 25,
+   "search_sides": {
+    "distinct_episodes": 7,
+    "distinct_long_way": 0,
+    "distinct_search_ticks": 51
+   },
+   "unattempted": []
+  },
+  {
+   "all_cell_agreement": {
+    "agree": 12,
+    "checked": 12,
+    "mismatches": []
+   },
+   "change_pattern": "avoid",
+   "change_predictions": {
+    "own_minus_no_u": {
+     "checked": false,
+     "met": null,
+     "observed": -323,
+     "predicted": "<0",
+     "role": "substantive"
+    },
+    "own_minus_swapped": {
+     "checked": false,
+     "met": null,
+     "observed": -323,
+     "predicted": "<0",
+     "role": "substantive"
+    }
+   },
+   "complete": false,
+   "contrasts": {
+    "change": {
+     "own_minus_no_u": -323,
+     "own_minus_swapped": -323
+    },
+    "no-event": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": 0
+    },
+    "null": {
+     "own_minus_no_u": -674,
+     "own_minus_swapped": -674
+    }
+   },
+   "controls": {
+    "g_sham": {
+     "change": true,
+     "no-event": true,
+     "null": true
+    },
+    "no_event_identical": true,
+    "passed": true
+   },
+   "failures": {
+    "no-event/no-U": {
+     "reason": "waypoint_timeout",
+     "status": "scored"
+    },
+    "no-event/own": {
+     "reason": "waypoint_timeout",
+     "status": "scored"
+    },
+    "no-event/sham": {
+     "reason": "waypoint_timeout",
+     "status": "scored"
+    },
+    "no-event/swapped": {
+     "reason": "waypoint_timeout",
+     "status": "scored"
+    },
+    "null/no-U": {
+     "reason": "waypoint_timeout",
+     "status": "scored"
+    },
+    "null/swapped": {
+     "reason": "waypoint_timeout",
+     "status": "scored"
+    }
+   },
+   "infrastructure_stop": null,
+   "probe_native_agreement": {
+    "no-U": true,
+    "own": true,
+    "sham": true,
+    "swapped": true
+   },
+   "reacquire": {
+    "no-event/no-U": {
+     "episodes": 3,
+     "first_tick": 881,
+     "last_tick": 1115,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-45c6a5b5d81e3df4d1f2a8bb-no-event-subject-z-exit"
+     ],
+     "ticks": 120
+    },
+    "no-event/own": {
+     "episodes": 3,
+     "first_tick": 881,
+     "last_tick": 1115,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-45c6a5b5d81e3df4d1f2a8bb-no-event-subject-z-exit"
+     ],
+     "ticks": 120
+    },
+    "no-event/sham": {
+     "episodes": 3,
+     "first_tick": 881,
+     "last_tick": 1115,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-45c6a5b5d81e3df4d1f2a8bb-no-event-subject-z-exit"
+     ],
+     "ticks": 120
+    },
+    "no-event/swapped": {
+     "episodes": 3,
+     "first_tick": 881,
+     "last_tick": 1115,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-45c6a5b5d81e3df4d1f2a8bb-no-event-subject-z-exit"
+     ],
+     "ticks": 120
+    },
+    "null/no-U": {
+     "episodes": 3,
+     "first_tick": 881,
+     "last_tick": 1115,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-45c6a5b5d81e3df4d1f2a8bb-null-subject-z-exit"
+     ],
+     "ticks": 120
+    },
+    "null/swapped": {
+     "episodes": 3,
+     "first_tick": 881,
+     "last_tick": 1115,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-45c6a5b5d81e3df4d1f2a8bb-null-subject-z-exit"
+     ],
+     "ticks": 120
+    }
+   },
+   "reading": "incomplete: descriptive only",
+   "regime": "local_cue",
+   "row": 22,
+   "search_sides": {
+    "distinct_episodes": 15,
+    "distinct_long_way": 0,
+    "distinct_search_ticks": 600
+   },
+   "unattempted": []
+  },
+  {
+   "all_cell_agreement": {
+    "agree": 12,
+    "checked": 12,
+    "mismatches": []
+   },
+   "change_pattern": "avoid",
+   "change_predictions": {
+    "own_minus_no_u": {
+     "checked": true,
+     "met": true,
+     "observed": -301,
+     "predicted": "<0",
+     "role": "substantive"
+    },
+    "own_minus_swapped": {
+     "checked": true,
+     "met": true,
+     "observed": -301,
+     "predicted": "<0",
+     "role": "substantive"
+    }
+   },
+   "complete": true,
+   "contrasts": {
+    "change": {
+     "own_minus_no_u": -301,
+     "own_minus_swapped": -301
+    },
+    "no-event": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": 0
+    },
+    "null": {
+     "own_minus_no_u": 30,
+     "own_minus_swapped": 30
+    }
+   },
+   "controls": {
+    "g_sham": {
+     "change": true,
+     "no-event": true,
+     "null": true
+    },
+    "no_event_identical": true,
+    "passed": true
+   },
+   "failures": {},
+   "infrastructure_stop": null,
+   "probe_native_agreement": {
+    "no-U": true,
+    "own": true,
+    "sham": true,
+    "swapped": true
+   },
+   "reacquire": {
+    "null/own": {
+     "episodes": 1,
+     "first_tick": 836,
+     "last_tick": 843,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-d27daf80683adba58f274ac6-null-subject-a-exit"
+     ],
+     "ticks": 8
+    },
+    "null/sham": {
+     "episodes": 1,
+     "first_tick": 836,
+     "last_tick": 843,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-d27daf80683adba58f274ac6-null-subject-a-exit"
+     ],
+     "ticks": 8
+    }
+   },
+   "reading": "complete",
+   "regime": "paired_cue",
+   "row": 1,
+   "search_sides": {
+    "distinct_episodes": 1,
+    "distinct_long_way": 0,
+    "distinct_search_ticks": 8
+   },
+   "unattempted": []
+  },
+  {
+   "all_cell_agreement": {
+    "agree": 12,
+    "checked": 12,
+    "mismatches": []
+   },
+   "change_pattern": "avoid",
+   "change_predictions": {
+    "own_minus_no_u": {
+     "checked": false,
+     "met": null,
+     "observed": -72,
+     "predicted": "<0",
+     "role": "substantive"
+    },
+    "own_minus_swapped": {
+     "checked": false,
+     "met": null,
+     "observed": -72,
+     "predicted": "<0",
+     "role": "substantive"
+    }
+   },
+   "complete": false,
+   "contrasts": {
+    "change": {
+     "own_minus_no_u": -72,
+     "own_minus_swapped": -72
+    },
+    "no-event": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": 0
+    },
+    "null": {
+     "own_minus_no_u": 696,
+     "own_minus_swapped": 696
+    }
+   },
+   "controls": {
+    "g_sham": {
+     "change": true,
+     "no-event": true,
+     "null": true
+    },
+    "no_event_identical": true,
+    "passed": true
+   },
+   "failures": {
+    "null/own": {
+     "reason": "waypoint_timeout",
+     "status": "scored"
+    },
+    "null/sham": {
+     "reason": "waypoint_timeout",
+     "status": "scored"
+    }
+   },
+   "infrastructure_stop": null,
+   "probe_native_agreement": {
+    "no-U": true,
+    "own": true,
+    "sham": true,
+    "swapped": true
+   },
+   "reacquire": {
+    "change/own": {
+     "episodes": 2,
+     "first_tick": 901,
+     "last_tick": 1041,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-25e79a6c0f05d703227cdca9-change-subject-z-exit"
+     ],
+     "ticks": 98
+    },
+    "change/sham": {
+     "episodes": 2,
+     "first_tick": 901,
+     "last_tick": 1041,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-25e79a6c0f05d703227cdca9-change-subject-z-exit"
+     ],
+     "ticks": 98
+    },
+    "null/own": {
+     "episodes": 2,
+     "first_tick": 932,
+     "last_tick": 1095,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-25e79a6c0f05d703227cdca9-null-subject-z-exit"
+     ],
+     "ticks": 119
+    },
+    "null/sham": {
+     "episodes": 2,
+     "first_tick": 932,
+     "last_tick": 1095,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-25e79a6c0f05d703227cdca9-null-subject-z-exit"
+     ],
+     "ticks": 119
+    }
+   },
+   "reading": "incomplete: descriptive only",
+   "regime": "local_cue",
+   "row": 12,
+   "search_sides": {
+    "distinct_episodes": 4,
+    "distinct_long_way": 0,
+    "distinct_search_ticks": 217
+   },
+   "unattempted": []
+  },
+  {
+   "all_cell_agreement": {
+    "agree": 12,
+    "checked": 12,
+    "mismatches": []
+   },
+   "change_pattern": "same",
+   "change_predictions": {
+    "own_minus_no_u": {
+     "checked": true,
+     "met": true,
+     "observed": 0,
+     "predicted": "0",
+     "role": "determinism-check"
+    },
+    "own_minus_swapped": {
+     "checked": true,
+     "met": true,
+     "observed": -318,
+     "predicted": "<0",
+     "role": "substantive"
+    }
+   },
+   "complete": true,
+   "contrasts": {
+    "change": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": -318
+    },
+    "no-event": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": 0
+    },
+    "null": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": 197
+    }
+   },
+   "controls": {
+    "g_sham": {
+     "change": true,
+     "no-event": true,
+     "null": true
+    },
+    "no_event_identical": true,
+    "passed": true
+   },
+   "failures": {},
+   "infrastructure_stop": null,
+   "probe_native_agreement": {
+    "no-U": true,
+    "own": true,
+    "sham": true,
+    "swapped": true
+   },
+   "reacquire": {
+    "no-event/no-U": {
+     "episodes": 2,
+     "first_tick": 902,
+     "last_tick": 1042,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-e2eef531cb00daeaa1eda52f-no-event-subject-z-exit"
+     ],
+     "ticks": 84
+    },
+    "no-event/own": {
+     "episodes": 2,
+     "first_tick": 902,
+     "last_tick": 1042,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-e2eef531cb00daeaa1eda52f-no-event-subject-z-exit"
+     ],
+     "ticks": 84
+    },
+    "no-event/sham": {
+     "episodes": 2,
+     "first_tick": 902,
+     "last_tick": 1042,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-e2eef531cb00daeaa1eda52f-no-event-subject-z-exit"
+     ],
+     "ticks": 84
+    },
+    "no-event/swapped": {
+     "episodes": 2,
+     "first_tick": 902,
+     "last_tick": 1042,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-e2eef531cb00daeaa1eda52f-no-event-subject-z-exit"
+     ],
+     "ticks": 84
+    },
+    "null/no-U": {
+     "episodes": 2,
+     "first_tick": 902,
+     "last_tick": 1042,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-e2eef531cb00daeaa1eda52f-null-subject-z-exit"
+     ],
+     "ticks": 84
+    },
+    "null/own": {
+     "episodes": 2,
+     "first_tick": 902,
+     "last_tick": 1042,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-e2eef531cb00daeaa1eda52f-null-subject-z-exit"
+     ],
+     "ticks": 84
+    },
+    "null/sham": {
+     "episodes": 2,
+     "first_tick": 902,
+     "last_tick": 1042,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-e2eef531cb00daeaa1eda52f-null-subject-z-exit"
+     ],
+     "ticks": 84
+    }
+   },
+   "reading": "complete",
+   "regime": "local_cue",
+   "row": 20,
+   "search_sides": {
+    "distinct_episodes": 10,
+    "distinct_long_way": 0,
+    "distinct_search_ticks": 420
+   },
+   "unattempted": []
+  }
+ ],
+ "rows_with_all_substantive_met": 22,
+ "rows_with_substantive_checked": 22,
+ "schema": "memory-m4-analysis-v1",
+ "searches": {
+  "distinct_episodes": 72,
+  "distinct_long_way": 12,
+  "distinct_search_ticks": 2472,
+  "rows_screen_error": 0,
+  "rows_screened": 24
+ },
+ "substantive_predictions": {
+  "checked": 33,
+  "met": 33,
+  "specified": 37
+ }
+}
