@@ -22,8 +22,8 @@ launcher writes each row's GO from it. Labelled feasibility; **not** the registe
 
 | Path | sha256 |
 | --- | --- |
-| `docs/plans/memory-m4b-census-completion-protocol.json` | `6917371c460ce1d50577ea994409a06716f995c0012942c388315ab4b4914fb1` |
-| `docs/plans/memory-m4b-census-completion-protocol.md` | `7a919525ecb2c346e2e004f5d71495c7219b38e3b01a889bf96db756b9568fe2` |
+| `docs/plans/memory-m4b-census-completion-protocol.json` | `221f48364d5be521d846811495c636c46d8685a784fb27bc683fd43168750661` |
+| `docs/plans/memory-m4b-census-completion-protocol.md` | `a060a8c7f0e8df40358c0800ba2df3f84fc11f00dbacb27715f716136e89e6bf` |
 | `docs/plans/memory-m4-census-protocol.json` | `89b3a9cc6f04845509269a0c0f9d8b28cd75854935b78134c7128d276b5e1a53` |
 | `docs/reports/memory-m4/row-screen-block1.json` | `c3b3990552422c2016716d5ae942881ba366e4dd429bf755d412dd04dde67131` |
 | `docs/reports/memory-m4/commitment-probe-block1.json` | `1f9e30070aec9388f3379a5d0f3bf0b13f5fd4839e0ed3fe6bbf775af81463c7` |
@@ -32,7 +32,7 @@ launcher writes each row's GO from it. Labelled feasibility; **not** the registe
 | `scripts/analyze_memory_m4.py` | `4d432ce22519f0c6360e10b7af93a8ce82242f2120a10bb76ccddba3ed8538f0` |
 | `scripts/analyze_memory_m3.py` | `09c39fd79da84502f7f6ca77f5ea85ba44af2643e1672494c8ad1146869627b1` |
 | `scripts/memory_search_sides.py` | `71594dc1bc25ea9311d91d7526cd6b4651f175b28687a63a8982cc557b3c4cab` |
-| `scripts/run_memory_m4b_batch.py` | `6ecfb22f6d8c8d95af90bef0104f3fef0cdb413b438dccf3fdc96ea8a00e9409` |
+| `scripts/run_memory_m4b_batch.py` | `67453067f364f4811b0ed7015c3e30b07b6a42ff3e2e07e5b311da0639ee6972` |
 | `scripts/run_memory_m4_batch.py` | `0d4b89c5604b96980cb56c5c2de9282726e819cced8b0101d7198970451c96be` |
 | `scripts/memory_m4_family.py` | `b28d2987d4272d3a534d50859c670038754fd53157c9452d93f445b4e53331de` |
 | `scripts/memory_m3_family.py` | `6261a6d6711f8392d9bf0cb438f04c94075e9698df2c4e5cf98d7c9e6da0c8bc` |

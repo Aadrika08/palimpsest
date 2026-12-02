@@ -3,7 +3,7 @@
 DECLARED-EDIT COPY of scripts/run_memory_m4_batch.py (untouched); tests/test_memory_m4b.py pins the exact diff.
 Edits: ROWS = census_order()[24:48] (the first 24 rows, run by memory-M4, are refused); stage memory-M4b-rNN,
 evidence memory-m4b-rNN, batch dir memory-m4b-batch, decision stage memory-M4b; HASHED paths of the M4b protocol,
-manifest, analysis and launcher; host stop rules: HALT before a row unless on AC power, and HALT after a row whose
+manifest (whose pins preflight checks), analysis and launcher; host stop rules: HALT before a row unless on AC power, and HALT after a row whose
 charged CPU per recorded tick exceeds MAX_CPU_MS_PER_TICK (the slow host regime of memory-M4).
 
     python scripts/run_memory_m4b_batch.py --decision EVIDENCE/memory-m4b-batch/go-decision.json [--dry-run]
@@ -45,7 +45,7 @@ ASSETS = '/home/utkarsh/Work/shraddha/palimpsest/data/assets/flynn'
 BATCH = EB/'memory-m4b-batch'
 ROWS = tuple(census_order()[24:48])  # the rows memory-M4 did not run (protocol: memory-m4b)
 AC_ONLINE = Path('/sys/class/power_supply/ACAD/online')
-MAX_CPU_MS_PER_TICK = 60.0  # memory-M4: 39.6-45.3 ms on AC, 71.7-84.5 ms in the battery/slow regime
+MAX_CPU_MS_PER_TICK = 60.0  # memory-M4, per owner tick: 39.6-45.3 ms (fast regime), 71.7-84.5 ms (slow regime)
 HASHED = {'protocol_sha256': 'docs/plans/memory-m4b-census-completion-protocol.json',
           'protocol_md_sha256': 'docs/plans/memory-m4b-census-completion-protocol.md',
           'manifest_sha256': 'docs/reports/memory-m4b/MANIFEST.md',
@@ -110,7 +110,7 @@ def preflight(decision):
     dirty = subprocess.check_output(['git', 'status', '--porcelain'], cwd=W, text=True).strip()
     if head != decision['current_tree_head'] or dirty:
         halt('tree not clean at decision head', head=head, dirty=dirty[:500])
-    manifest = (W/'docs/reports/memory-m4/MANIFEST.md').read_text()
+    manifest = (W/'docs/reports/memory-m4b/MANIFEST.md').read_text()
     bad = [p for p, s in re.findall(r'\| `([^`]+)` \| `([0-9a-f]{64})` \|', manifest) if sha(p) != s]
     if bad:
         halt('manifest pin mismatch', paths=bad)

@@ -4,7 +4,7 @@
  "status": "pre-registration",
  "drafted": "2026-12-02",
  "decision_authority": "Claude (AI) under owner delegation of 2026-12-01; AI review is not human acceptance",
- "supersedes": "the NO-GO for these rows recorded in docs/plans/research-run-2026-12.md (PR #206), whose host condition is resolved",
+ "supersedes": "the NO-GO for these rows recorded in docs/plans/research-run-2026-12.md (PR #206), on three grounds (lane headroom, host, value) with revisit condition 'after the owner restores a normal power profile, and if the owner wants it'. Owner reply to Claude's explicit offer: 'switched to performance'. The pre-stage per-tick confirmation asked for by the M4 RESULT is replaced by a per-row post-run check; row 4 serves as the host probe.",
  "human_protocol": "docs/plans/memory-m4b-census-completion-protocol.md",
  "parent_protocol": {
   "path": "docs/plans/memory-m4-census-protocol.json",
@@ -231,7 +231,12 @@
  "host_stop_rules": {
   "ac_online": "/sys/class/power_supply/ACAD/online must read 1 before each row",
   "max_cpu_ms_per_tick": 60.0,
-  "cpu_ms_per_tick": "charged CPU-s / sum of total_ticks over all owners of the row, x1000; memory-M4 measured 39.6-45.3 on AC and 71.7-84.5 in the slow regime"
+  "cpu_ms_per_tick": "charged CPU-s / sum of total_ticks over all owners of the row, x1000; memory-M4 measured 39.6-45.3 in the fast regime (12 rows before 14:03) and 71.7-84.5 in the slow regime (12 rows; 8 of them on AC after recharge). Different denominator from the M4 audit's ~100/~200 ms per simulated tick.",
+  "resume": {
+   "host not on AC power": "resume once ACAD/online reads 1 again, noted in the decision",
+   "slow host regime": "at most one resume, only after the cause is identified from journal/upower and removed, evidence in the decision note; a second such halt ends the stage and unlaunched rows read not run",
+   "other": "M4 rules: review, resume only past rows listed in reviewed_halted_rows"
+  }
  },
  "analysis": "scripts/analyze_memory_m4b.py",
  "launcher": "scripts/run_memory_m4b_batch.py",
@@ -244,5 +249,13 @@
   "lane_cap": 43200,
   "expected_cpu_s": 14000,
   "worst_case_per_row": 1800
- }
+ },
+ "near_at_risk_geometry_rows": {
+  "8": "detour (0.6, 1.2), exit (1.1, 1.0)",
+  "29": "detour (0.6, 1.2), exit (1.1, 1.0)",
+  "9": "detour (0.6, 1.2), exit (1.3, 1.0)",
+  "11": "detour (0.6, 1.25), exit (1.2, 1.0)",
+  "14": "detour (0.7, 1.2), exit (1.2, 1.0)"
+ },
+ "lane_refusal": "the batch halts (row stage not complete); the refused row reads launched, no report; unlaunched rows read not run"
 }
