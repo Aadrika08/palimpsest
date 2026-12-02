@@ -45,6 +45,7 @@ DECLARED_DIFF = [
     "+            'phases': sorted({d['phase'] for d in searches}), 'targets': sorted({d['landmark_id'] for d in searches}),",
     "+            'sides': sorted({1 if d['bearing'][1] > 0 else -1 for d in searches})},",
     "+        'supervisor_failure_reason': report['final_memory']['supervisor'].get('failure_reason'),",
+    "+        'reacquire': result.get('reacquire'), 'supervisor_failure_reason': result.get('supervisor_failure_reason'),",
     "-INPUT_FILES = ('scripts/memory_feasibility_family.py', 'scripts/memory_decision_pilot.py',",
     "+INPUT_FILES = ('scripts/memory_m2_reacquire_family.py', 'scripts/memory_feasibility_family.py',",
     "+    'src/palimpsest/memory_decision_reacquire.py', 'scripts/memory_decision_pilot.py',",

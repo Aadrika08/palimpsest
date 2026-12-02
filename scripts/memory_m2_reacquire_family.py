@@ -1081,6 +1081,7 @@ def compact_owner(index, operation, kind, condition, status, result=None, reason
         'route_commits': result.get('route_commits'), 'first_commitment_blocked': result.get('first_commitment_blocked'),
         'path_length_m': result.get('path_length'), 'trace_digest': result.get('trace_digest'),
         'post_event_samples': result.get('post_event_samples'),
+        'reacquire': result.get('reacquire'), 'supervisor_failure_reason': result.get('supervisor_failure_reason'),
         'cpu': ({key: cpu.get(key) for key in ('cpu_seconds', 'usage_usec', 'user_usec', 'system_usec',
                  'rusage_children_seconds', 'drained', 'removed', 'killed', 'collect_error')} if cpu else None),
         'wall': ({'owner_seconds': supervision.get('elapsed_seconds'), 'worker_seconds': result.get('wall_seconds'),

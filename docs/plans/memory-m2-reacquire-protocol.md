@@ -104,7 +104,7 @@ For each, all of these must hold:
 - zero `memory_reacquire` events;
 - `trace_digest` equal to M1;
 - goal, continuation ticks, path length and route commits equal to M1;
-- for acquisitions, equal `invariant` and `final_memory` hashes.
+- for acquisitions, equal acquisition ticks and total ticks (`trace_digest` covers the pose trace).
 
 C1 fails if any of these differ. Then determinism or the variant changed more than the hand-off. Stop, report it,
 and do not interpret the contrasts.

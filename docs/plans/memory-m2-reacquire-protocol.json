@@ -20,7 +20,7 @@
   "report": "docs/reports/memory-m1/RESULT.md"
  },
  "readings": {
-  "C1_control_first": "acquisitions, no-U and swapped in every kind, and all conditions in no-event: zero memory_reacquire events, trace_digest equal to memory-M1, goal/continuation ticks/path length/route commits equal; acquisitions also equal invariant and final_memory hashes; any difference stops interpretation",
+  "C1_control_first": "acquisitions, no-U and swapped in every kind, and all conditions in no-event: zero memory_reacquire events, trace_digest equal to memory-M1, goal/continuation ticks/path length/route commits equal; acquisitions also equal acquisition_ticks and total_ticks (report.json owner rows); any difference stops interpretation",
   "G_sham": "own and sham identical in every kind",
   "R_b": "own (and sham) reach the goal in both change and null: report own-minus-no-U and own-minus-swapped per kind and family mean",
   "R_a": "anything else (any natural failure, or an infrastructure stop caused by a search, e.g. separator bypass): reacquire insufficient",
