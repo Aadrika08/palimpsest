@@ -38,9 +38,22 @@ verifies. The variant module `src/palimpsest/memory_decision_reacquire.py` reuse
   - The direction is fixed in advance. It is never chosen per case.
   - The code path is the same for own, swapped, no-U and sham.
 
-**Engine:** one constructor option `memory_runtime ∈ {'v2' (default), 'v2-reacquire-v1'}`, used only where the engine
-calls `advance_memory`. It is recorded in the application identity, so a snapshot restore refuses a mismatched
-runtime. This is shared code and gets its own independent review before the GO.
+**Engine:** one option, `memory_runtime ∈ {'v2' (default), 'v2-reacquire-v1'}`, on `Engine.__init__` and
+`Engine.open`. It is admitted only with scenario `memory-decision-v2` and is used only where the engine calls
+`advance_memory`.
+
+- The default writes nothing new, so existing recordings are unchanged.
+- The variant writes `manifest['memory_runtime']`.
+- Each run's `environment` event already records the sha of every `src/palimpsest/*.py`, including both runtime modules.
+- The snapshot schema is unchanged. The M2 audit must check that every owner, acquisitions included, recorded
+  `memory_runtime = 'v2-reacquire-v1'` and the pinned variant sha.
+- Tests:
+  - `tests/test_memory_decision_reacquire.py` pins the frozen sha and checks the copied core against the frozen source
+    (one hunk). It runs the whole synthetic `test_memory_decision` suite against the variant, and pins the exact engine
+    diff.
+  - `tests/test_engine_allow_list_v5.py` is re-pinned to the pre-M2 engine (`4f91a596`).
+
+This is shared code and gets its own independent review before the GO.
 
 ## Design (unchanged from M1 except the runtime)
 
