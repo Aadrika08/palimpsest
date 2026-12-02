@@ -1,0 +1,49 @@
+{
+  "schema": "m7-navigation-protocol-v9",
+  "protocol_id": "m7-navigation-v9-heading-clip",
+  "status": "frozen-for-S1",
+  "drafted": "2026-12-02",
+  "decision_authority": "Claude under owner delegation of 2026-12-01",
+  "question": "Does the width of the advice heading targets drive the input-independent heading collapse of the FLYNN student trained with DAgger-style advice?",
+  "motivation": "v8: every advice dose >= 3 sources (>= 1,581 rows, one scene) collapsed heading for ReLU and LeakyReLU readouts, while d0-leaky passed. Descriptive census of verified training arrays: planner-labelled heading target |median| 0.019 rad in the old corpus vs 1.203 rad in advice rows; |target| > pi/2 for 1.5% vs 35.2%. Designed after seeing v8 and this census (disclosed).",
+  "lane": "navigation",
+  "ledger": "/home/utkarsh/.local/state/palimpsest/research-ledger.jsonl",
+  "runner": "scripts/run_research_stage.py",
+  "stages": [
+    {
+      "stage": "v9-S1",
+      "script": "scripts/train_male_navigation_v9.py",
+      "runtime_max_sec": 2160,
+      "worst_case_cpu": 2165,
+      "arms": {
+        "old-corpus": "v4 old corpus (positive control)",
+        "augmented-v4": "v4 augmented corpus (negative control)",
+        "clip-pi2": "v4 augmented corpus, advice heading targets clipped to +-pi/2 (adapted from the v6 protocol r1-turnclip mapping, which clipped R1 rows only; here all 5,080 advice rows)",
+        "clip-pi4": "v4 augmented corpus, advice heading targets clipped to +-pi/4 (new; disclosed; replaces a +-pi/8 level that review showed has a dev G1 ceiling of about 0.31, below 0.5)"
+      },
+      "unchanged": "features, velocity targets, rows, schedules (identical to v4 augmented), clock 1,440 x 32, lr 1e-3, cap 1, ReLU readout, seeds 10/11/12",
+      "primary": "first of (clip-pi2, clip-pi4) passing G1 (v5, unchanged) on every seed, valid only if old-corpus passes and augmented-v4 fails on every seed (v5 select)",
+      "interpretation": "a pass shows that bounding the advice heading targets is sufficient to avoid the collapse at G1 under this corpus; it does not identify the loss-landscape mechanism; G1 is open-loop and recorded-dev rows have now judged 8 candidates",
+      "audit_required": "per seed, clip arms' state_dicts differ from augmented-v4; recompute G1 and readout metrics; verify the clipped training targets (advice rows only) from the trainer path",
+      "next": "v9-S2 (fresh scenes, 24 owners, >= 3/4 per gated seed) only if a clip arm is selected; needs the S2 port re-pointed to v9 and new scene IDs by roster screen",
+      "ceilings": "if predictions tracked the clipped labels exactly, the dev G1 ratio would be about 0.82 at pi/2 and about 0.51 at pi/4 (thin); a clip-pi4 fail is therefore weakly informative",
+      "fail_reading": "a clip-pi2 fail does not refute target width as a driver: the clip keeps the sign and saturates about 30% of advice planner rows at the bound; a pi4-only pass largely reduces advice heading to a sign label and says nothing about the usefulness of the advice",
+      "controls_known": "old-corpus and augmented-v4 replay v8/v4 deterministically (same schedules and init); their outcomes are known in advance and serve as a determinism check",
+      "notes": "clip arms leave non-planner advice rows (|h|<=0.1) and all old rows unchanged; 7 adjacent opposite-sign pairs among 1,508 beyond pi/2 (wrap sign flips negligible); row_type_eval_loss advice_v4 uses unclipped targets for clip arms"
+    }
+  ],
+  "budget": {
+    "lane_cap": 14400,
+    "charged_before_v9": 2364.182923,
+    "worst_case_v9_S1": 2165
+  },
+  "time_box": "IST: v9-S1 started by 2026-12-04 23:59; v9-S2 (if earned) started by 2026-12-07 23:59",
+  "multiplicity": "looks at recorded-dev 1008-1011 by non-control arms: v5 3, v7 2, v8 6, v9 2 (>= 13 before counting controls); the v8 and v9 hypotheses were generated on the same rows; fresh-scene S2 is the only guard",
+  "odds": "v4 old-corpus reached 1/2/1 of 4 dev goals; a G1 pass would not predict >= 3/4 closed-loop goals",
+  "thresholds_unchanged": {
+    "development": "3/4 per gated seed",
+    "heldout": "6/8 per gated seed",
+    "relaxation": "none"
+  },
+  "qualification_claims": []
+}
