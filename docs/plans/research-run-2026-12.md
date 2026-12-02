@@ -67,14 +67,30 @@ The paper is merged and belongs to the owner. Do not touch it.
   - Caveats: three independent trajectories; the side rule went the long way in 2 of 4 searches (row 9).
   - `docs/reports/memory-m3/RESULT.md`.
   - Memory lane 2,956.627 of 43,200.
-- PR #203 is merged (main `e878b2b`).
+- PR #203 is merged (main `e878b2b`). PR #204 (M2, M3 and findings) is open. Its push-event CI job timed out at
+  60 min, while the pull_request run on the same sha passed in 44 min. The job was re-run, and the watcher merges it on
+  a green exact head as Aadrika08.
+- **Git identity from 2026-12-02 (owner):** commits are authored by Aadrika Maurya <aadrikamaurya@gmail.com> and pushed
+  as Aadrika08, in this project only.
+  - Repo-local `user.*`, plus `credential.https://github.com.username=Aadrika08`.
+  - gh commands for this project run with `GH_TOKEN=$(gh auth token --user Aadrika08)`.
+- **memory-M4 is running** (worktree `.worktrees/memory-m4`, branch `study/memory-m4`, decision tree `837c785`).
+  - A seeded sample of 24 rows of **unregistered development block 1**: the first 24 of
+    `random.Random(20261203).shuffle(range(48))`. It is disk-limited: about 1.2 GiB per row with 44 GiB free.
+  - The launcher (`scripts/run_memory_m4_batch.py`) runs detached and started 2026-12-02 11:26 IST. It logs to
+    `E/memory-m4-batch/batch.jsonl`.
+  - **A `HALT` file means stop and review.** Resume only by adding the halted row to the decision's
+    `reviewed_halted_rows`.
+  - **No local pytest anywhere during the batch** (per-user storage lock). Expect about 5.3 h.
+- **Owner disclosures pending in the findings report:**
+  - M1–M3 ran 4 registered block-0 families (rows 4, 9, 17, 42), under a different runtime and 4 of 9 conditions.
+    Whether a registered phase excludes them is the owner's call.
+  - Lingering is off, so the batch assumes the owner stays logged in.
 - **Next action:**
-  1. Merge main into `study/memory-reacquire` (never rebase: GO records pin `522eb5b` and `cc3682c`), then open its
-     PR. A background watcher merges it on a green exact head.
-  2. Remaining window to 2026-12-11. Options:
-     - (a) a better non-privileged hand-off rule (v-next; needs a state field, hence a runtime review);
-     - (b) stop and polish the findings report.
-     Decide by expected information per CPU-s. The paper stays the owner's.
+  1. When the batch ends, run `scripts/analyze_memory_m4.py` and one scripted independent audit, then write the
+     RESULT. Put the M4 RESULT, the block-0 disclosure and the findings update in a PR from `study/memory-m4`, after
+     #204 merges and main is merged in.
+  2. If `HALT` appears, review its reason, decide, and if appropriate resume with the row listed as reviewed.
 
 ## Time boxes (IST)
 - v8-S1 started by 2026-12-04 23:59, otherwise skip v8 (done).
