@@ -47,7 +47,8 @@ The paper is merged and belongs to the owner. Do not touch it.
   - Key finding (v10): the collapse is set by the initialisation seed. 12 of 13 advice-augmented seeds collapse;
     0 of 13 on the old corpus.
   - Navigation lane: 3,076.891 of 14,400.
-- **Canonical branch for this state file is now `study/memory-feasibility`.**
+- **Canonical branch for this state file is now `study/memory-reacquire`** (worktree `.worktrees/memory-reacquire`,
+  cut from `study/memory-feasibility` at `822ecdd`).
 - **Memory** (worktree `.worktrees/memory-feasibility`, branch `study/memory-feasibility`, PR #203):
   - **M0:** E/U bundles regenerated; U byte-identical to the lost 2026-10-02 bundles (65 CPU-s, audited).
   - **M1-smoke:** row 12, 97.8 CPU-s; audits pass on real v3 recordings; cgroup CPU measured.
@@ -59,16 +60,24 @@ The paper is merged and belongs to the owner. Do not touch it.
   - Cost: v3 dev block about 51k CPU-s (1.19x the 43.2k lane); fixed per-owner overhead about 83%.
   - Memory lane: 721.522 of 43,200.
 - **Findings report written:** `docs/reports/research-run-2026-12-findings.md` (commit `a663f60`).
+- **memory-M2 (reacquire rerun of row 4)**, decided 2026-12-02 after an advisor check:
+  - Pre-registration: `docs/plans/memory-m2-reacquire-protocol.md` and `.json`. Code protocol `da20791d…`.
+  - Runtime variant `src/palimpsest/memory_decision_reacquire.py`; the frozen `memory_decision.py` is untouched.
+    Engine gains a `memory_runtime` option. The driver is `scripts/memory_m2_reacquire_family.py`, a declared-edit copy
+    of the M1 driver. Tests pin the frozen sha, the one-hunk copy, the engine diff and the driver diff.
+  - Commits `01da6a4`, `c922044`, `4c84ebb`, not pushed.
+  - An independent pre-GO review (code, protocol and hazard-screen re-derivation) is running.
 - **Next action:**
-  1. PR #203 merges on green exact head (background watcher).
-  2. Run one independent read-only AI check of the findings report against the RESULT files; fix any mismatch.
-  3. Then decide whether any further stage is worth its cost before 2026-12-11 (candidates: memory reacquire
-     protocol design only, no run; or stop and leave the run closed).
+  1. Apply the review. Then write the manifest and GO record (`E/memory-m2/go-M2.json`, hashes from computed files only),
+     run the pre-launch checks and run once.
+  2. After PR #203 merges, rebase this branch onto main and open a PR.
+  3. Audit, write the RESULT, and update the findings report.
 
 ## Time boxes (IST)
 - v8-S1 started by 2026-12-04 23:59, otherwise skip v8 (done).
 - v10-S1 started by 2026-12-03 23:59.
-- Memory feasibility family: built and reviewed by 2026-12-06, run by 2026-12-07.
+- Memory feasibility family: done (M1).
+- memory-M2: reviewed by 2026-12-04, run by 2026-12-07, otherwise close memory with the M1 finding.
 - v8-S2, if earned, started by 2026-12-07 23:59.
 - Memory feasibility decision by 2026-12-07.
 - Final follow-up report by 2026-12-11.
