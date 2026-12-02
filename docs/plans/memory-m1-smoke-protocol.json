@@ -4,7 +4,7 @@
   "status": "draft-awaiting-GO",
   "drafted": "2026-12-02",
   "decision_authority": "Claude under owner delegation of 2026-12-01",
-  "code_protocol_sha256": "0fd63cba13adf92d8d1560939b53b85bee2286fd5f43b320a135ec25c83d31a0",
+  "code_protocol_sha256": "b774df77c6af76b89cba3045da581ae99b45004905e09b55304a7e0a7ab3d18e",
   "base_protocol_sha256": "f6cd8624028196596d04bf5f93953de681490f58aa7d5cdb9ba44be83c34bfe2",
   "code_protocol_note": "SMOKE_PROTOCOL in scripts/memory_feasibility_family.py has its own hash; the memory-M1 PROTOCOL (f6cd8624...) is unchanged. The driver refuses the smoke unless code_protocol_sha256, base_protocol_sha256 and default_row match the code.",
   "default_row": 12,
@@ -22,18 +22,26 @@
     "owners": "2 sequential fresh processes: one change acquisition, then one no-U condition restoring its snapshot and running to a natural outcome capped at 900 ticks",
     "why_no_u_on_change": "the symbolic probe commits no-U to the closure subject, so the condition exercises the gate-closure proof, a blocked first commitment, retreat and replan",
     "same_path": "every M1 hash check accepts exactly {M1, smoke}: family/protocol specs, validate_job (version, stage, specs, owner order), owner_allocation, no-U selector provenance (= the job's protocol hash), replay_memory_audit, audit_prefix_failure terminal-failure branch, audit_run require_terminal_cue, make_job, launch_owner, run_owners, check_plan_documents",
-    "caps": "as M1: acquisition 180 s internal / 190 s outer, condition 150 / 160 s, admission outer + 30 s; stage internal deadline 340 s; one storage lock, 8 GiB phase budget",
+    "caps": "as M1: acquisition 180 s internal / 190 s outer, condition 150 / 160 s, admission outer + 30 s; stage internal deadline 420 s (so a 150 s acquisition plus its audit still leaves the condition its 160 s + 30 s admission); one storage lock, 8 GiB phase budget",
     "report": "per-owner cgroup CPU (usage/user/system), owner wall, continuation-loop wall, per-tick wall from step_latency (median, p95, sum) with policy latency, audit status, and the timing-rule evaluation"
   },
   "timing_rule": {
     "declared_before": "the memory-M1 GO",
+    "margin_seconds": 15,
     "condition_wall_per_tick_max_seconds": 0.12,
     "condition_metric": "the no-U worker's continuation-loop wall seconds / continuation ticks",
+    "condition_projected_max_seconds": 135,
+    "condition_projected": "(condition owner wall - continuation-loop wall) + 900 x per-tick wall, against the 150 s condition cap minus the 15 s margin",
     "acquisition_wall_max_seconds": 150,
-    "acquisition_metric": "the acquisition owner's wall seconds (bounded_process elapsed)",
-    "consequence": "if either threshold is exceeded, the memory-M1 caps are raised before the M1 GO. Raising them is an infrastructure-only change (no case, condition, score or contrast change) and gets a delta review.",
-    "unmeasured": "if either metric is unavailable (unattempted or failed owner), the rule cannot clear M1's caps; the smoke outcome goes to review"
+    "acquisition_projected_max_seconds": 135,
+    "acquisition_metric": "the acquisition owner's wall seconds (bounded_process elapsed); the acquisition ran naturally, so this is its projection",
+    "acquisition_ticks_max": 1080,
+    "acquisition_ticks": "the acquisition's tick count must stay far from the 1,200-tick cap (at most 1,080, 90%)",
+    "consequence": "if any check is exceeded (per tick > 0.12 s, condition projected > 135 s, acquisition wall > 150 s or > 135 s, acquisition ticks > 1,080), the memory-M1 caps are raised before the M1 GO. Raising them is an infrastructure-only change (no case, condition, score or contrast change) and gets a delta review.",
+    "unmeasured": "if any metric is unavailable (unattempted or failed owner), the rule cannot clear M1's caps; the smoke outcome goes to review"
   },
+  "governance_pinned_in_m1": "The smoke-precedence and post-infrastructure-stop rules are pinned in docs/plans/memory-m1-feasibility-family-protocol.json (governance); the copy below is informative.",
+  "caps_in_code_protocol": "The M1 caps live in the code PROTOCOL; raising them changes the M1 code hash (f6cd8624...) and this smoke's base_protocol_sha256. A cap raise is an infrastructure change and needs a delta review.",
   "post_infrastructure_stop_rule": "After an infrastructure stop in memory-M1, one amended and renamed M1 attempt is allowed only if no condition owner was scored in the stopped attempt. The amendment is infrastructure-only and reviewed before its GO; the stopped attempt's evidence is retained. Precedent: puck S1-attempt-2. If any condition was scored, no re-attempt is allowed.",
   "one_attempt_rules": [
     "no owner is ever re-run; retries 0",
@@ -45,13 +53,13 @@
     "lane": "memory",
     "stage": "memory-M1-smoke",
     "cpu_quota_k": 1,
-    "runtime_max_sec": 395,
-    "worst_case_cpu": 400,
+    "runtime_max_sec": 475,
+    "worst_case_cpu": 480,
     "expected_wall_seconds_estimate": "about 200-260 s (acquisition about 100 s, a no-U condition about 63-121 s, plus parent audits and source hashing); a wall estimate, not a CPU estimate"
   },
   "disclosures": [
     "The smoke is not a feasibility result and contributes no contrast; its scores are not reused by memory-M1.",
-    "Row 12 shares row 4's geometry and schedule, so its walls predict M1's; it is a different case (other IDs and seed), so M1's row 4 stays unexecuted until M1.",
+    "Row 12 shares row 4's geometry, regime and schedule, so its walls are indicative of, not a prediction for, M1's: it differs in route_first_side and subject_first_side (0 against row 4's 1) and is a different case (other IDs and seed). M1's row 4 stays unexecuted until M1.",
     "Histories are the memory-M0 regenerated bundles, as in memory-M1."
   ],
   "qualification_claims": []

@@ -5,15 +5,18 @@
 
 **The smoke precedes M1.** `memory-M1-smoke` (`docs/reports/memory-m1-smoke/MANIFEST.md`,
 `docs/plans/memory-m1-smoke-protocol.json`) runs the same driver and code path for 2 owners on row 12, before the M1 GO.
-Under its pre-declared timing rule, if the smoke's no-U continuation wall per tick exceeds 0.12 s, or its acquisition
-owner wall exceeds 150 s, the M1 caps are raised before the M1 GO. That is an infrastructure-only change with a delta
-review.
+Its pre-declared timing rule raises the M1 caps before the M1 GO if any check fails: the no-U continuation wall per
+tick exceeds 0.12 s; the projected 900-tick condition wall exceeds 135 s; the acquisition owner wall exceeds 135 s
+(or 150 s); or the acquisition takes more than 1,080 ticks. This smoke-precedence rule and the post-infrastructure-stop
+rule below are pinned in the protocol JSON (`governance`).
+
+**Caps live in code.** The M1 caps are in the code `PROTOCOL`. Raising them changes M1's code hash (`f6cd8624…`) and the smoke's `base_protocol_sha256`. A cap raise is an infrastructure change and needs a delta review.
 
 | Item | Value |
 | --- | --- |
-| Protocol | `docs/plans/memory-m1-feasibility-family-protocol.json` sha256 `4d3e85271edcd9f64ee9e0fe1bda018c74903b2533cb28c3d269f5a0340af855` (pre-GO correction, see below; was `b7b8f68e…`) |
+| Protocol | `docs/plans/memory-m1-feasibility-family-protocol.json` sha256 `c89510af7fb282187982c9e849694a83ddca297f13dfa193246c1916c3268f6f` (pre-GO corrections, see below; was `b7b8f68e…`, then `4d3e8527…`) |
 | Code protocol | `PROTOCOL` in the driver, sha256 `f6cd8624028196596d04bf5f93953de681490f58aa7d5cdb9ba44be83c34bfe2` (scope `feasibility-family-not-v3-development`) |
-| Driver | `scripts/memory_feasibility_family.py` sha256 `3495ec3fff8b8499bbd7207bede9fdeb4bb25694824ac2b27502dfbfef8052e0` (declared-edit copy; also holds the smoke stage) |
+| Driver | `scripts/memory_feasibility_family.py` sha256 `0b59ea62288fa1128a0c88817d40acaa2a68d764d8a237ef12090086e8e9de10` (declared-edit copy; also holds the smoke stage) |
 | Copied from (unchanged) | `scripts/memory_decision_pilot.py` sha256 `586d22eaf2e6271d91c62553f0022d6c0c701939e5415da5fba6d548de1c6d3c` |
 | Helpers (unchanged) | `scripts/verify_memory_transfer.py` `80902c477f40fdceec8019becc4b83e632346f3a0e130678bb77114b5a1790ce`; `scripts/verify_flynn_memory_transfer.py` `a781931b8b4e5706bfb91db2fb31bc810b8cb5d0fa742d39744a967560721c10` |
 | Runner | `scripts/run_research_stage.py` sha256 `a76de323489141165ede9a64797bfb20443b86f3b291f9fb8b24022a0df8ed5a` |
@@ -25,14 +28,16 @@ review.
 | Ledger before | memory 64.958 of 43,200 |
 | Work | 15 sequential CPU FLYNN owners: 3 acquisitions (≤ 190 s each), then own/no-U/swapped per kind, then 3 shams (≤ 160 s each); internal deadline 1,740 s with outer cap + 30 s admission |
 | Expected | about 1,350–1,450 s of stage **wall** (design estimate, not CPU). Charged CPU is at most the wall at k = 1; memory-M0 measured CPU at about 29% of wall |
-| Smoke protocol | `docs/plans/memory-m1-smoke-protocol.json` (code `SMOKE_PROTOCOL` `0fd63cba…`); must have run and been reviewed first |
-| GO | not granted. Requires the smoke result, an independent review, then `go-M1.json` with `protocol_sha256` = `4d3e8527…` (the protocol file) |
+| Smoke protocol | `docs/plans/memory-m1-smoke-protocol.json` `1c76a58c…` (code `SMOKE_PROTOCOL` `b774df77…`); must have run and been reviewed first |
+| GO | not granted. Requires the smoke result, an independent review, then `go-M1.json` with `protocol_sha256` = `c89510af…` (the protocol file) |
 
 ### Pre-GO correction (2026-12-02)
 
 The protocol JSON's `budget.expected_cpu_seconds` was relabelled `expected_wall_seconds_estimate`, and its first note
 was reworded: the 1,350–1,450 figure is a wall estimate, and CPU is at most wall at k = 1. Nothing else changed, and the
 code protocol (`f6cd8624…`) and `row` binding are unchanged. The file was re-pinned from `b7b8f68e…` to `4d3e8527…`.
+A second pre-GO correction added the `governance` block (smoke precedence, caps in code, post-infrastructure-stop rule),
+moving those rules into the GO-pinned file. Re-pinned `4d3e8527…` → `c89510af…`.
 
 ### Post-infrastructure-stop rule
 
