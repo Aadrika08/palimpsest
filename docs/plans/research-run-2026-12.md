@@ -68,12 +68,20 @@ The paper is merged and belongs to the owner. Do not touch it.
   - The findings report is updated.
 - **Next action:**
   1. PR #203 merges on a green exact head (watcher running, head `6276e5b`).
-  2. Then rebase `study/memory-reacquire` onto main and open its PR.
-  3. Decide the next stage before 2026-12-11. Candidates:
-     - (a) replicate M2 on 2–3 more rows with a rule not fitted to M1 (last-seen side of the target), within the
-       memory lane;
-     - (b) close the run with the findings report.
-     Pick by expected information per CPU-s, and keep the paper untouched.
+  2. Then **merge** main into `study/memory-reacquire` (never rebase: `go-M2.json` pins tree head `522eb5b`) and open
+     its PR.
+  3. **memory-M3 (decided 2026-12-02, after an advisor check):** replicate on fresh rows with the M2 runtime
+     **unchanged**. It is pre-specified with respect to unseen rows.
+     1. Run the zero-CPU symbolic commitment probe over all 48 rows × 3 kinds × 4 conditions. Publish how many rows
+        can test specificity (swapped ≠ no-U).
+     2. Select rows by a declared seeded rule, stratified by regime, including paired_cue and at least one
+        specificity row. Pre-register each row's predicted sign from the probe.
+     3. Within-run controls replace C1: G-sham; no-event own = no-U = swapped, verified in code first; the reacquire
+        summary for every condition.
+     4. One stage, GO and attempt per row. The driver copy binds an admitted-row tuple. The analysis script is new and
+        tested before the run.
+     5. Time box: probe, protocol and review by 2026-12-05; runs by 2026-12-08; report by 2026-12-11. If the build
+        needs a runtime or schema change, close the run on M2 instead.
 
 ## Time boxes (IST)
 - v8-S1 started by 2026-12-04 23:59, otherwise skip v8 (done).

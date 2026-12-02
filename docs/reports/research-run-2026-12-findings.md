@@ -149,7 +149,7 @@ Total: about 9,211 CPU-s, or 2.6 of 24 CPU-hours.
   new protocol. Closed-loop testing of any G1-passing model.
 - **Memory:**
   - The M2 result is one family. Replicating it across rows needs two things first:
-    - a reacquire rule that is not fitted to the M1 pose, for example turning toward the last-seen side of the target;
+    - a run of the M2 rule, unchanged, on rows it has not seen (pre-specified with respect to those rows);
     - lower per-owner overhead, since the v3 block is about 51k CPU-s against the 43.2k lane.
   - Only then the registered v3 blocks.
 - **Puck v4:** stopped after scene-ID admission (173 CPU-s charged); no training. It uses the same analytic teacher, so the navigation findings likely apply.
