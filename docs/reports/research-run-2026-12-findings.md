@@ -1,6 +1,6 @@
 # Research run, December 2026: findings
 
-Written 2026-12-02. The run covers stages v5–v10 (navigation) and memory M0, M1-smoke, M1, M2 and M3 (M2 and M3 added the same day).
+Written 2026-12-02. The run covers stages v5–v10 (navigation) and memory M0, M1-smoke, M1, M2, M3 and M4 (M2–M4 added the same day).
 
 **Governance.** Stage decisions up to v5-S1 were the owner's. From 2026-12-01 they were Claude's, under the owner's
 delegation ("decide yourself for go and no-go this point onwards"). Every stage had:
@@ -150,6 +150,48 @@ rows were reused for every look.
     hand-off, not memory, set row 9's null +115.
   - n = 1 per cell; no pooled test.
 
+**M4: a seeded 24-row sample of unregistered development block 1, with the M2 runtime unchanged (19,913 CPU-s;
+audited, PASS WITH NOTES; `docs/reports/memory-m4/`).**
+
+- **Design.**
+  - The first 24 rows of a seeded order of block 1, fixed before any run; block 0 stays reserved for the registered
+    v3 phase.
+  - One batch GO, one stage per row, run by a detached launcher with stop rules.
+  - Predictions came from the zero-CPU probe of block 1.
+- **Result** (pre-registered `scripts/analyze_memory_m4.py`; reproduced byte for byte by the audit):
+
+  | Measure | Result |
+  | --- | --- |
+  | Completion | **22 / 24** (exact 95% CI 0.730–0.990) |
+  | Probe/native first-commitment agreement | **288 / 288** cells |
+  | Rows with every checked signed prediction met | **22 / 22** |
+  | Signed predictions (registered count) | 33 of 33 checked met; 37 specified |
+  | Determinism checks | **11 / 11** |
+
+- **Avoid rows (11 complete):** own memory avoids the closure, by −172 to −347 ticks.
+- **Same rows (11, all complete):** own memory equals no memory, and the wrong memory pays the detour, by −269 to −353.
+- **Caveats:**
+  - **Independence.** The 33 met predictions are 22 independent trajectories: no-U equals swapped in avoid rows, and
+    own equals no-U in same rows.
+  - **The two incomplete rows are one geometry.**
+    - Rows 12 and 22 are both a `waypoint_timeout` orbit around the same subject-z exit, with closest approaches of
+      0.353 and 0.357 m against a 0.35 m arrival radius.
+    - Row 20 shares that geometry and escaped.
+    - Their contrasts (−72, −323) have the predicted sign but are not counted.
+  - **The side rule.** It went the long way in 7 of 32 physically distinct searches; the pre-registered count is 12 of
+    72, which repeats replicated trajectories. Every long-way search is a goal search with the goal behind-left, and
+    all 52 exit-waypoint searches went the short way.
+  - **Cost.** M4 cost +45% over expectation. From 14:02 the host ran on battery, and a low-battery suspend followed at
+    15:30. Per-tick CPU then about doubled, and part of that persisted after recharge, unexplained. Results are
+    unaffected (deterministic).
+  - **Deadline headroom.** One owner used 128.6 s of its 150 s deadline. Any further native stage needs AC power and a
+    confirmed per-tick CPU first.
+  - **Disk.** The 24-row limit overstated the disk cost, because btrfs compression cut the real use to about 7 GiB.
+    The other 24 rows would likely fit, as a separate stage.
+- **Across M2–M4:** 28 families from two development blocks have run, and 26 are complete. In every complete family
+  the probe predicted the native first commitments, and every checked change-kind sign was met. n = 1 per cell. There
+  is no pooled test, and no claim is made beyond the sampled rows.
+
 ## Budget
 
 Totals from the ledger, plus the earlier report-based charges:
@@ -157,12 +199,12 @@ Totals from the ledger, plus the earlier report-based charges:
 | Lane | Used | Cap |
 | --- | ---: | ---: |
 | navigation | 3,076.9 | 14,400 |
-| memory | 2,956.6 | 43,200 |
+| memory | 22,870.0 | 43,200 |
 | puck | 173.2 | 18,000 |
 | audit (report-based) | 1,222.5 | 3,600 |
 | final (report-based) | 3,450.8 | 7,200 |
 
-Total: about 10,880 CPU-s, or 3.0 of 24 CPU-hours.
+Total: about 30,793 CPU-s, or 8.55 of 24 CPU-hours (ledger-charged stages alone: 26,120.1 CPU-s, 7.26 CPU-h).
 
 ## What remains open
 
@@ -170,8 +212,9 @@ Total: about 10,880 CPU-s, or 3.0 of 24 CPU-hours.
   different readout, unfrozen recurrence, or a student that can observe the teacher's recovery phase. Each would be a
   new protocol. Closed-loop testing of any G1-passing model.
 - **Memory:**
-  - The M2/M3 result covers four families. Before the registered v3 blocks, two things are needed:
-    - a better non-privileged hand-off rule, since the current one takes the long way about half the time;
+  - The M2–M4 result covers 28 families (26 complete). Before the registered v3 blocks, two things are needed:
+    - a better non-privileged hand-off rule. The current one takes the long way on goal searches with the goal
+      behind-left (7 of 32 distinct searches in M4), and it cannot break one exit geometry's near-miss orbit;
     - lower per-owner overhead, since the v3 block is about 51k CPU-s against the 43.2k lane.
 - **Puck v4:** stopped after scene-ID admission (173 CPU-s charged); no training. It uses the same analytic teacher, so the navigation findings likely apply.
 - **Owner and co-author gates:** the paper submission (due 2026-12-10), the Apache-2.0 attestations, the six-artwork
