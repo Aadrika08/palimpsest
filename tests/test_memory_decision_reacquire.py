@@ -96,7 +96,7 @@ class ReacquireBehaviourTests(DecisionTests):
         hidden['arrivals'] = []
         with self.assertRaises(frozen.CueUnavailable):
             frozen.advance_memory(state, hidden)
-        for previous, side in ((None, 1.), (0.5, 1.), (-0.5, -1.)):  # straight ahead -> left; else continue the side
+        for previous, side in ((None, 1.), (0., 1.), (0.5, 1.), (-0.5, -1.)):  # straight ahead -> left; else continue the side
             prior = copy.deepcopy(state)
             if previous is not None:
                 prior['cursor']['bearing'] = [math.cos(previous), math.sin(previous)]

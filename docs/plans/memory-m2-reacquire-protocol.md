@@ -104,7 +104,9 @@ For each, all of these must hold:
 - zero `memory_reacquire` events;
 - `trace_digest` equal to M1;
 - goal, continuation ticks, path length and route commits equal to M1;
-- for acquisitions, equal acquisition ticks and total ticks (`trace_digest` covers the pose trace).
+- for acquisitions, equal `path_length_m` (M1: 18.049703597061338), acquisition ticks and total ticks.
+  Acquisition `trace_digest` is vacuous: it scores only rows after the snapshot, so it is the empty digest in M1.
+  A `reacquire` of None (a failed acquisition) counts as not evaluable, so C1 fails.
 
 C1 fails if any of these differ. Then determinism or the variant changed more than the hand-off. Stop, report it,
 and do not interpret the contrasts.
