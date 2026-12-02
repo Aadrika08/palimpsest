@@ -1,0 +1,248 @@
+{
+ "schema": "memory-m4b-census-completion-plan-v1",
+ "protocol_id": "memory-M4b-block1-census-completion",
+ "status": "pre-registration",
+ "drafted": "2026-12-02",
+ "decision_authority": "Claude (AI) under owner delegation of 2026-12-01; AI review is not human acceptance",
+ "supersedes": "the NO-GO for these rows recorded in docs/plans/research-run-2026-12.md (PR #206), whose host condition is resolved",
+ "human_protocol": "docs/plans/memory-m4b-census-completion-protocol.md",
+ "parent_protocol": {
+  "path": "docs/plans/memory-m4-census-protocol.json",
+  "sha256": "89b3a9cc6f04845509269a0c0f9d8b28cd75854935b78134c7128d276b5e1a53"
+ },
+ "code_protocol_sha256": "e0e73aa5756dfb0a11f54fd856fd0fa1f33ecc779aebb0fe791bd8dc65420b36",
+ "driver": "scripts/memory_m4_family.py (unchanged)",
+ "report_stage": "memory-M4",
+ "runner_stage_prefix": "memory-M4b-r",
+ "block": 1,
+ "rows": [
+  4,
+  16,
+  14,
+  29,
+  38,
+  43,
+  37,
+  42,
+  35,
+  9,
+  28,
+  27,
+  40,
+  41,
+  47,
+  23,
+  34,
+  5,
+  44,
+  17,
+  19,
+  11,
+  2,
+  8
+ ],
+ "rows_sorted": [
+  2,
+  4,
+  5,
+  8,
+  9,
+  11,
+  14,
+  16,
+  17,
+  19,
+  23,
+  27,
+  28,
+  29,
+  34,
+  35,
+  37,
+  38,
+  40,
+  41,
+  42,
+  43,
+  44,
+  47
+ ],
+ "launch_order": {
+  "rule": "random.Random(20261203).shuffle(list(range(48)))[24:48]",
+  "order": [
+   4,
+   16,
+   14,
+   29,
+   38,
+   43,
+   37,
+   42,
+   35,
+   9,
+   28,
+   27,
+   40,
+   41,
+   47,
+   23,
+   34,
+   5,
+   44,
+   17,
+   19,
+   11,
+   2,
+   8
+  ]
+ },
+ "probe": {
+  "path": "docs/reports/memory-m4/commitment-probe-block1.json",
+  "sha256": "1f9e30070aec9388f3379a5d0f3bf0b13f5fd4839e0ed3fe6bbf775af81463c7",
+  "summary": {
+   "local_cue/avoid/specific-change=True": 12,
+   "local_cue/same/specific-change=True": 12,
+   "paired_cue/avoid/specific-change=True": 12,
+   "paired_cue/same/specific-change=True": 12
+  }
+ },
+ "row_screen": {
+  "path": "docs/reports/memory-m4/row-screen-block1.json",
+  "sha256": "c3b3990552422c2016716d5ae942881ba366e4dd429bf755d412dd04dde67131",
+  "passing_rows": 48
+ },
+ "predictions_change_kind": {
+  "4": {
+   "no-U": "<0",
+   "swapped": "<0"
+  },
+  "16": {
+   "no-U": "0",
+   "swapped": "<0"
+  },
+  "14": {
+   "no-U": "0",
+   "swapped": "<0"
+  },
+  "29": {
+   "no-U": "0",
+   "swapped": "<0"
+  },
+  "38": {
+   "no-U": "0",
+   "swapped": "<0"
+  },
+  "43": {
+   "no-U": "<0",
+   "swapped": "<0"
+  },
+  "37": {
+   "no-U": "<0",
+   "swapped": "<0"
+  },
+  "42": {
+   "no-U": "<0",
+   "swapped": "<0"
+  },
+  "35": {
+   "no-U": "0",
+   "swapped": "<0"
+  },
+  "9": {
+   "no-U": "<0",
+   "swapped": "<0"
+  },
+  "28": {
+   "no-U": "0",
+   "swapped": "<0"
+  },
+  "27": {
+   "no-U": "<0",
+   "swapped": "<0"
+  },
+  "40": {
+   "no-U": "0",
+   "swapped": "<0"
+  },
+  "41": {
+   "no-U": "0",
+   "swapped": "<0"
+  },
+  "47": {
+   "no-U": "<0",
+   "swapped": "<0"
+  },
+  "23": {
+   "no-U": "<0",
+   "swapped": "<0"
+  },
+  "34": {
+   "no-U": "0",
+   "swapped": "<0"
+  },
+  "5": {
+   "no-U": "<0",
+   "swapped": "<0"
+  },
+  "44": {
+   "no-U": "0",
+   "swapped": "<0"
+  },
+  "17": {
+   "no-U": "0",
+   "swapped": "<0"
+  },
+  "19": {
+   "no-U": "<0",
+   "swapped": "<0"
+  },
+  "11": {
+   "no-U": "0",
+   "swapped": "<0"
+  },
+  "2": {
+   "no-U": "0",
+   "swapped": "<0"
+  },
+  "8": {
+   "no-U": "<0",
+   "swapped": "<0"
+  }
+ },
+ "prediction_counts": {
+  "signed": 35,
+  "determinism_checks": 13
+ },
+ "composition": {
+  "local_cue/avoid": 3,
+  "local_cue/same": 8,
+  "paired_cue/avoid": 8,
+  "paired_cue/same": 5
+ },
+ "at_risk_geometry": {
+  "definition": "a subject leg with detour (0.6, 1.2) and exit (1.2, 1.0), the memory-M4 rows 12/22/20 exit-orbit geometry",
+  "rows_in_block1": [
+   12,
+   20,
+   22
+  ],
+  "rows_in_m4b": []
+ },
+ "host_stop_rules": {
+  "ac_online": "/sys/class/power_supply/ACAD/online must read 1 before each row",
+  "max_cpu_ms_per_tick": 60.0,
+  "cpu_ms_per_tick": "charged CPU-s / sum of total_ticks over all owners of the row, x1000; memory-M4 measured 39.6-45.3 on AC and 71.7-84.5 in the slow regime"
+ },
+ "analysis": "scripts/analyze_memory_m4b.py",
+ "launcher": "scripts/run_memory_m4b_batch.py",
+ "measures": {
+  "primary": "memory-M4 primary measures on the 24 M4b rows",
+  "secondary": "the same measures on the full 48-row census of block 1 (memory-M4 + memory-M4b), reported whatever it shows"
+ },
+ "budget": {
+  "memory_lane_before": 22870.013,
+  "lane_cap": 43200,
+  "expected_cpu_s": 14000,
+  "worst_case_per_row": 1800
+ }
+}
