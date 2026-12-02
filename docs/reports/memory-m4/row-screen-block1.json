@@ -1,0 +1,3766 @@
+{
+  "block": 1,
+  "chosen_row": 4,
+  "chosen_row_disclosure": "Row 4 shares loop radius 1.4 m, schedule +1/+2 and detour x 0.6 m with the natively run selected travel case (profile 7faba0a5); it differs in exit x 1.1 m (reference 1.2 m) and in having detours on both sides with offsets 0.15/0.20 m (reference: one non-preferred detour, offset 0.25 m). Native family-v3 execution of this case is unvalidated. Row 4 is local_cue, so the case.regime history mapping (paired_cue) and the schedule-1 (+2/+3) path are exercised only by unit tests.",
+  "chosen_row_passes": true,
+  "criterion": "A row passes when, for all three kinds, geometry_check(case) is valid and arrival_analysis(case, include_routes=True) finds at least one legitimate visible arrival (visible_count > 0) for every authored handoff. This is an analytic screen, not a native feasibility claim; unsafe sampled headings are reported and compared exactly with the natively run selected travel profile 7faba0a5 (TRAVEL_PROFILE_HASHES[0]).",
+  "history_inputs": {
+    "own": [
+      "docs/reports/memory-m0/local_cue-history.json",
+      "055b32ef3e3554234b3eb70df15b9d2b424cebc8e5a4901e7edfc3ab42267621"
+    ],
+    "swapped": [
+      "docs/reports/memory-m0/paired_cue-history.json",
+      "c7d85452157d7beceacf3be8b3e667008f0d555fa77bcaf26b6a2468912e2729"
+    ]
+  },
+  "native_work": false,
+  "passing_rows": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "preference": "row 4 (loop radius 1.4 m, schedule +1/+2) if all three kinds pass",
+  "reference": {
+    "arrival": {
+      "max_unsafe_fraction": 0.49655056368837286,
+      "min_visible_count": 2992,
+      "total_tested_count": 190964,
+      "total_unsafe_count": 85358,
+      "transitions": 25,
+      "zero_visible_transitions": []
+    },
+    "case": "make_case(401, local_cue, change)",
+    "profile_sha256": "7faba0a56d129ea051d5c28a019964034b546923dbe49cedb3a605af84437ec3"
+  },
+  "rows": [
+    {
+      "arm_schedule": {
+        "decision_offset": 3,
+        "event_offset": 2
+      },
+      "factors": {
+        "cost_stratum": "south",
+        "fact_first_side": 1,
+        "regime": "local_cue",
+        "relation_side": 0,
+        "route_first_side": 0,
+        "row": 0,
+        "schedule_index": 1,
+        "subject_first_side": 1
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.15,
+          0.2
+        ],
+        "detour_x": 0.7,
+        "exit_x": 1.3,
+        "loop_radius": 1.4
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 199654,
+            "total_unsafe_count": 88473,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "2fbf66dc9ad3783b53a88bcd56ef7520191a8572ea7c1dda3393e0fcd240b2d2",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 199654,
+            "total_unsafe_count": 88473,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "9b65eb1c87812a61926060fdc04c94f3da82c24f563e089cdcd169b8a2a907ef",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 199654,
+            "total_unsafe_count": 88473,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "d747e453b93da139a2df0884c87bb017da9852401b223eb6c0444c7f7a9bda9d",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "6c6207f17bcceea67ccf91a316a59498a99b37b144864a9c368384ea719ba8d8",
+      "row": 0
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 3,
+        "event_offset": 2
+      },
+      "factors": {
+        "cost_stratum": "south",
+        "fact_first_side": 1,
+        "regime": "paired_cue",
+        "relation_side": 0,
+        "route_first_side": 0,
+        "row": 1,
+        "schedule_index": 1,
+        "subject_first_side": 1
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.2,
+          0.25
+        ],
+        "detour_x": 0.7,
+        "exit_x": 1.3,
+        "loop_radius": 1.3
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 200559,
+            "total_unsafe_count": 88058,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "e5836bd10b454b62c50032c141b78282e24f52b232442097c5fd13febd221adc",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 200559,
+            "total_unsafe_count": 88058,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "034c8be4f28c4b7c979717b70d9fd49836ede9508e6b5127a4aefa281030d68e",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 200559,
+            "total_unsafe_count": 88058,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "8ba5a6d54d54c24b59857766b4ee5d70f24a688288f916eaadcbf3e781bb55b4",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "6c6207f17bcceea67ccf91a316a59498a99b37b144864a9c368384ea719ba8d8",
+      "row": 1
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 3,
+        "event_offset": 2
+      },
+      "factors": {
+        "cost_stratum": "south",
+        "fact_first_side": 1,
+        "regime": "local_cue",
+        "relation_side": 1,
+        "route_first_side": 0,
+        "row": 2,
+        "schedule_index": 1,
+        "subject_first_side": 1
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.15,
+          0.2
+        ],
+        "detour_x": 0.7,
+        "exit_x": 1.3,
+        "loop_radius": 1.4
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 199654,
+            "total_unsafe_count": 88473,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "2111eaa7e49df7c8ef4a670aa038a08edd52c49617c9ea3b11aa105b0a0c5f97",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 199654,
+            "total_unsafe_count": 88473,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "dd70a97c961b37c9a3307de5227428b547f18843e88b7f3279786afbbae2d482",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 199654,
+            "total_unsafe_count": 88473,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "fae00e2bd33eab9edac6704186036ee3664f4464f328baa79da65c64358ad34d",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "6c6207f17bcceea67ccf91a316a59498a99b37b144864a9c368384ea719ba8d8",
+      "row": 2
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 3,
+        "event_offset": 2
+      },
+      "factors": {
+        "cost_stratum": "south",
+        "fact_first_side": 1,
+        "regime": "paired_cue",
+        "relation_side": 1,
+        "route_first_side": 0,
+        "row": 3,
+        "schedule_index": 1,
+        "subject_first_side": 1
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.15,
+          0.25
+        ],
+        "detour_x": 0.7,
+        "exit_x": 1.3,
+        "loop_radius": 1.2
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4637791286727457,
+            "min_visible_count": 3883,
+            "total_tested_count": 201573,
+            "total_unsafe_count": 87421,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "52291ef41ebe0ef74ba5f0f94bc8877c35931cfa88d1b58307ad879b0df6cbc6",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.03277143501562718,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4637791286727457,
+            "min_visible_count": 3883,
+            "total_tested_count": 201573,
+            "total_unsafe_count": 87421,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "a452503402e03e51779fb03b5e487bf9a73cf37defb1a6d4e0d726dc5a725e90",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.03277143501562718,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4637791286727457,
+            "min_visible_count": 3883,
+            "total_tested_count": 201573,
+            "total_unsafe_count": 87421,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "db6c2ab4002bb63e5fb278fa22a9b8a1c7cf79e2072673385e025f437ab749f3",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.03277143501562718,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "6c6207f17bcceea67ccf91a316a59498a99b37b144864a9c368384ea719ba8d8",
+      "row": 3
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 2,
+        "event_offset": 1
+      },
+      "factors": {
+        "cost_stratum": "south",
+        "fact_first_side": 0,
+        "regime": "local_cue",
+        "relation_side": 0,
+        "route_first_side": 1,
+        "row": 4,
+        "schedule_index": 0,
+        "subject_first_side": 1
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.2,
+          0.25
+        ],
+        "detour_x": 0.7,
+        "exit_x": 1.3,
+        "loop_radius": 1.3
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 200559,
+            "total_unsafe_count": 88058,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "f131576e809ae8d406c927a15022fcf16d09f7a0ee095aeea625f849c04ae329",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 200559,
+            "total_unsafe_count": 88058,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "ce56574a2f48c20d2b2a00202ea0cf5ecde100d6b75f8851117f208960417970",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 200559,
+            "total_unsafe_count": 88058,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "33ce1d8136c2dd23a0e24d1829c3c1244e4b9ef4c4e095880ccc16fabd59f79d",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "4273a6211c76ddb7974cf80f98e8aa3859d11fb9250cd7882c3f5c13d4851905",
+      "row": 4
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 2,
+        "event_offset": 1
+      },
+      "factors": {
+        "cost_stratum": "south",
+        "fact_first_side": 0,
+        "regime": "paired_cue",
+        "relation_side": 0,
+        "route_first_side": 1,
+        "row": 5,
+        "schedule_index": 0,
+        "subject_first_side": 1
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.15,
+          0.2
+        ],
+        "detour_x": 0.5,
+        "exit_x": 1.3,
+        "loop_radius": 1.3
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 199296,
+            "total_unsafe_count": 87693,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "5fb1fa607e0997308933715924a679b31355322f764c8c23742561ebb341a41d",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 199296,
+            "total_unsafe_count": 87693,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "35dcaba527ea714c495d830dcedb27654f0338c4ae96a10f2da078694f99f5d5",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 199296,
+            "total_unsafe_count": 87693,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "c0c37edc2f66b93cc8ba347f2898942fd2b80a986890e59f3e52c2b064ffafb1",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "4273a6211c76ddb7974cf80f98e8aa3859d11fb9250cd7882c3f5c13d4851905",
+      "row": 5
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 2,
+        "event_offset": 1
+      },
+      "factors": {
+        "cost_stratum": "south",
+        "fact_first_side": 0,
+        "regime": "local_cue",
+        "relation_side": 1,
+        "route_first_side": 1,
+        "row": 6,
+        "schedule_index": 0,
+        "subject_first_side": 1
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.15,
+          0.25
+        ],
+        "detour_x": 0.6,
+        "exit_x": 1.2,
+        "loop_radius": 1.4
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 198679,
+            "total_unsafe_count": 88292,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "0fe7b7b74769a9b548e9deee834ce4c212fa18bfb05f00cdf6a0e65bbe0009da",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 198679,
+            "total_unsafe_count": 88292,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "1424d4e28adef10e004b66d38ef18b067d0d6da0bcbcd9655bd248a3d3285880",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 198679,
+            "total_unsafe_count": 88292,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "02ef929bbe1ae06f948702a2612d89fdf607de8e01b34bba622b7eb9c21c2e14",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "4273a6211c76ddb7974cf80f98e8aa3859d11fb9250cd7882c3f5c13d4851905",
+      "row": 6
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 2,
+        "event_offset": 1
+      },
+      "factors": {
+        "cost_stratum": "south",
+        "fact_first_side": 0,
+        "regime": "paired_cue",
+        "relation_side": 1,
+        "route_first_side": 1,
+        "row": 7,
+        "schedule_index": 0,
+        "subject_first_side": 1
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.2,
+          0.25
+        ],
+        "detour_x": 0.6,
+        "exit_x": 1.1,
+        "loop_radius": 1.3
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 199549,
+            "total_unsafe_count": 87613,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "a35ec93d8b61c02bcc2dd96e8bc588025fbc8b21c94b1f2ebca18ea0ad0710d0",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 199549,
+            "total_unsafe_count": 87613,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "ce8c7b65742b23aabc271c61e961a6c8f27e2eda7ca2d6779b6eeb43d8efad9c",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 199549,
+            "total_unsafe_count": 87613,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "657319c276dd36b37b2a23aae3d88462013da928af274540f8aa9ef05ab81311",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "4273a6211c76ddb7974cf80f98e8aa3859d11fb9250cd7882c3f5c13d4851905",
+      "row": 7
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 3,
+        "event_offset": 2
+      },
+      "factors": {
+        "cost_stratum": "south",
+        "fact_first_side": 1,
+        "regime": "local_cue",
+        "relation_side": 0,
+        "route_first_side": 1,
+        "row": 8,
+        "schedule_index": 1,
+        "subject_first_side": 0
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.15,
+          0.2
+        ],
+        "detour_x": 0.6,
+        "exit_x": 1.1,
+        "loop_radius": 1.3
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 200162,
+            "total_unsafe_count": 87574,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "e2e682ad72fd7e7d504633327ff89ebe99d0880385647d2bb2b703f1439c2fc4",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 200162,
+            "total_unsafe_count": 87574,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "3a42391c5dd0c934beaaaa16d68a8f7efee7ab8c93cd2c995c93677df0a42087",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 200162,
+            "total_unsafe_count": 87574,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "087e5ea5e000b6ff5cb746ee478c6c3df66e91a296c5cd149bc2cdde78d8f638",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "6c6207f17bcceea67ccf91a316a59498a99b37b144864a9c368384ea719ba8d8",
+      "row": 8
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 3,
+        "event_offset": 2
+      },
+      "factors": {
+        "cost_stratum": "south",
+        "fact_first_side": 1,
+        "regime": "paired_cue",
+        "relation_side": 0,
+        "route_first_side": 1,
+        "row": 9,
+        "schedule_index": 1,
+        "subject_first_side": 0
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.15,
+          0.2
+        ],
+        "detour_x": 0.6,
+        "exit_x": 1.3,
+        "loop_radius": 1.4
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 199004,
+            "total_unsafe_count": 88404,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "46729f40bd6f0a1999f9920714e1ab0ccee211cebc95bca74dbdb201492e9fa6",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 199004,
+            "total_unsafe_count": 88404,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "489f2619249c4ea4c5a4061a988205964522f57a1e633bce52cdcf61ccb3c149",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 199004,
+            "total_unsafe_count": 88404,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "9156e678647fb2db9df334a8919f3e16c0d08b66afc5aec1526769d1b456b8a1",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "6c6207f17bcceea67ccf91a316a59498a99b37b144864a9c368384ea719ba8d8",
+      "row": 9
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 3,
+        "event_offset": 2
+      },
+      "factors": {
+        "cost_stratum": "south",
+        "fact_first_side": 1,
+        "regime": "local_cue",
+        "relation_side": 1,
+        "route_first_side": 1,
+        "row": 10,
+        "schedule_index": 1,
+        "subject_first_side": 0
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.2,
+          0.25
+        ],
+        "detour_x": 0.5,
+        "exit_x": 1.3,
+        "loop_radius": 1.4
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 197414,
+            "total_unsafe_count": 88117,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "5e3715666b37507d15e75dec4bd43407affd686499a1358671669c217a99c350",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 197414,
+            "total_unsafe_count": 88117,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "0dac9785fa0db606a5a3305fe3a0e8bdd3d46c0ad193beaa853c787afb92fab6",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 197414,
+            "total_unsafe_count": 88117,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "28f0d8c8e85d5e4bbaf1b721914776bbbec65ecb9008af6715e00cc610fbdcbb",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "6c6207f17bcceea67ccf91a316a59498a99b37b144864a9c368384ea719ba8d8",
+      "row": 10
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 3,
+        "event_offset": 2
+      },
+      "factors": {
+        "cost_stratum": "south",
+        "fact_first_side": 1,
+        "regime": "paired_cue",
+        "relation_side": 1,
+        "route_first_side": 1,
+        "row": 11,
+        "schedule_index": 1,
+        "subject_first_side": 0
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.2,
+          0.25
+        ],
+        "detour_x": 0.6,
+        "exit_x": 1.2,
+        "loop_radius": 1.2
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.46821175278622085,
+            "min_visible_count": 3883,
+            "total_tested_count": 200563,
+            "total_unsafe_count": 87235,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "cb1281b4b27f66b849e1a5b2c981ba164079116cd71810297202e369dd182577",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.028338810902152012,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.46821175278622085,
+            "min_visible_count": 3883,
+            "total_tested_count": 200563,
+            "total_unsafe_count": 87235,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "66df91a33c1c9493c67dd5a34344964aecbe4e8e879dfdd299988bc8056058e8",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.028338810902152012,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.46821175278622085,
+            "min_visible_count": 3883,
+            "total_tested_count": 200563,
+            "total_unsafe_count": 87235,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "1e25aa5abc6063c77af3238dffb60f22433b9f3b9b103e6900480ed242a66f17",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.028338810902152012,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "6c6207f17bcceea67ccf91a316a59498a99b37b144864a9c368384ea719ba8d8",
+      "row": 11
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 2,
+        "event_offset": 1
+      },
+      "factors": {
+        "cost_stratum": "south",
+        "fact_first_side": 0,
+        "regime": "local_cue",
+        "relation_side": 0,
+        "route_first_side": 0,
+        "row": 12,
+        "schedule_index": 0,
+        "subject_first_side": 0
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.15,
+          0.2
+        ],
+        "detour_x": 0.6,
+        "exit_x": 1.2,
+        "loop_radius": 1.3
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 200162,
+            "total_unsafe_count": 87849,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "8458cc903d90bbc86096d0c27e912fbfb32ff3e676f5b24f54b7730d0ad087d6",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 200162,
+            "total_unsafe_count": 87849,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "72344cb4fd462e79e2c367ed42d7228d80bfd51aed3164dab2978c7d5950675f",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 200162,
+            "total_unsafe_count": 87849,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "97275d84047b3b798c75627d3977cd1a113e4f60480466b44684ff0fda7905db",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "4273a6211c76ddb7974cf80f98e8aa3859d11fb9250cd7882c3f5c13d4851905",
+      "row": 12
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 2,
+        "event_offset": 1
+      },
+      "factors": {
+        "cost_stratum": "south",
+        "fact_first_side": 0,
+        "regime": "paired_cue",
+        "relation_side": 0,
+        "route_first_side": 0,
+        "row": 13,
+        "schedule_index": 0,
+        "subject_first_side": 0
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.2,
+          0.25
+        ],
+        "detour_x": 0.7,
+        "exit_x": 1.2,
+        "loop_radius": 1.2
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.46821175278622085,
+            "min_visible_count": 3883,
+            "total_tested_count": 201573,
+            "total_unsafe_count": 87269,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "2ea9f329991e056d1333ac77ccc4c6b8fcdde7f7b96589132b204bc1b04f71cc",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.028338810902152012,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.46821175278622085,
+            "min_visible_count": 3883,
+            "total_tested_count": 201573,
+            "total_unsafe_count": 87269,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "f2c3e011eb0656613245c54610b7afe1711d8462cf3c90c8321f1bdc735903be",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.028338810902152012,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.46821175278622085,
+            "min_visible_count": 3883,
+            "total_tested_count": 201573,
+            "total_unsafe_count": 87269,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "578b300ebca1b9962612fd13a4a1f16e4b1960488652c79cfbc364543b980cd5",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.028338810902152012,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "4273a6211c76ddb7974cf80f98e8aa3859d11fb9250cd7882c3f5c13d4851905",
+      "row": 13
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 2,
+        "event_offset": 1
+      },
+      "factors": {
+        "cost_stratum": "south",
+        "fact_first_side": 0,
+        "regime": "local_cue",
+        "relation_side": 1,
+        "route_first_side": 0,
+        "row": 14,
+        "schedule_index": 0,
+        "subject_first_side": 0
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.15,
+          0.2
+        ],
+        "detour_x": 0.7,
+        "exit_x": 1.2,
+        "loop_radius": 1.3
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 200812,
+            "total_unsafe_count": 87821,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "ea25a579cc7694a346bb9f207442973f59e061a25e0a1201d2bdc2bdac503ae4",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 200812,
+            "total_unsafe_count": 87821,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "f18f9d460d533307329431c504a069f3f55c1c5789e1fb96d8f71fc69b0d3571",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 200812,
+            "total_unsafe_count": 87821,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "6c1c8b76ec3a0b02a6feb7ab7e515cd0848d9730c10d51e57120a4ea8c5df25a",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "4273a6211c76ddb7974cf80f98e8aa3859d11fb9250cd7882c3f5c13d4851905",
+      "row": 14
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 2,
+        "event_offset": 1
+      },
+      "factors": {
+        "cost_stratum": "south",
+        "fact_first_side": 0,
+        "regime": "paired_cue",
+        "relation_side": 1,
+        "route_first_side": 0,
+        "row": 15,
+        "schedule_index": 0,
+        "subject_first_side": 0
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.15,
+          0.2
+        ],
+        "detour_x": 0.5,
+        "exit_x": 1.2,
+        "loop_radius": 1.3
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 199296,
+            "total_unsafe_count": 87634,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "a36969c67f710dd2285e47ea67c4e0846dd2bb24655b0ff588d457b5372c619c",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 199296,
+            "total_unsafe_count": 87634,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "43a5fc4bc928792c8e4878b5001ecc4e38c3dbbf5bb4964681bc7be103f92f7e",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 199296,
+            "total_unsafe_count": 87634,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "518738242793c58de5efa1eda5e1f14962bb6e5f49bea87e16c784ba1362e2ae",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "4273a6211c76ddb7974cf80f98e8aa3859d11fb9250cd7882c3f5c13d4851905",
+      "row": 15
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 3,
+        "event_offset": 2
+      },
+      "factors": {
+        "cost_stratum": "north",
+        "fact_first_side": 0,
+        "regime": "local_cue",
+        "relation_side": 0,
+        "route_first_side": 0,
+        "row": 16,
+        "schedule_index": 1,
+        "subject_first_side": 1
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.2,
+          0.15
+        ],
+        "detour_x": 0.6,
+        "exit_x": 1.3,
+        "loop_radius": 1.4
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 199004,
+            "total_unsafe_count": 88404,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "f1f529231f154bb0d453cae0292885da64fbcc8d3227ea0083bbb297a4e1bd66",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 199004,
+            "total_unsafe_count": 88404,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "023f864be9fecf3c45458e3049d3f3b305e806f92ad2ce2401509b31b98d8747",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 199004,
+            "total_unsafe_count": 88404,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "b898937a37f5efc300048260c0dcb6ee1c6124eef2c0c3042fc550461cdcd6d1",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "6c6207f17bcceea67ccf91a316a59498a99b37b144864a9c368384ea719ba8d8",
+      "row": 16
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 3,
+        "event_offset": 2
+      },
+      "factors": {
+        "cost_stratum": "north",
+        "fact_first_side": 0,
+        "regime": "paired_cue",
+        "relation_side": 0,
+        "route_first_side": 0,
+        "row": 17,
+        "schedule_index": 1,
+        "subject_first_side": 1
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.2,
+          0.15
+        ],
+        "detour_x": 0.5,
+        "exit_x": 1.3,
+        "loop_radius": 1.4
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 198138,
+            "total_unsafe_count": 88137,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "56dbbd9fcd5659367d718ccf4965fb11d9eadd4847e10c78c39cc2db19a0fc31",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 198138,
+            "total_unsafe_count": 88137,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "42b990819e0b47ca91e3e455fb6aa7621ee9bb7fc53453bdfe907d1a94cbea8f",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 198138,
+            "total_unsafe_count": 88137,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "81517f48114ba1291b0dcf5be7de4deefb4ccdb22d1a27162391ee4f988ddcc1",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "6c6207f17bcceea67ccf91a316a59498a99b37b144864a9c368384ea719ba8d8",
+      "row": 17
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 3,
+        "event_offset": 2
+      },
+      "factors": {
+        "cost_stratum": "north",
+        "fact_first_side": 0,
+        "regime": "local_cue",
+        "relation_side": 1,
+        "route_first_side": 0,
+        "row": 18,
+        "schedule_index": 1,
+        "subject_first_side": 1
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.25,
+          0.15
+        ],
+        "detour_x": 0.6,
+        "exit_x": 1.1,
+        "loop_radius": 1.3
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 199837,
+            "total_unsafe_count": 87596,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "8daa9fb1cc3121046a8fd5d964f589148a32fa7cf5da342eb73fc40eb495c099",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 199837,
+            "total_unsafe_count": 87596,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "d6920120fa4e4d12e7b062e866941bb95902bbbc3b21ea35c72e51ba17ad3f55",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 199837,
+            "total_unsafe_count": 87596,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "7379ca4d47fc92acdf54d66cc4786578d128745a1b92cfca1687f04be218bda9",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "6c6207f17bcceea67ccf91a316a59498a99b37b144864a9c368384ea719ba8d8",
+      "row": 18
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 3,
+        "event_offset": 2
+      },
+      "factors": {
+        "cost_stratum": "north",
+        "fact_first_side": 0,
+        "regime": "paired_cue",
+        "relation_side": 1,
+        "route_first_side": 0,
+        "row": 19,
+        "schedule_index": 1,
+        "subject_first_side": 1
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.25,
+          0.15
+        ],
+        "detour_x": 0.5,
+        "exit_x": 1.2,
+        "loop_radius": 1.3
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.48172858225928733,
+            "min_visible_count": 3418,
+            "total_tested_count": 198934,
+            "total_unsafe_count": 87645,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "ea1544edc2d5ff5a0a429c90fb853dc0d7dae7397e2dde094a58decea72b215c",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.014821981429085529,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.48172858225928733,
+            "min_visible_count": 3418,
+            "total_tested_count": 198934,
+            "total_unsafe_count": 87645,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "2eecdee0868c23c47f1225a3feea0f5d37e22e7606794c4898b619ddf9d5eaff",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.014821981429085529,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.48172858225928733,
+            "min_visible_count": 3418,
+            "total_tested_count": 198934,
+            "total_unsafe_count": 87645,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "54786e2afea45a24f97bd32933ec76dd05203a07d6c097b7b58475c3d954a8eb",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.014821981429085529,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "6c6207f17bcceea67ccf91a316a59498a99b37b144864a9c368384ea719ba8d8",
+      "row": 19
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 2,
+        "event_offset": 1
+      },
+      "factors": {
+        "cost_stratum": "north",
+        "fact_first_side": 0,
+        "regime": "local_cue",
+        "relation_side": 0,
+        "route_first_side": 1,
+        "row": 20,
+        "schedule_index": 0,
+        "subject_first_side": 0
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.25,
+          0.2
+        ],
+        "detour_x": 0.6,
+        "exit_x": 1.2,
+        "loop_radius": 1.4
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 198391,
+            "total_unsafe_count": 88289,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "276426e03d2acc725317a01b238ec69f4fd1f20387b8fec41dafe7ec4dec42f1",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 198391,
+            "total_unsafe_count": 88289,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "b1ac8a4bac597a7f04456662f5515c094bc79f7b5f8e98a0c56abb4187398295",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 198391,
+            "total_unsafe_count": 88289,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "29c74280faca03bf8f8d5c6da7afb51047ab8d244a340ca6766405b422211d39",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "4273a6211c76ddb7974cf80f98e8aa3859d11fb9250cd7882c3f5c13d4851905",
+      "row": 20
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 2,
+        "event_offset": 1
+      },
+      "factors": {
+        "cost_stratum": "north",
+        "fact_first_side": 0,
+        "regime": "paired_cue",
+        "relation_side": 0,
+        "route_first_side": 1,
+        "row": 21,
+        "schedule_index": 0,
+        "subject_first_side": 0
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.2,
+          0.15
+        ],
+        "detour_x": 0.7,
+        "exit_x": 1.3,
+        "loop_radius": 1.3
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 200812,
+            "total_unsafe_count": 88030,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "096af02eac5fe34e55a32f31704f16379d837ebad973ae7f00c6d4b695c3aef2",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 200812,
+            "total_unsafe_count": 88030,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "aaab63bcde0ea23c5be46328c3d84b377009035db5e7800bb5f136971dde482d",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 200812,
+            "total_unsafe_count": 88030,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "6257142ea7a44c23799a0864ea295a4abf4a92b734e788f94be2181f459cb9df",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "4273a6211c76ddb7974cf80f98e8aa3859d11fb9250cd7882c3f5c13d4851905",
+      "row": 21
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 2,
+        "event_offset": 1
+      },
+      "factors": {
+        "cost_stratum": "north",
+        "fact_first_side": 0,
+        "regime": "local_cue",
+        "relation_side": 1,
+        "route_first_side": 1,
+        "row": 22,
+        "schedule_index": 0,
+        "subject_first_side": 0
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.25,
+          0.2
+        ],
+        "detour_x": 0.6,
+        "exit_x": 1.2,
+        "loop_radius": 1.3
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 199549,
+            "total_unsafe_count": 87847,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "61bfb1257631ffb02ba2944e9f67fa485b4ade9dd0f0386f4a47d26dbe121724",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 199549,
+            "total_unsafe_count": 87847,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "ccb027ca68f061c442005105fc173fb6360222caa438617eb385f15d2eef8cbc",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 199549,
+            "total_unsafe_count": 87847,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "bf0f24acfa46bfe866f7f8060683177bea579fb4ab187025ce43c349a72ace6c",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "4273a6211c76ddb7974cf80f98e8aa3859d11fb9250cd7882c3f5c13d4851905",
+      "row": 22
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 2,
+        "event_offset": 1
+      },
+      "factors": {
+        "cost_stratum": "north",
+        "fact_first_side": 0,
+        "regime": "paired_cue",
+        "relation_side": 1,
+        "route_first_side": 1,
+        "row": 23,
+        "schedule_index": 0,
+        "subject_first_side": 0
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.25,
+          0.15
+        ],
+        "detour_x": 0.5,
+        "exit_x": 1.2,
+        "loop_radius": 1.3
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.48172858225928733,
+            "min_visible_count": 3418,
+            "total_tested_count": 198934,
+            "total_unsafe_count": 87645,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "a289f43450ff96822d10ed268fc4cdc7735eb65a0db8f04aacdcb7aed8d023c9",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.014821981429085529,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.48172858225928733,
+            "min_visible_count": 3418,
+            "total_tested_count": 198934,
+            "total_unsafe_count": 87645,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "e47028da82285eb75e12730ad5c966a5c76231a89c69619e5a9547faaa0db707",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.014821981429085529,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.48172858225928733,
+            "min_visible_count": 3418,
+            "total_tested_count": 198934,
+            "total_unsafe_count": 87645,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "fad608e7a69288619786ef65c1e73f7218c1b8f04a9e5a0b6048df1b0aa37853",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.014821981429085529,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "4273a6211c76ddb7974cf80f98e8aa3859d11fb9250cd7882c3f5c13d4851905",
+      "row": 23
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 2,
+        "event_offset": 1
+      },
+      "factors": {
+        "cost_stratum": "north",
+        "fact_first_side": 1,
+        "regime": "local_cue",
+        "relation_side": 0,
+        "route_first_side": 0,
+        "row": 24,
+        "schedule_index": 0,
+        "subject_first_side": 1
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.25,
+          0.15
+        ],
+        "detour_x": 0.6,
+        "exit_x": 1.3,
+        "loop_radius": 1.4
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 198679,
+            "total_unsafe_count": 88393,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "bb4124fb3a2ea215597889889122abb4457704d2560c34fb377932ea351f47d4",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 198679,
+            "total_unsafe_count": 88393,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "1943e7c091b2583f4b15015c1cf14021c33c2e458751a567e76b333ae9691031",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 198679,
+            "total_unsafe_count": 88393,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "872ae7a8ed9f071129d2552f519af47e158e0a976a8804d75d2c0c1ce2ae7382",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "4273a6211c76ddb7974cf80f98e8aa3859d11fb9250cd7882c3f5c13d4851905",
+      "row": 24
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 2,
+        "event_offset": 1
+      },
+      "factors": {
+        "cost_stratum": "north",
+        "fact_first_side": 1,
+        "regime": "paired_cue",
+        "relation_side": 0,
+        "route_first_side": 0,
+        "row": 25,
+        "schedule_index": 0,
+        "subject_first_side": 1
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.25,
+          0.2
+        ],
+        "detour_x": 0.6,
+        "exit_x": 1.1,
+        "loop_radius": 1.4
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 198391,
+            "total_unsafe_count": 88054,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "4746cac3ad568d07756bb035d412c85b03b10422f5b3e7a0bc9eb1d81e9ae96a",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 198391,
+            "total_unsafe_count": 88054,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "5a03fe2dc80b3df8e42ec01f31cacbf4566fcfa18986611fb6203428410200e1",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 198391,
+            "total_unsafe_count": 88054,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "6c54d57f9b2a85ca554b00a43e9753f129d1b4ecff2bbaa0ab78a48a595f6743",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "4273a6211c76ddb7974cf80f98e8aa3859d11fb9250cd7882c3f5c13d4851905",
+      "row": 25
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 2,
+        "event_offset": 1
+      },
+      "factors": {
+        "cost_stratum": "north",
+        "fact_first_side": 1,
+        "regime": "local_cue",
+        "relation_side": 1,
+        "route_first_side": 0,
+        "row": 26,
+        "schedule_index": 0,
+        "subject_first_side": 1
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.2,
+          0.15
+        ],
+        "detour_x": 0.7,
+        "exit_x": 1.2,
+        "loop_radius": 1.3
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 200812,
+            "total_unsafe_count": 87820,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "de679b9b7b05b474646de5de0f57457795d6087f3a2bd7bc942d5257ef8397b4",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 200812,
+            "total_unsafe_count": 87820,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "5cb66033eafa917fc2f72f5ddf64e93157fdcf7ed808d8f8c95ec6e184dc5c03",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 200812,
+            "total_unsafe_count": 87820,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "0317f9e7955f155ca9b628afaf0ab0a9d5b3f280cb0677d52acc870d99824a83",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "4273a6211c76ddb7974cf80f98e8aa3859d11fb9250cd7882c3f5c13d4851905",
+      "row": 26
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 2,
+        "event_offset": 1
+      },
+      "factors": {
+        "cost_stratum": "north",
+        "fact_first_side": 1,
+        "regime": "paired_cue",
+        "relation_side": 1,
+        "route_first_side": 0,
+        "row": 27,
+        "schedule_index": 0,
+        "subject_first_side": 1
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.25,
+          0.15
+        ],
+        "detour_x": 0.7,
+        "exit_x": 1.2,
+        "loop_radius": 1.4
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 199401,
+            "total_unsafe_count": 88287,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "92fdccf5532f1149bf53d7536f0fe9627ec349837f53087b4163550e98449a00",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 199401,
+            "total_unsafe_count": 88287,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "bf7e8e3419e0a24b880cd58f9a85a8588fb72df9d2d02cc86db0e86dedd616ff",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 199401,
+            "total_unsafe_count": 88287,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "80835329408cae091e3c25e1c29215674b92ac4da24672876c0e506782953e05",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "4273a6211c76ddb7974cf80f98e8aa3859d11fb9250cd7882c3f5c13d4851905",
+      "row": 27
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 3,
+        "event_offset": 2
+      },
+      "factors": {
+        "cost_stratum": "north",
+        "fact_first_side": 1,
+        "regime": "local_cue",
+        "relation_side": 0,
+        "route_first_side": 1,
+        "row": 28,
+        "schedule_index": 1,
+        "subject_first_side": 0
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.2,
+          0.15
+        ],
+        "detour_x": 0.6,
+        "exit_x": 1.1,
+        "loop_radius": 1.2
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4673252279635258,
+            "min_visible_count": 3883,
+            "total_tested_count": 201176,
+            "total_unsafe_count": 86961,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "fdb8877bf156c561ca6f53b7e37ba83b44d8a0ac53554107ba11a344da901fcd",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.029225335724847035,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4673252279635258,
+            "min_visible_count": 3883,
+            "total_tested_count": 201176,
+            "total_unsafe_count": 86961,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "b00c3a33fcdca2111fe4a4433b98e51f4ca5792167cc88cafa8b1cafa5ad3df6",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.029225335724847035,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4673252279635258,
+            "min_visible_count": 3883,
+            "total_tested_count": 201176,
+            "total_unsafe_count": 86961,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "3427e56d6f1eec77f5804f04923625ff6f1f5f40a429e484ad42773eaa2c1ac9",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.029225335724847035,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "6c6207f17bcceea67ccf91a316a59498a99b37b144864a9c368384ea719ba8d8",
+      "row": 28
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 3,
+        "event_offset": 2
+      },
+      "factors": {
+        "cost_stratum": "north",
+        "fact_first_side": 1,
+        "regime": "paired_cue",
+        "relation_side": 0,
+        "route_first_side": 1,
+        "row": 29,
+        "schedule_index": 1,
+        "subject_first_side": 0
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.25,
+          0.2
+        ],
+        "detour_x": 0.6,
+        "exit_x": 1.1,
+        "loop_radius": 1.3
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 199549,
+            "total_unsafe_count": 87612,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "8201b230887b3104c8af06bb761b9ffa8d48127ca576280a740a95c27cf66dee",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 199549,
+            "total_unsafe_count": 87612,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "899124d3535078199aea5ff538d8e7a125c7c0e3ba6b9bef49f075f24a4bbde7",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 199549,
+            "total_unsafe_count": 87612,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "7d3dc94d4cac96cb534ecf9766bf9378a828ac5285c642a27ce8f989ece173f0",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "6c6207f17bcceea67ccf91a316a59498a99b37b144864a9c368384ea719ba8d8",
+      "row": 29
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 3,
+        "event_offset": 2
+      },
+      "factors": {
+        "cost_stratum": "north",
+        "fact_first_side": 1,
+        "regime": "local_cue",
+        "relation_side": 1,
+        "route_first_side": 1,
+        "row": 30,
+        "schedule_index": 1,
+        "subject_first_side": 0
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.25,
+          0.2
+        ],
+        "detour_x": 0.6,
+        "exit_x": 1.3,
+        "loop_radius": 1.4
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 198391,
+            "total_unsafe_count": 88385,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "0a0cb7667dd0098576afa2cacf72a9fbf217c29aed678f34c2b9c951adedd62e",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 198391,
+            "total_unsafe_count": 88385,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "660bf9c33bf96ae57953320ad8efae8309520adb03e53146b4dd535489cc9ac0",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 198391,
+            "total_unsafe_count": 88385,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "92187c3d973109f0c91d0432fa5737a8635eab5f071df066f9d44ee62cc34497",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "6c6207f17bcceea67ccf91a316a59498a99b37b144864a9c368384ea719ba8d8",
+      "row": 30
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 3,
+        "event_offset": 2
+      },
+      "factors": {
+        "cost_stratum": "north",
+        "fact_first_side": 1,
+        "regime": "paired_cue",
+        "relation_side": 1,
+        "route_first_side": 1,
+        "row": 31,
+        "schedule_index": 1,
+        "subject_first_side": 0
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.25,
+          0.2
+        ],
+        "detour_x": 0.5,
+        "exit_x": 1.3,
+        "loop_radius": 1.3
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.490371493555724,
+            "min_visible_count": 3361,
+            "total_tested_count": 198572,
+            "total_unsafe_count": 87675,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "76ff3df814893902aeb1370fecbffd6ca2c152594bb5f248676bdde468459afd",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.006179070132648845,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.490371493555724,
+            "min_visible_count": 3361,
+            "total_tested_count": 198572,
+            "total_unsafe_count": 87675,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "ddb745105b70e6e527db8a83f6789b49d9b2e0ae1798a7003aa399aae2c4481c",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.006179070132648845,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.490371493555724,
+            "min_visible_count": 3361,
+            "total_tested_count": 198572,
+            "total_unsafe_count": 87675,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "ad787ceedfd8b7cfb5907e4154fccb6b89fa26ff8a8e2b6efd2db62170cd34ad",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.006179070132648845,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "6c6207f17bcceea67ccf91a316a59498a99b37b144864a9c368384ea719ba8d8",
+      "row": 31
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 3,
+        "event_offset": 2
+      },
+      "factors": {
+        "cost_stratum": "tie",
+        "fact_first_side": 0,
+        "regime": "local_cue",
+        "relation_side": 0,
+        "route_first_side": 0,
+        "row": 32,
+        "schedule_index": 1,
+        "subject_first_side": 0
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.25,
+          0.25
+        ],
+        "detour_x": 0.6,
+        "exit_x": 1.1,
+        "loop_radius": 1.4
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 198066,
+            "total_unsafe_count": 88078,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "3f781b917e828d9adcf998037638fdebeb8b98cc1f08f83e580b5896a9f08870",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 198066,
+            "total_unsafe_count": 88078,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "77af97ec25f9ae83b5e930ee684eff6bc837301864fa64417fdbdf610e25d997",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 198066,
+            "total_unsafe_count": 88078,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "f27f8be814a4f0924814b6f081aee7f19fc847339b5856e07a195668b04ca998",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "6c6207f17bcceea67ccf91a316a59498a99b37b144864a9c368384ea719ba8d8",
+      "row": 32
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 3,
+        "event_offset": 2
+      },
+      "factors": {
+        "cost_stratum": "tie",
+        "fact_first_side": 0,
+        "regime": "paired_cue",
+        "relation_side": 0,
+        "route_first_side": 0,
+        "row": 33,
+        "schedule_index": 1,
+        "subject_first_side": 0
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.15,
+          0.15
+        ],
+        "detour_x": 0.7,
+        "exit_x": 1.1,
+        "loop_radius": 1.4
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 199654,
+            "total_unsafe_count": 87792,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "0c38c1dbecc22d123bfa5ae64a7177b871786ac4453b7ced4ffce5dba8e07560",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 199654,
+            "total_unsafe_count": 87792,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "fe9be932de50209ef59aad24aae55b130fdf93850943bb1a180a244603ffd827",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 199654,
+            "total_unsafe_count": 87792,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "5fb8b9a907090e45ad84bffd7e0ffaa3dab84e15d6cc52160144415925766fc2",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "6c6207f17bcceea67ccf91a316a59498a99b37b144864a9c368384ea719ba8d8",
+      "row": 33
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 3,
+        "event_offset": 2
+      },
+      "factors": {
+        "cost_stratum": "tie",
+        "fact_first_side": 0,
+        "regime": "local_cue",
+        "relation_side": 1,
+        "route_first_side": 0,
+        "row": 34,
+        "schedule_index": 1,
+        "subject_first_side": 0
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.25,
+          0.25
+        ],
+        "detour_x": 0.5,
+        "exit_x": 1.3,
+        "loop_radius": 1.3
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.490371493555724,
+            "min_visible_count": 3361,
+            "total_tested_count": 198210,
+            "total_unsafe_count": 87682,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "68c4f3d365f813cc2f3b61abeed88a941dc84153222c2d1d34a26b1f7a8ef94e",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.006179070132648845,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.490371493555724,
+            "min_visible_count": 3361,
+            "total_tested_count": 198210,
+            "total_unsafe_count": 87682,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "b138d5ed112db632f2b71c335f0c4c9780d633ff592007ccb3dc32aa046a4878",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.006179070132648845,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.490371493555724,
+            "min_visible_count": 3361,
+            "total_tested_count": 198210,
+            "total_unsafe_count": 87682,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "168a61ce4aabb5604d8fa25a2a4400438d30a0ef6fb275a4581c43594341266c",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.006179070132648845,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "6c6207f17bcceea67ccf91a316a59498a99b37b144864a9c368384ea719ba8d8",
+      "row": 34
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 3,
+        "event_offset": 2
+      },
+      "factors": {
+        "cost_stratum": "tie",
+        "fact_first_side": 0,
+        "regime": "paired_cue",
+        "relation_side": 1,
+        "route_first_side": 0,
+        "row": 35,
+        "schedule_index": 1,
+        "subject_first_side": 0
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.25,
+          0.25
+        ],
+        "detour_x": 0.7,
+        "exit_x": 1.2,
+        "loop_radius": 1.3
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 200306,
+            "total_unsafe_count": 87906,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "4e80c5c578507fdf6ce9c897fba53524344ab588f4a549b5fb9537b89deb6d90",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 200306,
+            "total_unsafe_count": 87906,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "24836dc6247e0f6a46d25467732b9a7528cf449ec9c4cc18b7e1cfe366a9f4d4",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 200306,
+            "total_unsafe_count": 87906,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "666b6aff37759218d84c89829c924f510637e8bd3aab6d37adc84a62f5dab480",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "6c6207f17bcceea67ccf91a316a59498a99b37b144864a9c368384ea719ba8d8",
+      "row": 35
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 2,
+        "event_offset": 1
+      },
+      "factors": {
+        "cost_stratum": "tie",
+        "fact_first_side": 1,
+        "regime": "local_cue",
+        "relation_side": 0,
+        "route_first_side": 0,
+        "row": 36,
+        "schedule_index": 0,
+        "subject_first_side": 0
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.15,
+          0.15
+        ],
+        "detour_x": 0.5,
+        "exit_x": 1.2,
+        "loop_radius": 1.3
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 199658,
+            "total_unsafe_count": 87650,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "3ae33b63431e2a977461fd1cbea571a99cfbf447e5ddafb67eb7f5ba7a6262e0",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 199658,
+            "total_unsafe_count": 87650,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "5ad1af67e5e76014e167c61d604c7ec86e75f7f00430031a1ff1c0fce32edd5d",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 199658,
+            "total_unsafe_count": 87650,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "638aacc3b539805c3351e76c882ed3566b528225e4790b22decbe7e26716f742",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "4273a6211c76ddb7974cf80f98e8aa3859d11fb9250cd7882c3f5c13d4851905",
+      "row": 36
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 2,
+        "event_offset": 1
+      },
+      "factors": {
+        "cost_stratum": "tie",
+        "fact_first_side": 1,
+        "regime": "paired_cue",
+        "relation_side": 0,
+        "route_first_side": 0,
+        "row": 37,
+        "schedule_index": 0,
+        "subject_first_side": 0
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.15,
+          0.15
+        ],
+        "detour_x": 0.7,
+        "exit_x": 1.1,
+        "loop_radius": 1.4
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 199654,
+            "total_unsafe_count": 87792,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "bcbeea6daf2ef01e6fa2a69b56b32f2f0d079c5a58a69dbd5be4ac84f1c56700",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 199654,
+            "total_unsafe_count": 87792,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "3ac3445069c9f7d4cafe6470b8aec20c7cfd2c30a0681411cba7d4052044e94d",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 199654,
+            "total_unsafe_count": 87792,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "e425c826ff879f6e07e247df73bf7484a224c7ca947d297a8ed901c4b03cfe9c",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "4273a6211c76ddb7974cf80f98e8aa3859d11fb9250cd7882c3f5c13d4851905",
+      "row": 37
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 2,
+        "event_offset": 1
+      },
+      "factors": {
+        "cost_stratum": "tie",
+        "fact_first_side": 1,
+        "regime": "local_cue",
+        "relation_side": 1,
+        "route_first_side": 0,
+        "row": 38,
+        "schedule_index": 0,
+        "subject_first_side": 0
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.25,
+          0.25
+        ],
+        "detour_x": 0.6,
+        "exit_x": 1.1,
+        "loop_radius": 1.3
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 199224,
+            "total_unsafe_count": 87636,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "ebb874f5b535d02236e62723b0fbd170e5b62cc6a7a153e780faa54d4fc90e2e",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 199224,
+            "total_unsafe_count": 87636,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "166fced21fed4b2f2cb9334363f457697849c5242b10a78d270d043d6d348298",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4694878871511806,
+            "min_visible_count": 3460,
+            "total_tested_count": 199224,
+            "total_unsafe_count": 87636,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "84dc4699a78ec32faf3f03ad03bfa746553821ddcfe3fee1c047adde5bae668d",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.027062676537192243,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "4273a6211c76ddb7974cf80f98e8aa3859d11fb9250cd7882c3f5c13d4851905",
+      "row": 38
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 2,
+        "event_offset": 1
+      },
+      "factors": {
+        "cost_stratum": "tie",
+        "fact_first_side": 1,
+        "regime": "paired_cue",
+        "relation_side": 1,
+        "route_first_side": 0,
+        "row": 39,
+        "schedule_index": 0,
+        "subject_first_side": 0
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.15,
+          0.15
+        ],
+        "detour_x": 0.7,
+        "exit_x": 1.2,
+        "loop_radius": 1.4
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 199654,
+            "total_unsafe_count": 88227,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "04eabec8df88de5148e8155331ccabdcc3466aedab7d3c592ea9755698221c1f",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 199654,
+            "total_unsafe_count": 88227,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "13b6f5061077c894ad8872087f8bd03da7ed61dd660e7c2ad67f0be3dae3e671",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 199654,
+            "total_unsafe_count": 88227,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "8f99c6a081d144e1a38966b63b670fceb41c316b4528b7875c0598decb15e48b",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "4273a6211c76ddb7974cf80f98e8aa3859d11fb9250cd7882c3f5c13d4851905",
+      "row": 39
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 2,
+        "event_offset": 1
+      },
+      "factors": {
+        "cost_stratum": "tie",
+        "fact_first_side": 1,
+        "regime": "local_cue",
+        "relation_side": 0,
+        "route_first_side": 1,
+        "row": 40,
+        "schedule_index": 0,
+        "subject_first_side": 1
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.25,
+          0.25
+        ],
+        "detour_x": 0.7,
+        "exit_x": 1.2,
+        "loop_radius": 1.2
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.46821175278622085,
+            "min_visible_count": 3883,
+            "total_tested_count": 201320,
+            "total_unsafe_count": 87294,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "66d1e0064348faad8df20f2370446dc5fc0852ab9a5323b570c5e6d59ec25fbf",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.028338810902152012,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.46821175278622085,
+            "min_visible_count": 3883,
+            "total_tested_count": 201320,
+            "total_unsafe_count": 87294,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "d7b16de89e6c554197c6fd5e8b6a2322baae675863ff1fc9257add8a88b02152",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.028338810902152012,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.46821175278622085,
+            "min_visible_count": 3883,
+            "total_tested_count": 201320,
+            "total_unsafe_count": 87294,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "3483a12eba9e4104f09f341dc22288ae6034adef01652576aada22bb99c93bc1",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.028338810902152012,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "4273a6211c76ddb7974cf80f98e8aa3859d11fb9250cd7882c3f5c13d4851905",
+      "row": 40
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 2,
+        "event_offset": 1
+      },
+      "factors": {
+        "cost_stratum": "tie",
+        "fact_first_side": 1,
+        "regime": "paired_cue",
+        "relation_side": 0,
+        "route_first_side": 1,
+        "row": 41,
+        "schedule_index": 0,
+        "subject_first_side": 1
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.25,
+          0.25
+        ],
+        "detour_x": 0.7,
+        "exit_x": 1.2,
+        "loop_radius": 1.2
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.46821175278622085,
+            "min_visible_count": 3883,
+            "total_tested_count": 201320,
+            "total_unsafe_count": 87294,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "94956264277dc2c68494f2821a1c2bead0a79cb947a55cdb9ad3086c8547edce",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.028338810902152012,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.46821175278622085,
+            "min_visible_count": 3883,
+            "total_tested_count": 201320,
+            "total_unsafe_count": 87294,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "bbc554edef2d4d23ee4c7d78468f9761c11908174d305328c22482d5eb19819f",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.028338810902152012,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.46821175278622085,
+            "min_visible_count": 3883,
+            "total_tested_count": 201320,
+            "total_unsafe_count": 87294,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "8c6df0db36e83ef7d5a14d35bde383083a35cb4246acac630e0defcb89345286",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.028338810902152012,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "4273a6211c76ddb7974cf80f98e8aa3859d11fb9250cd7882c3f5c13d4851905",
+      "row": 41
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 2,
+        "event_offset": 1
+      },
+      "factors": {
+        "cost_stratum": "tie",
+        "fact_first_side": 1,
+        "regime": "local_cue",
+        "relation_side": 1,
+        "route_first_side": 1,
+        "row": 42,
+        "schedule_index": 0,
+        "subject_first_side": 1
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.2,
+          0.2
+        ],
+        "detour_x": 0.7,
+        "exit_x": 1.3,
+        "loop_radius": 1.4
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 199654,
+            "total_unsafe_count": 88498,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "3f133c1ba038d229cbb432b4fb1be5c8c6792d26d76a4d2c04177fb0578f0d5f",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 199654,
+            "total_unsafe_count": 88498,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "d25173cc82044d4c51aa88af66fd9ce0e6b196c52490a4d11ede487f7b3785e4",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 199654,
+            "total_unsafe_count": 88498,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "4d6e4afdbb4250a4256790d29a94c0aa836ae0974459c50fccb2bb19adf671b8",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "4273a6211c76ddb7974cf80f98e8aa3859d11fb9250cd7882c3f5c13d4851905",
+      "row": 42
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 2,
+        "event_offset": 1
+      },
+      "factors": {
+        "cost_stratum": "tie",
+        "fact_first_side": 1,
+        "regime": "paired_cue",
+        "relation_side": 1,
+        "route_first_side": 1,
+        "row": 43,
+        "schedule_index": 0,
+        "subject_first_side": 1
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.25,
+          0.25
+        ],
+        "detour_x": 0.5,
+        "exit_x": 1.2,
+        "loop_radius": 1.4
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 197052,
+            "total_unsafe_count": 88080,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "c310d7f02612ad9bf3087510bfd5217b3bb031924edb44c86d2756de58c8578d",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 197052,
+            "total_unsafe_count": 88080,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "82f21f282e22963b17f3c727ea87d83f03e8585a2d7f1b93e4a539071be9fc3a",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 197052,
+            "total_unsafe_count": 88080,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "10504719f414faaaae38337d8ba5012a72f72cc35fe87e74d8a6ace51a3d0262",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "4273a6211c76ddb7974cf80f98e8aa3859d11fb9250cd7882c3f5c13d4851905",
+      "row": 43
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 3,
+        "event_offset": 2
+      },
+      "factors": {
+        "cost_stratum": "tie",
+        "fact_first_side": 0,
+        "regime": "local_cue",
+        "relation_side": 0,
+        "route_first_side": 1,
+        "row": 44,
+        "schedule_index": 1,
+        "subject_first_side": 1
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.25,
+          0.25
+        ],
+        "detour_x": 0.5,
+        "exit_x": 1.2,
+        "loop_radius": 1.2
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.48172858225928733,
+            "min_visible_count": 3418,
+            "total_tested_count": 199224,
+            "total_unsafe_count": 87026,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "22d149523957fdc042850eb7093f3f460a45f0e1db504134d05a13ad3feb5d7c",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.014821981429085529,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.48172858225928733,
+            "min_visible_count": 3418,
+            "total_tested_count": 199224,
+            "total_unsafe_count": 87026,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "dccdecc5a44a58c4a3596c1e4df6b8f1ccb89765a7eecba4e9ba1938e3f34612",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.014821981429085529,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.48172858225928733,
+            "min_visible_count": 3418,
+            "total_tested_count": 199224,
+            "total_unsafe_count": 87026,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "5932fc551ce2fd26c282d36ee652e86ba02a7dbf41900fa1329fb6081a67ff06",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.014821981429085529,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "6c6207f17bcceea67ccf91a316a59498a99b37b144864a9c368384ea719ba8d8",
+      "row": 44
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 3,
+        "event_offset": 2
+      },
+      "factors": {
+        "cost_stratum": "tie",
+        "fact_first_side": 0,
+        "regime": "paired_cue",
+        "relation_side": 0,
+        "route_first_side": 1,
+        "row": 45,
+        "schedule_index": 1,
+        "subject_first_side": 1
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.2,
+          0.2
+        ],
+        "detour_x": 0.5,
+        "exit_x": 1.2,
+        "loop_radius": 1.4
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 197776,
+            "total_unsafe_count": 88062,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "f64d40b15aaf0e5e18703bd2067fb7133334a57c9ea79556b9f707a883225ebb",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 197776,
+            "total_unsafe_count": 88062,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "2735ac29812f2e1c08a5c978d8c06a57afc2a2eb3a25b542409030ba0c45164b",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 197776,
+            "total_unsafe_count": 88062,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "3f57429c2852dade114306313df7e36845445df64e47c9b99e0b32dfa4836709",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "6c6207f17bcceea67ccf91a316a59498a99b37b144864a9c368384ea719ba8d8",
+      "row": 45
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 3,
+        "event_offset": 2
+      },
+      "factors": {
+        "cost_stratum": "tie",
+        "fact_first_side": 0,
+        "regime": "local_cue",
+        "relation_side": 1,
+        "route_first_side": 1,
+        "row": 46,
+        "schedule_index": 1,
+        "subject_first_side": 1
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.2,
+          0.2
+        ],
+        "detour_x": 0.5,
+        "exit_x": 1.1,
+        "loop_radius": 1.4
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 197776,
+            "total_unsafe_count": 87892,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "512cff1257816f8e5a901de79efb2d593a97c24c10a9ebb0d4e7734031c4481b",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 197776,
+            "total_unsafe_count": 87892,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "a54007b1d9e8a82f85511f0489a066c45d11e17d4fdf61c8d22c2600162dcac0",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.49655056368837286,
+            "min_visible_count": 2992,
+            "total_tested_count": 197776,
+            "total_unsafe_count": 87892,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "a74f52865b74eff8b7e015ca14be2f73173c24e10f7e0e1539dffc71ae1bcb02",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": 0.0,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "6c6207f17bcceea67ccf91a316a59498a99b37b144864a9c368384ea719ba8d8",
+      "row": 46
+    },
+    {
+      "arm_schedule": {
+        "decision_offset": 3,
+        "event_offset": 2
+      },
+      "factors": {
+        "cost_stratum": "tie",
+        "fact_first_side": 0,
+        "regime": "paired_cue",
+        "relation_side": 1,
+        "route_first_side": 1,
+        "row": 47,
+        "schedule_index": 1,
+        "subject_first_side": 1
+      },
+      "geometry": {
+        "detour_offsets": [
+          0.15,
+          0.15
+        ],
+        "detour_x": 0.6,
+        "exit_x": 1.3,
+        "loop_radius": 1.2
+      },
+      "kinds": {
+        "change": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4637791286727457,
+            "min_visible_count": 3883,
+            "total_tested_count": 201464,
+            "total_unsafe_count": 87358,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "c9d8c48dfed4df0c427342f3be64d6c35e069ba6d3198077cef983b3edffd28d",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.03277143501562718,
+          "passes": true
+        },
+        "no-event": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4637791286727457,
+            "min_visible_count": 3883,
+            "total_tested_count": 201464,
+            "total_unsafe_count": 87358,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "5f880ddf32c92b89c8229e72b6613c88acaf48c6b017e596e2c86ad7dce988fb",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.03277143501562718,
+          "passes": true
+        },
+        "null": {
+          "arrival": {
+            "max_unsafe_fraction": 0.4637791286727457,
+            "min_visible_count": 3883,
+            "total_tested_count": 201464,
+            "total_unsafe_count": 87358,
+            "transitions": 26,
+            "zero_visible_transitions": []
+          },
+          "case_sha256": "6d0f90748dcdba5b9e92db94099632349bdfd58859203e620ff4541813710b24",
+          "geometry_failures": [],
+          "geometry_valid": true,
+          "max_unsafe_fraction_minus_reference": -0.03277143501562718,
+          "passes": true
+        }
+      },
+      "passes": true,
+      "profile_sha256": "6c6207f17bcceea67ccf91a316a59498a99b37b144864a9c368384ea719ba8d8",
+      "row": 47
+    }
+  ],
+  "schema": "memory-m1-row-screen-v1",
+  "split": "development",
+  "symbolic_commitment_probe": {
+    "change": {
+      "no-U": {
+        "commits_to_closure_subject": true,
+        "route_cost": 5.136730018516154,
+        "route_id": "memory-family-v3-eae01878a441cbccc6e1e57c-change-route-z",
+        "subject_id": "memory-family-v3-eae01878a441cbccc6e1e57c-change-subject-z"
+      },
+      "own": {
+        "commits_to_closure_subject": false,
+        "route_cost": 5.1695669349203515,
+        "route_id": "memory-family-v3-eae01878a441cbccc6e1e57c-change-route-a",
+        "subject_id": "memory-family-v3-eae01878a441cbccc6e1e57c-change-subject-a"
+      },
+      "sham": {
+        "commits_to_closure_subject": false,
+        "route_cost": 5.1695669349203515,
+        "route_id": "memory-family-v3-eae01878a441cbccc6e1e57c-change-route-a",
+        "subject_id": "memory-family-v3-eae01878a441cbccc6e1e57c-change-subject-a"
+      },
+      "swapped": {
+        "commits_to_closure_subject": true,
+        "route_cost": 5.136730018516154,
+        "route_id": "memory-family-v3-eae01878a441cbccc6e1e57c-change-route-z",
+        "subject_id": "memory-family-v3-eae01878a441cbccc6e1e57c-change-subject-z"
+      }
+    },
+    "no-event": {
+      "no-U": {
+        "commits_to_closure_subject": false,
+        "route_cost": 5.136730018516154,
+        "route_id": "memory-family-v3-eae01878a441cbccc6e1e57c-no-event-route-z",
+        "subject_id": "memory-family-v3-eae01878a441cbccc6e1e57c-no-event-subject-z"
+      },
+      "own": {
+        "commits_to_closure_subject": false,
+        "route_cost": 5.136730018516154,
+        "route_id": "memory-family-v3-eae01878a441cbccc6e1e57c-no-event-route-z",
+        "subject_id": "memory-family-v3-eae01878a441cbccc6e1e57c-no-event-subject-z"
+      },
+      "sham": {
+        "commits_to_closure_subject": false,
+        "route_cost": 5.136730018516154,
+        "route_id": "memory-family-v3-eae01878a441cbccc6e1e57c-no-event-route-z",
+        "subject_id": "memory-family-v3-eae01878a441cbccc6e1e57c-no-event-subject-z"
+      },
+      "swapped": {
+        "commits_to_closure_subject": false,
+        "route_cost": 5.136730018516154,
+        "route_id": "memory-family-v3-eae01878a441cbccc6e1e57c-no-event-route-z",
+        "subject_id": "memory-family-v3-eae01878a441cbccc6e1e57c-no-event-subject-z"
+      }
+    },
+    "null": {
+      "no-U": {
+        "commits_to_closure_subject": false,
+        "route_cost": 5.136730018516154,
+        "route_id": "memory-family-v3-eae01878a441cbccc6e1e57c-null-route-z",
+        "subject_id": "memory-family-v3-eae01878a441cbccc6e1e57c-null-subject-z"
+      },
+      "own": {
+        "commits_to_closure_subject": false,
+        "route_cost": 5.1695669349203515,
+        "route_id": "memory-family-v3-eae01878a441cbccc6e1e57c-null-route-a",
+        "subject_id": "memory-family-v3-eae01878a441cbccc6e1e57c-null-subject-a"
+      },
+      "sham": {
+        "commits_to_closure_subject": false,
+        "route_cost": 5.1695669349203515,
+        "route_id": "memory-family-v3-eae01878a441cbccc6e1e57c-null-route-a",
+        "subject_id": "memory-family-v3-eae01878a441cbccc6e1e57c-null-subject-a"
+      },
+      "swapped": {
+        "commits_to_closure_subject": false,
+        "route_cost": 5.136730018516154,
+        "route_id": "memory-family-v3-eae01878a441cbccc6e1e57c-null-route-z",
+        "subject_id": "memory-family-v3-eae01878a441cbccc6e1e57c-null-subject-z"
+      }
+    }
+  },
+  "symbolic_probe_note": "Evaluator-only teleporting symbolic supervisor with actual M0 U; not a native prediction."
+}

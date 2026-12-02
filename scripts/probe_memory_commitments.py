@@ -22,13 +22,13 @@ from palimpsest.memory_decision_world import make_family_case  # noqa: E402
 KINDS = ('change', 'null', 'no-event')
 
 
-def probe(repo=REPO):
+def probe(repo=REPO, block=0):
     histories = driver.load_histories(repo)
     rows = []
     for row in range(48):
         kinds = {}
         for kind in KINDS:
-            case = make_family_case('development', 0, row, kind)
+            case = make_family_case('development', block, row, kind)
             commits = driver.symbolic_commitments(case, driver.mapped_histories(case['regime'], histories))
             kinds[kind] = {c: {'route_id': v['route_id'], 'closure': v['commits_to_closure_subject']}
                            for c, v in commits.items()}
@@ -37,7 +37,7 @@ def probe(repo=REPO):
         pattern = ('same' if own['route_id'] == no_u['route_id'] else
                    'avoid' if no_u['closure'] and not own['closure'] else
                    'walks_in' if own['closure'] and not no_u['closure'] else 'other')
-        case = make_family_case('development', 0, row, 'change')
+        case = make_family_case('development', block, row, 'change')
         rows.append({'row': row, 'regime': case['regime'], 'change_pattern': pattern,
                      'specific': {k: kinds[k]['swapped']['route_id'] != kinds[k]['own']['route_id'] for k in KINDS},
                      'own_equals_sham': all(kinds[k]['own'] == kinds[k]['sham'] for k in KINDS),
@@ -47,7 +47,10 @@ def probe(repo=REPO):
     for r in rows:
         key = '%s/%s/specific-change=%s' % (r['regime'], r['change_pattern'], r['specific']['change'])
         summary[key] = summary.get(key, 0)+1
-    return {'schema': 'memory-commitment-probe-v1', 'native_work': False, 'rows': rows, 'summary': summary}
+    result = {'schema': 'memory-commitment-probe-v1', 'native_work': False, 'rows': rows, 'summary': summary}
+    if block:  # ponytail: block 0 output stays byte-identical to the pinned memory-M3 probe
+        result['block'] = block
+    return result
 
 
 def draw_rows(probe_result, seed=20261202):
@@ -62,5 +65,14 @@ def draw_rows(probe_result, seed=20261202):
             for regime, pattern in strata]
 
 
+
+def census_order(seed=20261203):
+    """memory-M4 launch order: random.Random(seed).shuffle(list(range(48))), fixed before any M4 run."""
+    import random
+    order = list(range(48))
+    random.Random(seed).shuffle(order)
+    return order
+
+
 if __name__ == '__main__':
-    print(json.dumps(probe(), indent=1, sort_keys=True))
+    print(json.dumps(probe(block=int(sys.argv[1]) if len(sys.argv) > 1 else 0), indent=1, sort_keys=True))
