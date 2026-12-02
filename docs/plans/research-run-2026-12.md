@@ -60,28 +60,21 @@ The paper is merged and belongs to the owner. Do not touch it.
   - Cost: v3 dev block about 51k CPU-s (1.19x the 43.2k lane); fixed per-owner overhead about 83%.
   - Memory lane: 721.522 of 43,200.
 - **Findings report written:** `docs/reports/research-run-2026-12-findings.md` (commit `a663f60`).
-- **memory-M2 complete and audited (2026-12-02).** Reading R-b, recorded in `docs/reports/memory-m2/RESULT.md`.
-  - C1 and G-sham pass.
-  - own − no-U = own − swapped: change −315, null +16, no-event 0; all goals reached. The null +16 is a hand-off
-    cost.
-  - 566.072 CPU-s. Memory lane 1,287.594 of 43,200.
-  - The findings report is updated.
+- **memory-M2 complete and audited (2026-12-02).** Reading R-b: change −315, null +16, no-event 0.
+  `docs/reports/memory-m2/RESULT.md`.
+- **memory-M3 complete and audited (2026-12-02).** Rows 9, 42 and 17; 5 of 5 signed predictions met, plus the
+  determinism check. Row 17 shows specificity.
+  - Caveats: three independent trajectories; the side rule went the long way in 2 of 4 searches (row 9).
+  - `docs/reports/memory-m3/RESULT.md`.
+  - Memory lane 2,956.627 of 43,200.
+- PR #203 is merged (main `e878b2b`).
 - **Next action:**
-  1. PR #203 merges on a green exact head (watcher running, head `6276e5b`).
-  2. Then **merge** main into `study/memory-reacquire` (never rebase: `go-M2.json` pins tree head `522eb5b`) and open
-     its PR.
-  3. **memory-M3 (decided 2026-12-02, after an advisor check):** replicate on fresh rows with the M2 runtime
-     **unchanged**. It is pre-specified with respect to unseen rows.
-     1. Run the zero-CPU symbolic commitment probe over all 48 rows × 3 kinds × 4 conditions. Publish how many rows
-        can test specificity (swapped ≠ no-U).
-     2. Select rows by a declared seeded rule, stratified by regime, including paired_cue and at least one
-        specificity row. Pre-register each row's predicted sign from the probe.
-     3. Within-run controls replace C1: G-sham; no-event own = no-U = swapped, verified in code first; the reacquire
-        summary for every condition.
-     4. One stage, GO and attempt per row. The driver copy binds an admitted-row tuple. The analysis script is new and
-        tested before the run.
-     5. Time box: probe, protocol and review by 2026-12-05; runs by 2026-12-08; report by 2026-12-11. If the build
-        needs a runtime or schema change, close the run on M2 instead.
+  1. Merge main into `study/memory-reacquire` (never rebase: GO records pin `522eb5b` and `cc3682c`), then open its
+     PR. A background watcher merges it on a green exact head.
+  2. Remaining window to 2026-12-11. Options:
+     - (a) a better non-privileged hand-off rule (v-next; needs a state field, hence a runtime review);
+     - (b) stop and polish the findings report.
+     Decide by expected information per CPU-s. The paper stays the owner's.
 
 ## Time boxes (IST)
 - v8-S1 started by 2026-12-04 23:59, otherwise skip v8 (done).

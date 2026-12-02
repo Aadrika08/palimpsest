@@ -1,0 +1,247 @@
+{
+ "determinism_checks": {
+  "checked": 1,
+  "met": 1
+ },
+ "rows": [
+  {
+   "change_pattern": "avoid",
+   "change_predictions": {
+    "own_minus_no_u": {
+     "checked": true,
+     "met": true,
+     "observed": -170,
+     "predicted": "<0",
+     "role": "substantive"
+    },
+    "own_minus_swapped": {
+     "checked": true,
+     "met": true,
+     "observed": -170,
+     "predicted": "<0",
+     "role": "substantive"
+    }
+   },
+   "complete": true,
+   "contrasts": {
+    "change": {
+     "own_minus_no_u": -170,
+     "own_minus_swapped": -170
+    },
+    "no-event": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": 0
+    },
+    "null": {
+     "own_minus_no_u": 115,
+     "own_minus_swapped": 115
+    }
+   },
+   "controls": {
+    "g_sham": {
+     "change": true,
+     "no-event": true,
+     "null": true
+    },
+    "no_event_identical": true,
+    "passed": true
+   },
+   "failures": {},
+   "infrastructure_stop": null,
+   "probe_native_agreement": {
+    "no-U": true,
+    "own": true,
+    "sham": true,
+    "swapped": true
+   },
+   "reacquire": {
+    "change/own": {
+     "episodes": 2,
+     "first_tick": 797,
+     "last_tick": 893,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-467fdb613ecca8aaa43c1aa5-change-goal",
+      "memory-family-v3-467fdb613ecca8aaa43c1aa5-change-subject-z-exit"
+     ],
+     "ticks": 52
+    },
+    "change/sham": {
+     "episodes": 2,
+     "first_tick": 797,
+     "last_tick": 893,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-467fdb613ecca8aaa43c1aa5-change-goal",
+      "memory-family-v3-467fdb613ecca8aaa43c1aa5-change-subject-z-exit"
+     ],
+     "ticks": 52
+    },
+    "null/own": {
+     "episodes": 2,
+     "first_tick": 788,
+     "last_tick": 894,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-467fdb613ecca8aaa43c1aa5-null-goal",
+      "memory-family-v3-467fdb613ecca8aaa43c1aa5-null-subject-z-exit"
+     ],
+     "ticks": 73
+    },
+    "null/sham": {
+     "episodes": 2,
+     "first_tick": 788,
+     "last_tick": 894,
+     "phases": [
+      "follow_route"
+     ],
+     "sides": [
+      -1
+     ],
+     "targets": [
+      "memory-family-v3-467fdb613ecca8aaa43c1aa5-null-goal",
+      "memory-family-v3-467fdb613ecca8aaa43c1aa5-null-subject-z-exit"
+     ],
+     "ticks": 73
+    }
+   },
+   "reading": "complete",
+   "regime": "paired_cue",
+   "row": 9,
+   "unattempted": []
+  },
+  {
+   "change_pattern": "avoid",
+   "change_predictions": {
+    "own_minus_no_u": {
+     "checked": true,
+     "met": true,
+     "observed": -301,
+     "predicted": "<0",
+     "role": "substantive"
+    },
+    "own_minus_swapped": {
+     "checked": true,
+     "met": true,
+     "observed": -301,
+     "predicted": "<0",
+     "role": "substantive"
+    }
+   },
+   "complete": true,
+   "contrasts": {
+    "change": {
+     "own_minus_no_u": -301,
+     "own_minus_swapped": -301
+    },
+    "no-event": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": 0
+    },
+    "null": {
+     "own_minus_no_u": -4,
+     "own_minus_swapped": -4
+    }
+   },
+   "controls": {
+    "g_sham": {
+     "change": true,
+     "no-event": true,
+     "null": true
+    },
+    "no_event_identical": true,
+    "passed": true
+   },
+   "failures": {},
+   "infrastructure_stop": null,
+   "probe_native_agreement": {
+    "no-U": true,
+    "own": true,
+    "sham": true,
+    "swapped": true
+   },
+   "reacquire": {},
+   "reading": "complete",
+   "regime": "local_cue",
+   "row": 42,
+   "unattempted": []
+  },
+  {
+   "change_pattern": "same",
+   "change_predictions": {
+    "own_minus_no_u": {
+     "checked": true,
+     "met": true,
+     "observed": 0,
+     "predicted": "0",
+     "role": "determinism-check"
+    },
+    "own_minus_swapped": {
+     "checked": true,
+     "met": true,
+     "observed": -317,
+     "predicted": "<0",
+     "role": "substantive"
+    }
+   },
+   "complete": true,
+   "contrasts": {
+    "change": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": -317
+    },
+    "no-event": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": 0
+    },
+    "null": {
+     "own_minus_no_u": 0,
+     "own_minus_swapped": -3
+    }
+   },
+   "controls": {
+    "g_sham": {
+     "change": true,
+     "no-event": true,
+     "null": true
+    },
+    "no_event_identical": true,
+    "passed": true
+   },
+   "failures": {},
+   "infrastructure_stop": null,
+   "probe_native_agreement": {
+    "no-U": true,
+    "own": true,
+    "sham": true,
+    "swapped": true
+   },
+   "reacquire": {},
+   "reading": "complete",
+   "regime": "paired_cue",
+   "row": 17,
+   "unattempted": []
+  }
+ ],
+ "schema": "memory-m3-analysis-v2",
+ "substantive_predictions": {
+  "checked": 5,
+  "met": 5,
+  "specified": 5
+ }
+}

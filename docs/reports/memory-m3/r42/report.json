@@ -1,0 +1,2096 @@
+{
+  "cpu": {
+    "owner_cgroup_seconds": 519.630508,
+    "owner_cgroup_system_seconds": 67.27367,
+    "owner_cgroup_user_seconds": 452.356828,
+    "owner_rusage_children_seconds": 520.169405,
+    "owners_plus_parent_seconds": 550.199252,
+    "parent_rusage_self_seconds": 30.568744000000002,
+    "reconciliation": "Auditor compares owners_plus_parent_seconds with receipt work_cpu_seconds; the remainder is interpreter start-up before each worker joins its leaf.",
+    "work_cpu_seconds": null
+  },
+  "errors": [],
+  "failed_gates": [],
+  "family": {
+    "arm_schedule": {
+      "decision_offset": 2,
+      "event_offset": 1
+    },
+    "block": 0,
+    "cases": {
+      "change": "31041829527c10b313f00610bb2461d38cb656c0f1c068ae842230cf749a4af8",
+      "no-event": "665d9e9465293221bf11b1801f244e30151627bb6546c6846371659d267728ce",
+      "null": "68e77b26a82cf0bac63b92d77ab31e8eb51756a9000ebfc53a0c696150cede98"
+    },
+    "profile_sha256": "4273a6211c76ddb7974cf80f98e8aa3859d11fb9250cd7882c3f5c13d4851905",
+    "row": 42,
+    "split": "development"
+  },
+  "family_contrasts": {
+    "goal_own_minus_no_u": {
+      "complete": true,
+      "incomplete": false,
+      "kinds_present": [
+        "change",
+        "null",
+        "no-event"
+      ],
+      "value": 0.0,
+      "weights": {
+        "change": 0.3333333333333333,
+        "no-event": 0.3333333333333333,
+        "null": 0.3333333333333333
+      }
+    },
+    "goal_own_minus_swapped": {
+      "complete": true,
+      "incomplete": false,
+      "kinds_present": [
+        "change",
+        "null",
+        "no-event"
+      ],
+      "value": 0.0,
+      "weights": {
+        "change": 0.3333333333333333,
+        "no-event": 0.3333333333333333,
+        "null": 0.3333333333333333
+      }
+    },
+    "own_minus_no_u": {
+      "complete": true,
+      "incomplete": false,
+      "kinds_present": [
+        "change",
+        "null",
+        "no-event"
+      ],
+      "value": -101.66666666666667,
+      "weights": {
+        "change": 0.3333333333333333,
+        "no-event": 0.3333333333333333,
+        "null": 0.3333333333333333
+      }
+    },
+    "own_minus_swapped": {
+      "complete": true,
+      "incomplete": false,
+      "kinds_present": [
+        "change",
+        "null",
+        "no-event"
+      ],
+      "value": -101.66666666666667,
+      "weights": {
+        "change": 0.3333333333333333,
+        "no-event": 0.3333333333333333,
+        "null": 0.3333333333333333
+      }
+    }
+  },
+  "gates": [
+    {
+      "gate": "own-sham-identical",
+      "kind": "change",
+      "passed": true
+    },
+    {
+      "gate": "own-sham-identical",
+      "kind": "null",
+      "passed": true
+    },
+    {
+      "gate": "own-sham-identical",
+      "kind": "no-event",
+      "passed": true
+    }
+  ],
+  "infrastructure_stop": null,
+  "input_hash_ledger": [
+    {
+      "path": "scripts/memory_m3_family.py",
+      "sha256": "6261a6d6711f8392d9bf0cb438f04c94075e9698df2c4e5cf98d7c9e6da0c8bc"
+    },
+    {
+      "path": "scripts/memory_m2_reacquire_family.py",
+      "sha256": "88befb4f9e1df5767d299ec7d5f87c4f7465be92141071931a081b88db325b15"
+    },
+    {
+      "path": "scripts/memory_feasibility_family.py",
+      "sha256": "0b59ea62288fa1128a0c88817d40acaa2a68d764d8a237ef12090086e8e9de10"
+    },
+    {
+      "path": "src/palimpsest/memory_decision_reacquire.py",
+      "sha256": "55d4cdf5e4e1e2860e910d35188ceee9e31ac23bbc20f235852dd1efb50eaa0a"
+    },
+    {
+      "path": "scripts/memory_decision_pilot.py",
+      "sha256": "586d22eaf2e6271d91c62553f0022d6c0c701939e5415da5fba6d548de1c6d3c"
+    },
+    {
+      "path": "scripts/verify_memory_transfer.py",
+      "sha256": "80902c477f40fdceec8019becc4b83e632346f3a0e130678bb77114b5a1790ce"
+    },
+    {
+      "path": "scripts/verify_flynn_memory_transfer.py",
+      "sha256": "a781931b8b4e5706bfb91db2fb31bc810b8cb5d0fa742d39744a967560721c10"
+    },
+    {
+      "path": "scripts/memory_waypoint_study.py",
+      "sha256": "ab659975459f77605f96dc77ca0d56cf4eb03cd15f3b2b74f6d1788b2029d260"
+    },
+    {
+      "path": "scripts/run_research_stage.py",
+      "sha256": "a76de323489141165ede9a64797bfb20443b86f3b291f9fb8b24022a0df8ed5a"
+    },
+    {
+      "path": "docs/reports/memory-m0/local_cue-history.json",
+      "sha256": "055b32ef3e3554234b3eb70df15b9d2b424cebc8e5a4901e7edfc3ab42267621"
+    },
+    {
+      "path": "docs/reports/memory-m0/paired_cue-history.json",
+      "sha256": "c7d85452157d7beceacf3be8b3e667008f0d555fa77bcaf26b6a2468912e2729"
+    },
+    {
+      "path": "docs/plans/memory-m3-replication-protocol.json",
+      "sha256": "d2e40a4807d4dfb3e06ec03ba02184766bc8f9d225c6f83eee42a9b62610400d"
+    },
+    {
+      "path": "docs/plans/memory-m1-smoke-protocol.json",
+      "sha256": "1c76a58c1eb877742201138ea297c0ed508c14a769e1d5a4c138a413566aa2dc"
+    },
+    {
+      "path": "docs/reports/memory-m1/row-screen.json",
+      "sha256": "d3ccc0089bf08fe3b02e7ea7f78c1aa972de6c970e72e294e6a97c7c67813d63"
+    },
+    {
+      "path": "src/palimpsest/engine.py",
+      "sha256": "33d3dc4e22b0377440101b8a4c337f2eaab14ed503f59b1346ef71b0c0a854f8"
+    },
+    {
+      "path": "src/palimpsest/memory.py",
+      "sha256": "9641ae3d7d78577e0ea5bc8bcacbe455cae6c548f4f9bd10b8bb593a8fd7c542"
+    },
+    {
+      "path": "src/palimpsest/memory_decision.py",
+      "sha256": "064c589f33711b4afd5de995f0132562cd5808ca1b420444a24c68ddeadb8526"
+    },
+    {
+      "path": "src/palimpsest/memory_decision_world.py",
+      "sha256": "d518e0cdaa6ac2352c7ed681ca85d7722708b50feb106ad0f9cb8c3f6fa75991"
+    },
+    {
+      "path": "src/palimpsest/memory_task.py",
+      "sha256": "b3987e0f9fb81d67e7b6f2235607d05efe175cd3d750681a1cff9a430060d682"
+    },
+    {
+      "path": "src/palimpsest/snapshots.py",
+      "sha256": "8d6eb407e34326554db77c874c62f257297ba08e278c907186c10567f0f6ba46"
+    },
+    {
+      "path": "src/palimpsest/replay.py",
+      "sha256": "c1eb446745ce90ad6063de342ab58e19fd9807a0fdd3669628c6f5935c5826c8"
+    },
+    {
+      "path": "src/palimpsest/records.py",
+      "sha256": "02be4c925873e4aa5c1b21fe0b70e9372c1fc573cef19cae577455e66991f94c"
+    },
+    {
+      "path": "src/palimpsest/profiles.py",
+      "sha256": "9a947c62f200640f973786e14e5bffaa365a1ea1f09617c984ebf16cea1aa2a3"
+    },
+    {
+      "path": "src/palimpsest/evaluate.py",
+      "sha256": "74a9afb710b36a366ab680462e9440f285730a0360bda704af25ebbcfd74256a"
+    },
+    {
+      "path": "src/palimpsest/storage.py",
+      "sha256": "40bfa773aba25448250e0b11c5500903b59379d4b8c36a5c06098a7fb687ee4d"
+    },
+    {
+      "path": "uv.lock",
+      "sha256": "8a7a880d020c1907e221575fda65642241f809fc628a55381f1b6137bff1b732"
+    }
+  ],
+  "label": "feasibility",
+  "owner_worker_report_sha256": {
+    "change/acquisition": "a90b247e7a757b460a20bc66079833ac7b6cb7519a1032be5c9a729b113c6c34",
+    "change/no-U": "21fd74a88815be3373e58e11661e5355a04d9719535ac70c26a3db785ae73837",
+    "change/own": "7687905af40b41fcbdd01e10a96f2c6e77eabba4be680da2089de5862182d41f",
+    "change/sham": "5486d14efacd2fa440d0b7d9df894e347be597e283250b6b257a944a72050672",
+    "change/swapped": "481d46723de72d658730b46f05baed4e45a9769cd52f47eb928ded9db89e9ea8",
+    "no-event/acquisition": "67822ebc977f7d472c1315452e9f50dbddc1baeca9c769b1d40de0ff04166242",
+    "no-event/no-U": "7e114e88c9cff87827b8aa6090ca3bf8989e68ebbffdf7074c3a611ce2c034e1",
+    "no-event/own": "55fd1f5d51643c509c965cfc2b79066e168344d69371e69d0025e8af1c9123c7",
+    "no-event/sham": "a8b58ba4f12b15e05d07c574fe85ff32824c2f4fd07dad461c9e119f98390d9f",
+    "no-event/swapped": "41ffd06bb63eb06504de30eb60bbdee55e4a3697803a691e5609f47275ad4e02",
+    "null/acquisition": "4dbb774d05adbd4260ec2c5d6ee7fb42bb19c6fabcf466abc53a66cb77cbfc0f",
+    "null/no-U": "9f1a3055e2f3ab155806572f570754a5d9a3d0a57de3ef0ed83763c4a44400b5",
+    "null/own": "5d75a8759f8e599128156bebbae9cd367bb3d5bd3bd20a8ee9c1e6e0f92b75d7",
+    "null/sham": "845b8dbb236e137026f92ca31f306e83c984a668d9c69f99d46cec34cdc6d602",
+    "null/swapped": "4bc2975f0449e81de9fa0edb14cbe8ce9ad2dcbd2adc868d2c19f4ee0c007216"
+  },
+  "owners": [
+    {
+      "acquisition_ticks": 637,
+      "audit": {
+        "error": null,
+        "raw_audit_pass": true
+      },
+      "capped_ticks": null,
+      "condition": "acquisition",
+      "continuation_ticks": null,
+      "cpu": {
+        "collect_error": null,
+        "cpu_seconds": 43.699894,
+        "drained": true,
+        "killed": false,
+        "removed": true,
+        "rusage_children_seconds": 43.735804,
+        "system_usec": 5044237,
+        "usage_usec": 43699894,
+        "user_usec": 38655656
+      },
+      "first_commitment_blocked": false,
+      "goal": false,
+      "index": 0,
+      "kind": "change",
+      "label": "change/acquisition",
+      "operation": "prefix",
+      "outcome_reason": null,
+      "outcome_type": null,
+      "path_length_m": 15.6902280149052,
+      "per_tick_wall": {
+        "owner_wall_seconds_per_tick": 0.10093086882101648,
+        "policy_latency_seconds": {
+          "count": 637,
+          "median": 0.01840902099502273,
+          "p95": 0.019855241000186652,
+          "sum": 12.247523628582712
+        },
+        "step_latency_seconds": {
+          "count": 637,
+          "median": 0.004039479012135416,
+          "p95": 0.004319726984249428,
+          "sum": 2.5705070051772054
+        },
+        "step_plus_policy_seconds": {
+          "count": 637,
+          "median": 0.02244996197987348,
+          "p95": 0.02399657099158503,
+          "sum": 14.818030633759918
+        }
+      },
+      "post_event_samples": [],
+      "reacquire": {
+        "episodes": 0,
+        "first_tick": null,
+        "last_tick": null,
+        "phases": [],
+        "sides": [],
+        "targets": [],
+        "ticks": 0
+      },
+      "retained_task_failure_reason": null,
+      "route_commits": [],
+      "run_id": "6eefc3b60a06463fa2968443a730d04b",
+      "status": "acquired",
+      "supervisor_failure_reason": null,
+      "total_ticks": 637,
+      "trace_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unattempted_reason": null,
+      "wall": {
+        "continuation_wall_seconds": null,
+        "owner_seconds": 64.8361478910083,
+        "parent_audit_seconds": 3.4786746600002516,
+        "returncode": 0,
+        "supervision_status": "completed",
+        "worker_seconds": 64.2929634389875
+      }
+    },
+    {
+      "acquisition_ticks": 637,
+      "audit": {
+        "error": null,
+        "raw_audit_pass": true
+      },
+      "capped_ticks": null,
+      "condition": "acquisition",
+      "continuation_ticks": null,
+      "cpu": {
+        "collect_error": null,
+        "cpu_seconds": 43.758788,
+        "drained": true,
+        "killed": false,
+        "removed": true,
+        "rusage_children_seconds": 43.794984,
+        "system_usec": 4594908,
+        "usage_usec": 43758788,
+        "user_usec": 39163880
+      },
+      "first_commitment_blocked": false,
+      "goal": false,
+      "index": 1,
+      "kind": "null",
+      "label": "null/acquisition",
+      "operation": "prefix",
+      "outcome_reason": null,
+      "outcome_type": null,
+      "path_length_m": 15.6902280149052,
+      "per_tick_wall": {
+        "owner_wall_seconds_per_tick": 0.1065502872558883,
+        "policy_latency_seconds": {
+          "count": 637,
+          "median": 0.018506433989387006,
+          "p95": 0.020000715012429282,
+          "sum": 12.911805599054787
+        },
+        "step_latency_seconds": {
+          "count": 637,
+          "median": 0.004010233998997137,
+          "p95": 0.004361614992376417,
+          "sum": 2.5475506958027836
+        },
+        "step_plus_policy_seconds": {
+          "count": 637,
+          "median": 0.022536595002748072,
+          "p95": 0.024061744014034048,
+          "sum": 15.459356294857571
+        }
+      },
+      "post_event_samples": [],
+      "reacquire": {
+        "episodes": 0,
+        "first_tick": null,
+        "last_tick": null,
+        "phases": [],
+        "sides": [],
+        "targets": [],
+        "ticks": 0
+      },
+      "retained_task_failure_reason": null,
+      "route_commits": [],
+      "run_id": "5670f20aad104063aa7e98dd9a253d3f",
+      "status": "acquired",
+      "supervisor_failure_reason": null,
+      "total_ticks": 637,
+      "trace_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unattempted_reason": null,
+      "wall": {
+        "continuation_wall_seconds": null,
+        "owner_seconds": 68.41426488300203,
+        "parent_audit_seconds": 3.4174930739973206,
+        "returncode": 0,
+        "supervision_status": "completed",
+        "worker_seconds": 67.87253298200085
+      }
+    },
+    {
+      "acquisition_ticks": 637,
+      "audit": {
+        "error": null,
+        "raw_audit_pass": true
+      },
+      "capped_ticks": null,
+      "condition": "acquisition",
+      "continuation_ticks": null,
+      "cpu": {
+        "collect_error": null,
+        "cpu_seconds": 44.995285,
+        "drained": true,
+        "killed": false,
+        "removed": true,
+        "rusage_children_seconds": 45.03136699999999,
+        "system_usec": 5503302,
+        "usage_usec": 44995285,
+        "user_usec": 39491982
+      },
+      "first_commitment_blocked": false,
+      "goal": false,
+      "index": 2,
+      "kind": "no-event",
+      "label": "no-event/acquisition",
+      "operation": "prefix",
+      "outcome_reason": null,
+      "outcome_type": null,
+      "path_length_m": 15.6902280149052,
+      "per_tick_wall": {
+        "owner_wall_seconds_per_tick": 0.10357566989325587,
+        "policy_latency_seconds": {
+          "count": 637,
+          "median": 0.018749211012618616,
+          "p95": 0.019645585998659953,
+          "sum": 12.46243253981811
+        },
+        "step_latency_seconds": {
+          "count": 637,
+          "median": 0.004042645014123991,
+          "p95": 0.004353408992756158,
+          "sum": 3.3932127964799292
+        },
+        "step_plus_policy_seconds": {
+          "count": 637,
+          "median": 0.022766428999602795,
+          "p95": 0.023755297006573528,
+          "sum": 15.85564533629804
+        }
+      },
+      "post_event_samples": [],
+      "reacquire": {
+        "episodes": 0,
+        "first_tick": null,
+        "last_tick": null,
+        "phases": [],
+        "sides": [],
+        "targets": [],
+        "ticks": 0
+      },
+      "retained_task_failure_reason": null,
+      "route_commits": [],
+      "run_id": "fa3114dad4534c5ba2a721b2f0549940",
+      "status": "acquired",
+      "supervisor_failure_reason": null,
+      "total_ticks": 637,
+      "trace_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unattempted_reason": null,
+      "wall": {
+        "continuation_wall_seconds": null,
+        "owner_seconds": 66.49550219599041,
+        "parent_audit_seconds": 3.3803988200088497,
+        "returncode": 0,
+        "supervision_status": "completed",
+        "worker_seconds": 65.97770172200399
+      }
+    },
+    {
+      "acquisition_ticks": 637,
+      "audit": {
+        "error": null,
+        "raw_audit_pass": true
+      },
+      "capped_ticks": 209,
+      "condition": "own",
+      "continuation_ticks": 209,
+      "cpu": {
+        "collect_error": null,
+        "cpu_seconds": 28.730686,
+        "drained": true,
+        "killed": false,
+        "removed": true,
+        "rusage_children_seconds": 28.76671300000001,
+        "system_usec": 3396327,
+        "usage_usec": 28730686,
+        "user_usec": 25334359
+      },
+      "first_commitment_blocked": false,
+      "goal": true,
+      "index": 3,
+      "kind": "change",
+      "label": "change/own",
+      "operation": "condition",
+      "outcome_reason": "goal",
+      "outcome_type": null,
+      "path_length_m": 5.194879140669559,
+      "per_tick_wall": {
+        "owner_wall_seconds_per_tick": 0.17040428238752092,
+        "policy_latency_seconds": {
+          "count": 209,
+          "median": 0.018979282991494983,
+          "p95": 0.019979043980129063,
+          "sum": 4.046456008043606
+        },
+        "step_latency_seconds": {
+          "count": 209,
+          "median": 0.004013911006040871,
+          "p95": 0.004310177988372743,
+          "sum": 0.8153232337790541
+        },
+        "step_plus_policy_seconds": {
+          "count": 209,
+          "median": 0.023027679009828717,
+          "p95": 0.023975672986125574,
+          "sum": 4.86177924182266
+        }
+      },
+      "post_event_samples": [
+        675,
+        676,
+        677,
+        678,
+        679,
+        680,
+        681,
+        682,
+        683,
+        684,
+        685,
+        686,
+        687,
+        688,
+        689,
+        690,
+        691,
+        692,
+        693,
+        694,
+        695,
+        696,
+        697,
+        698,
+        699,
+        700,
+        701,
+        702,
+        703,
+        704,
+        705,
+        706,
+        707,
+        708,
+        709,
+        710,
+        711
+      ],
+      "reacquire": {
+        "episodes": 0,
+        "first_tick": null,
+        "last_tick": null,
+        "phases": [],
+        "sides": [],
+        "targets": [],
+        "ticks": 0
+      },
+      "retained_task_failure_reason": null,
+      "route_commits": [
+        {
+          "route_id": "memory-family-v3-0f5b7f3d3094e700e78f12b9-change-route-z",
+          "subject_id": "memory-family-v3-0f5b7f3d3094e700e78f12b9-change-subject-z",
+          "tick": 639
+        }
+      ],
+      "run_id": "af415439a9094bc6805b4a270719f51d",
+      "status": "scored",
+      "supervisor_failure_reason": null,
+      "total_ticks": 846,
+      "trace_digest": "d59ce0f8741b21012dc9c8e765a3935e5a5b66fb8502bd85a69eae87dc3deef3",
+      "unattempted_reason": null,
+      "wall": {
+        "continuation_wall_seconds": 15.672828176000621,
+        "owner_seconds": 36.295494828984374,
+        "parent_audit_seconds": 1.3275156799936667,
+        "returncode": 0,
+        "supervision_status": "completed",
+        "worker_seconds": 35.614495018991875
+      }
+    },
+    {
+      "acquisition_ticks": 637,
+      "audit": {
+        "error": null,
+        "raw_audit_pass": true
+      },
+      "capped_ticks": 510,
+      "condition": "no-U",
+      "continuation_ticks": 510,
+      "cpu": {
+        "collect_error": null,
+        "cpu_seconds": 41.390709,
+        "drained": true,
+        "killed": false,
+        "removed": true,
+        "rusage_children_seconds": 41.42667499999999,
+        "system_usec": 5027346,
+        "usage_usec": 41390709,
+        "user_usec": 36363362
+      },
+      "first_commitment_blocked": true,
+      "goal": true,
+      "index": 4,
+      "kind": "change",
+      "label": "change/no-U",
+      "operation": "condition",
+      "outcome_reason": "goal",
+      "outcome_type": null,
+      "path_length_m": 12.92418152781954,
+      "per_tick_wall": {
+        "owner_wall_seconds_per_tick": 0.11493922339606227,
+        "policy_latency_seconds": {
+          "count": 510,
+          "median": 0.01902867600438185,
+          "p95": 0.020275501010473818,
+          "sum": 10.107466482470045
+        },
+        "step_latency_seconds": {
+          "count": 510,
+          "median": 0.004057923491927795,
+          "p95": 0.0043607240077108145,
+          "sum": 2.0388767682597972
+        },
+        "step_plus_policy_seconds": {
+          "count": 510,
+          "median": 0.023078169018845074,
+          "p95": 0.02439876800053753,
+          "sum": 12.146343250729842
+        }
+      },
+      "post_event_samples": [
+        681,
+        682,
+        683,
+        684,
+        685,
+        686,
+        687,
+        688,
+        689,
+        690,
+        691,
+        692,
+        693,
+        694,
+        695,
+        696,
+        697,
+        698,
+        699,
+        700,
+        701,
+        702,
+        703,
+        704,
+        705,
+        706,
+        707,
+        708,
+        709,
+        983,
+        984,
+        985,
+        986,
+        987,
+        988,
+        989,
+        990,
+        991,
+        992,
+        993,
+        994,
+        995,
+        996,
+        997,
+        998,
+        999,
+        1000,
+        1001,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006,
+        1007,
+        1008,
+        1009,
+        1010,
+        1011,
+        1012,
+        1013,
+        1014,
+        1015,
+        1016,
+        1017,
+        1018,
+        1019
+      ],
+      "reacquire": {
+        "episodes": 0,
+        "first_tick": null,
+        "last_tick": null,
+        "phases": [],
+        "sides": [],
+        "targets": [],
+        "ticks": 0
+      },
+      "retained_task_failure_reason": null,
+      "route_commits": [
+        {
+          "route_id": "memory-family-v3-0f5b7f3d3094e700e78f12b9-change-route-a",
+          "subject_id": "memory-family-v3-0f5b7f3d3094e700e78f12b9-change-subject-a",
+          "tick": 639
+        },
+        {
+          "route_id": "memory-family-v3-0f5b7f3d3094e700e78f12b9-change-route-z",
+          "subject_id": "memory-family-v3-0f5b7f3d3094e700e78f12b9-change-subject-z",
+          "tick": 945
+        }
+      ],
+      "run_id": "3ceb2431839e4b0081863d75a7fa7b82",
+      "status": "scored",
+      "supervisor_failure_reason": null,
+      "total_ticks": 1147,
+      "trace_digest": "ef814182702b00dcac8133584fd7997a0533622a6e2ec46303eb0d384ea8d084",
+      "unattempted_reason": null,
+      "wall": {
+        "continuation_wall_seconds": 38.621930893015815,
+        "owner_seconds": 59.17402057698928,
+        "parent_audit_seconds": 2.9505353379936423,
+        "returncode": 0,
+        "supervision_status": "completed",
+        "worker_seconds": 58.619003931991756
+      }
+    },
+    {
+      "acquisition_ticks": 637,
+      "audit": {
+        "error": null,
+        "raw_audit_pass": true
+      },
+      "capped_ticks": 510,
+      "condition": "swapped",
+      "continuation_ticks": 510,
+      "cpu": {
+        "collect_error": null,
+        "cpu_seconds": 42.111302,
+        "drained": true,
+        "killed": false,
+        "removed": true,
+        "rusage_children_seconds": 42.14685700000001,
+        "system_usec": 5334287,
+        "usage_usec": 42111302,
+        "user_usec": 36777014
+      },
+      "first_commitment_blocked": true,
+      "goal": true,
+      "index": 5,
+      "kind": "change",
+      "label": "change/swapped",
+      "operation": "condition",
+      "outcome_reason": "goal",
+      "outcome_type": null,
+      "path_length_m": 12.92418152781954,
+      "per_tick_wall": {
+        "owner_wall_seconds_per_tick": 0.12516941276273927,
+        "policy_latency_seconds": {
+          "count": 510,
+          "median": 0.019171615000232123,
+          "p95": 0.02050865101045929,
+          "sum": 10.776828882022528
+        },
+        "step_latency_seconds": {
+          "count": 510,
+          "median": 0.004038662504171953,
+          "p95": 0.004389117006212473,
+          "sum": 2.02089609313407
+        },
+        "step_plus_policy_seconds": {
+          "count": 510,
+          "median": 0.023196572496090084,
+          "p95": 0.02462218899745494,
+          "sum": 12.797724975156598
+        }
+      },
+      "post_event_samples": [
+        681,
+        682,
+        683,
+        684,
+        685,
+        686,
+        687,
+        688,
+        689,
+        690,
+        691,
+        692,
+        693,
+        694,
+        695,
+        696,
+        697,
+        698,
+        699,
+        700,
+        701,
+        702,
+        703,
+        704,
+        705,
+        706,
+        707,
+        708,
+        709,
+        983,
+        984,
+        985,
+        986,
+        987,
+        988,
+        989,
+        990,
+        991,
+        992,
+        993,
+        994,
+        995,
+        996,
+        997,
+        998,
+        999,
+        1000,
+        1001,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006,
+        1007,
+        1008,
+        1009,
+        1010,
+        1011,
+        1012,
+        1013,
+        1014,
+        1015,
+        1016,
+        1017,
+        1018,
+        1019
+      ],
+      "reacquire": {
+        "episodes": 0,
+        "first_tick": null,
+        "last_tick": null,
+        "phases": [],
+        "sides": [],
+        "targets": [],
+        "ticks": 0
+      },
+      "retained_task_failure_reason": null,
+      "route_commits": [
+        {
+          "route_id": "memory-family-v3-0f5b7f3d3094e700e78f12b9-change-route-a",
+          "subject_id": "memory-family-v3-0f5b7f3d3094e700e78f12b9-change-subject-a",
+          "tick": 639
+        },
+        {
+          "route_id": "memory-family-v3-0f5b7f3d3094e700e78f12b9-change-route-z",
+          "subject_id": "memory-family-v3-0f5b7f3d3094e700e78f12b9-change-subject-z",
+          "tick": 945
+        }
+      ],
+      "run_id": "449bfbe4e8c949fab7df9067e6d42d3f",
+      "status": "scored",
+      "supervisor_failure_reason": null,
+      "total_ticks": 1147,
+      "trace_digest": "ef814182702b00dcac8133584fd7997a0533622a6e2ec46303eb0d384ea8d084",
+      "unattempted_reason": null,
+      "wall": {
+        "continuation_wall_seconds": 42.9330654439982,
+        "owner_seconds": 64.36952020099852,
+        "parent_audit_seconds": 2.9774202370026615,
+        "returncode": 0,
+        "supervision_status": "completed",
+        "worker_seconds": 63.83640050899703
+      }
+    },
+    {
+      "acquisition_ticks": 637,
+      "audit": {
+        "error": null,
+        "raw_audit_pass": true
+      },
+      "capped_ticks": 212,
+      "condition": "own",
+      "continuation_ticks": 212,
+      "cpu": {
+        "collect_error": null,
+        "cpu_seconds": 29.985507,
+        "drained": true,
+        "killed": false,
+        "removed": true,
+        "rusage_children_seconds": 30.02164099999999,
+        "system_usec": 4220566,
+        "usage_usec": 29985507,
+        "user_usec": 25764940
+      },
+      "first_commitment_blocked": false,
+      "goal": true,
+      "index": 6,
+      "kind": "null",
+      "label": "null/own",
+      "operation": "condition",
+      "outcome_reason": "goal",
+      "outcome_type": null,
+      "path_length_m": 5.256171412224814,
+      "per_tick_wall": {
+        "owner_wall_seconds_per_tick": 0.1695545669244207,
+        "policy_latency_seconds": {
+          "count": 212,
+          "median": 0.01932914601638913,
+          "p95": 0.021070035989396274,
+          "sum": 4.156387127819471
+        },
+        "step_latency_seconds": {
+          "count": 212,
+          "median": 0.003947691511712037,
+          "p95": 0.0042868140153586864,
+          "sum": 0.810922498232685
+        },
+        "step_plus_policy_seconds": {
+          "count": 212,
+          "median": 0.023231803003000095,
+          "p95": 0.02473499102052301,
+          "sum": 4.967309626052156
+        }
+      },
+      "post_event_samples": [
+        675,
+        676,
+        677,
+        678,
+        679,
+        680,
+        681,
+        682,
+        683,
+        684,
+        685,
+        686,
+        687,
+        688,
+        689,
+        690,
+        691,
+        692,
+        693,
+        694,
+        695,
+        696,
+        697,
+        698,
+        699,
+        700,
+        701,
+        702,
+        703,
+        704,
+        705,
+        706,
+        707,
+        708,
+        709
+      ],
+      "reacquire": {
+        "episodes": 0,
+        "first_tick": null,
+        "last_tick": null,
+        "phases": [],
+        "sides": [],
+        "targets": [],
+        "ticks": 0
+      },
+      "retained_task_failure_reason": null,
+      "route_commits": [
+        {
+          "route_id": "memory-family-v3-0f5b7f3d3094e700e78f12b9-null-route-z",
+          "subject_id": "memory-family-v3-0f5b7f3d3094e700e78f12b9-null-subject-z",
+          "tick": 639
+        }
+      ],
+      "run_id": "8fbb7aa3ce5e4a758cb1251e521ef0fc",
+      "status": "scored",
+      "supervisor_failure_reason": null,
+      "total_ticks": 849,
+      "trace_digest": "0a3beec2cd2287a053d3623055da4c4a9f4570697992bb1c2545608513f0fd50",
+      "unattempted_reason": null,
+      "wall": {
+        "continuation_wall_seconds": 15.365126888005761,
+        "owner_seconds": 36.49461408201023,
+        "parent_audit_seconds": 1.3000442959892098,
+        "returncode": 0,
+        "supervision_status": "completed",
+        "worker_seconds": 35.94556818797719
+      }
+    },
+    {
+      "acquisition_ticks": 637,
+      "audit": {
+        "error": null,
+        "raw_audit_pass": true
+      },
+      "capped_ticks": 216,
+      "condition": "no-U",
+      "continuation_ticks": 216,
+      "cpu": {
+        "collect_error": null,
+        "cpu_seconds": 30.799256,
+        "drained": true,
+        "killed": false,
+        "removed": true,
+        "rusage_children_seconds": 30.834797999999978,
+        "system_usec": 4095982,
+        "usage_usec": 30799256,
+        "user_usec": 26703273
+      },
+      "first_commitment_blocked": false,
+      "goal": true,
+      "index": 7,
+      "kind": "null",
+      "label": "null/no-U",
+      "operation": "condition",
+      "outcome_reason": "goal",
+      "outcome_type": null,
+      "path_length_m": 5.317010665478028,
+      "per_tick_wall": {
+        "owner_wall_seconds_per_tick": 0.19507818664351362,
+        "policy_latency_seconds": {
+          "count": 216,
+          "median": 0.019483261508867145,
+          "p95": 0.045330124004976824,
+          "sum": 5.399783856672002
+        },
+        "step_latency_seconds": {
+          "count": 216,
+          "median": 0.004148859981796704,
+          "p95": 0.005405328993219882,
+          "sum": 0.9446646980650257
+        },
+        "step_plus_policy_seconds": {
+          "count": 216,
+          "median": 0.023662157997023314,
+          "p95": 0.0551537649880629,
+          "sum": 6.344448554737028
+        }
+      },
+      "post_event_samples": [
+        681,
+        682,
+        683,
+        684,
+        685,
+        686,
+        687,
+        688,
+        689,
+        690,
+        691,
+        692,
+        693,
+        694,
+        695,
+        696,
+        697,
+        698,
+        699,
+        700,
+        701,
+        702,
+        703,
+        704,
+        705,
+        706,
+        707,
+        708,
+        709
+      ],
+      "reacquire": {
+        "episodes": 0,
+        "first_tick": null,
+        "last_tick": null,
+        "phases": [],
+        "sides": [],
+        "targets": [],
+        "ticks": 0
+      },
+      "retained_task_failure_reason": null,
+      "route_commits": [
+        {
+          "route_id": "memory-family-v3-0f5b7f3d3094e700e78f12b9-null-route-a",
+          "subject_id": "memory-family-v3-0f5b7f3d3094e700e78f12b9-null-subject-a",
+          "tick": 639
+        }
+      ],
+      "run_id": "10aefc14d3584aa0b6426438a747df38",
+      "status": "scored",
+      "supervisor_failure_reason": null,
+      "total_ticks": 853,
+      "trace_digest": "ac50720d485c1cadefaf44cde032f0222ecfb54aff8567df27714f5c68e1e84b",
+      "unattempted_reason": null,
+      "wall": {
+        "continuation_wall_seconds": 21.80481828202028,
+        "owner_seconds": 42.68794828801765,
+        "parent_audit_seconds": 1.318716551992111,
+        "returncode": 0,
+        "supervision_status": "completed",
+        "worker_seconds": 42.13688831499894
+      }
+    },
+    {
+      "acquisition_ticks": 637,
+      "audit": {
+        "error": null,
+        "raw_audit_pass": true
+      },
+      "capped_ticks": 216,
+      "condition": "swapped",
+      "continuation_ticks": 216,
+      "cpu": {
+        "collect_error": null,
+        "cpu_seconds": 30.472185,
+        "drained": true,
+        "killed": false,
+        "removed": true,
+        "rusage_children_seconds": 30.508050000000026,
+        "system_usec": 4316501,
+        "usage_usec": 30472185,
+        "user_usec": 26155683
+      },
+      "first_commitment_blocked": false,
+      "goal": true,
+      "index": 8,
+      "kind": "null",
+      "label": "null/swapped",
+      "operation": "condition",
+      "outcome_reason": "goal",
+      "outcome_type": null,
+      "path_length_m": 5.317010665478028,
+      "per_tick_wall": {
+        "owner_wall_seconds_per_tick": 0.16849971014353624,
+        "policy_latency_seconds": {
+          "count": 216,
+          "median": 0.019652485018013977,
+          "p95": 0.020460248982999474,
+          "sum": 4.269436953036347
+        },
+        "step_latency_seconds": {
+          "count": 216,
+          "median": 0.0039605204947292805,
+          "p95": 0.004332259006332606,
+          "sum": 0.8214166309917346
+        },
+        "step_plus_policy_seconds": {
+          "count": 216,
+          "median": 0.023526317498181015,
+          "p95": 0.02465431799646467,
+          "sum": 5.090853584028082
+        }
+      },
+      "post_event_samples": [
+        681,
+        682,
+        683,
+        684,
+        685,
+        686,
+        687,
+        688,
+        689,
+        690,
+        691,
+        692,
+        693,
+        694,
+        695,
+        696,
+        697,
+        698,
+        699,
+        700,
+        701,
+        702,
+        703,
+        704,
+        705,
+        706,
+        707,
+        708,
+        709
+      ],
+      "reacquire": {
+        "episodes": 0,
+        "first_tick": null,
+        "last_tick": null,
+        "phases": [],
+        "sides": [],
+        "targets": [],
+        "ticks": 0
+      },
+      "retained_task_failure_reason": null,
+      "route_commits": [
+        {
+          "route_id": "memory-family-v3-0f5b7f3d3094e700e78f12b9-null-route-a",
+          "subject_id": "memory-family-v3-0f5b7f3d3094e700e78f12b9-null-subject-a",
+          "tick": 639
+        }
+      ],
+      "run_id": "44a0685237824474938d40ee3d7237a5",
+      "status": "scored",
+      "supervisor_failure_reason": null,
+      "total_ticks": 853,
+      "trace_digest": "ac50720d485c1cadefaf44cde032f0222ecfb54aff8567df27714f5c68e1e84b",
+      "unattempted_reason": null,
+      "wall": {
+        "continuation_wall_seconds": 15.8037554770126,
+        "owner_seconds": 36.965373412996996,
+        "parent_audit_seconds": 1.3169008779805154,
+        "returncode": 0,
+        "supervision_status": "completed",
+        "worker_seconds": 36.39593739100383
+      }
+    },
+    {
+      "acquisition_ticks": 637,
+      "audit": {
+        "error": null,
+        "raw_audit_pass": true
+      },
+      "capped_ticks": 216,
+      "condition": "own",
+      "continuation_ticks": 216,
+      "cpu": {
+        "collect_error": null,
+        "cpu_seconds": 29.980035,
+        "drained": true,
+        "killed": false,
+        "removed": true,
+        "rusage_children_seconds": 30.015030000000024,
+        "system_usec": 4176023,
+        "usage_usec": 29980035,
+        "user_usec": 25804012
+      },
+      "first_commitment_blocked": false,
+      "goal": true,
+      "index": 9,
+      "kind": "no-event",
+      "label": "no-event/own",
+      "operation": "condition",
+      "outcome_reason": "goal",
+      "outcome_type": null,
+      "path_length_m": 5.317010665478028,
+      "per_tick_wall": {
+        "owner_wall_seconds_per_tick": 0.17161230668514488,
+        "policy_latency_seconds": {
+          "count": 216,
+          "median": 0.01965305050543975,
+          "p95": 0.02155354799469933,
+          "sum": 4.49389565596357
+        },
+        "step_latency_seconds": {
+          "count": 216,
+          "median": 0.004023054483695887,
+          "p95": 0.004455706017324701,
+          "sum": 0.8519864208356012
+        },
+        "step_plus_policy_seconds": {
+          "count": 216,
+          "median": 0.023619112515007146,
+          "p95": 0.02537589700659737,
+          "sum": 5.345882076799171
+        }
+      },
+      "post_event_samples": [],
+      "reacquire": {
+        "episodes": 0,
+        "first_tick": null,
+        "last_tick": null,
+        "phases": [],
+        "sides": [],
+        "targets": [],
+        "ticks": 0
+      },
+      "retained_task_failure_reason": null,
+      "route_commits": [
+        {
+          "route_id": "memory-family-v3-0f5b7f3d3094e700e78f12b9-no-event-route-a",
+          "subject_id": "memory-family-v3-0f5b7f3d3094e700e78f12b9-no-event-subject-a",
+          "tick": 639
+        }
+      ],
+      "run_id": "91ef758400684dd099adde6abd9bed7b",
+      "status": "scored",
+      "supervisor_failure_reason": null,
+      "total_ticks": 853,
+      "trace_digest": "fd28d09f605cc28353f8cbcebed7f7909e612b63af794114e30614764397e2ac",
+      "unattempted_reason": null,
+      "wall": {
+        "continuation_wall_seconds": 17.28068515198538,
+        "owner_seconds": 37.6178157730028,
+        "parent_audit_seconds": 1.3172102610114962,
+        "returncode": 0,
+        "supervision_status": "completed",
+        "worker_seconds": 37.068258243991295
+      }
+    },
+    {
+      "acquisition_ticks": 637,
+      "audit": {
+        "error": null,
+        "raw_audit_pass": true
+      },
+      "capped_ticks": 216,
+      "condition": "no-U",
+      "continuation_ticks": 216,
+      "cpu": {
+        "collect_error": null,
+        "cpu_seconds": 30.169757,
+        "drained": true,
+        "killed": false,
+        "removed": true,
+        "rusage_children_seconds": 30.205767999999978,
+        "system_usec": 4173986,
+        "usage_usec": 30169757,
+        "user_usec": 25995771
+      },
+      "first_commitment_blocked": false,
+      "goal": true,
+      "index": 10,
+      "kind": "no-event",
+      "label": "no-event/no-U",
+      "operation": "condition",
+      "outcome_reason": "goal",
+      "outcome_type": null,
+      "path_length_m": 5.317010665478028,
+      "per_tick_wall": {
+        "owner_wall_seconds_per_tick": 0.18399796119451317,
+        "policy_latency_seconds": {
+          "count": 216,
+          "median": 0.019891864503733814,
+          "p95": 0.022301087010418996,
+          "sum": 4.782558308856096
+        },
+        "step_latency_seconds": {
+          "count": 216,
+          "median": 0.003972124002757482,
+          "p95": 0.00426346599124372,
+          "sum": 0.8288402731704991
+        },
+        "step_plus_policy_seconds": {
+          "count": 216,
+          "median": 0.023790910971001722,
+          "p95": 0.0260959459701553,
+          "sum": 5.611398582026595
+        }
+      },
+      "post_event_samples": [],
+      "reacquire": {
+        "episodes": 0,
+        "first_tick": null,
+        "last_tick": null,
+        "phases": [],
+        "sides": [],
+        "targets": [],
+        "ticks": 0
+      },
+      "retained_task_failure_reason": null,
+      "route_commits": [
+        {
+          "route_id": "memory-family-v3-0f5b7f3d3094e700e78f12b9-no-event-route-a",
+          "subject_id": "memory-family-v3-0f5b7f3d3094e700e78f12b9-no-event-subject-a",
+          "tick": 639
+        }
+      ],
+      "run_id": "eb19b0c4e75941878d449e907397da30",
+      "status": "scored",
+      "supervisor_failure_reason": null,
+      "total_ticks": 853,
+      "trace_digest": "fd28d09f605cc28353f8cbcebed7f7909e612b63af794114e30614764397e2ac",
+      "unattempted_reason": null,
+      "wall": {
+        "continuation_wall_seconds": 19.80702408499201,
+        "owner_seconds": 40.28723263600841,
+        "parent_audit_seconds": 1.2976669569907244,
+        "returncode": 0,
+        "supervision_status": "completed",
+        "worker_seconds": 39.74355961801484
+      }
+    },
+    {
+      "acquisition_ticks": 637,
+      "audit": {
+        "error": null,
+        "raw_audit_pass": true
+      },
+      "capped_ticks": 216,
+      "condition": "swapped",
+      "continuation_ticks": 216,
+      "cpu": {
+        "collect_error": null,
+        "cpu_seconds": 30.677234,
+        "drained": true,
+        "killed": false,
+        "removed": true,
+        "rusage_children_seconds": 30.713444000000038,
+        "system_usec": 4294794,
+        "usage_usec": 30677234,
+        "user_usec": 26382439
+      },
+      "first_commitment_blocked": false,
+      "goal": true,
+      "index": 11,
+      "kind": "no-event",
+      "label": "no-event/swapped",
+      "operation": "condition",
+      "outcome_reason": "goal",
+      "outcome_type": null,
+      "path_length_m": 5.317010665478028,
+      "per_tick_wall": {
+        "owner_wall_seconds_per_tick": 0.17391603710186448,
+        "policy_latency_seconds": {
+          "count": 216,
+          "median": 0.0199600214837119,
+          "p95": 0.02098779601510614,
+          "sum": 4.4295335181523114
+        },
+        "step_latency_seconds": {
+          "count": 216,
+          "median": 0.003973647500970401,
+          "p95": 0.004267926007742062,
+          "sum": 0.8215738520375453
+        },
+        "step_plus_policy_seconds": {
+          "count": 216,
+          "median": 0.023729094988084398,
+          "p95": 0.02488403400639072,
+          "sum": 5.251107370189857
+        }
+      },
+      "post_event_samples": [],
+      "reacquire": {
+        "episodes": 0,
+        "first_tick": null,
+        "last_tick": null,
+        "phases": [],
+        "sides": [],
+        "targets": [],
+        "ticks": 0
+      },
+      "retained_task_failure_reason": null,
+      "route_commits": [
+        {
+          "route_id": "memory-family-v3-0f5b7f3d3094e700e78f12b9-no-event-route-a",
+          "subject_id": "memory-family-v3-0f5b7f3d3094e700e78f12b9-no-event-subject-a",
+          "tick": 639
+        }
+      ],
+      "run_id": "3a6837741c744e71b54a76dd226bf126",
+      "status": "scored",
+      "supervisor_failure_reason": null,
+      "total_ticks": 853,
+      "trace_digest": "fd28d09f605cc28353f8cbcebed7f7909e612b63af794114e30614764397e2ac",
+      "unattempted_reason": null,
+      "wall": {
+        "continuation_wall_seconds": 17.331559483980527,
+        "owner_seconds": 38.11346528300783,
+        "parent_audit_seconds": 1.3279559279908426,
+        "returncode": 0,
+        "supervision_status": "completed",
+        "worker_seconds": 37.56586401400273
+      }
+    },
+    {
+      "acquisition_ticks": 637,
+      "audit": {
+        "error": null,
+        "raw_audit_pass": true
+      },
+      "capped_ticks": 209,
+      "condition": "sham",
+      "continuation_ticks": 209,
+      "cpu": {
+        "collect_error": null,
+        "cpu_seconds": 30.255654,
+        "drained": true,
+        "killed": false,
+        "removed": true,
+        "rusage_children_seconds": 30.29098399999998,
+        "system_usec": 4225262,
+        "usage_usec": 30255654,
+        "user_usec": 26030391
+      },
+      "first_commitment_blocked": false,
+      "goal": true,
+      "index": 12,
+      "kind": "change",
+      "label": "change/sham",
+      "operation": "condition",
+      "outcome_reason": "goal",
+      "outcome_type": null,
+      "path_length_m": 5.194879140669559,
+      "per_tick_wall": {
+        "owner_wall_seconds_per_tick": 0.1725925059713931,
+        "policy_latency_seconds": {
+          "count": 209,
+          "median": 0.02002041498781182,
+          "p95": 0.020681335998233408,
+          "sum": 4.192026152944891
+        },
+        "step_latency_seconds": {
+          "count": 209,
+          "median": 0.00398816101369448,
+          "p95": 0.0043600089848041534,
+          "sum": 0.8060578680888284
+        },
+        "step_plus_policy_seconds": {
+          "count": 209,
+          "median": 0.02392101098666899,
+          "p95": 0.02483239199500531,
+          "sum": 4.998084021033719
+        }
+      },
+      "post_event_samples": [
+        675,
+        676,
+        677,
+        678,
+        679,
+        680,
+        681,
+        682,
+        683,
+        684,
+        685,
+        686,
+        687,
+        688,
+        689,
+        690,
+        691,
+        692,
+        693,
+        694,
+        695,
+        696,
+        697,
+        698,
+        699,
+        700,
+        701,
+        702,
+        703,
+        704,
+        705,
+        706,
+        707,
+        708,
+        709,
+        710,
+        711
+      ],
+      "reacquire": {
+        "episodes": 0,
+        "first_tick": null,
+        "last_tick": null,
+        "phases": [],
+        "sides": [],
+        "targets": [],
+        "ticks": 0
+      },
+      "retained_task_failure_reason": null,
+      "route_commits": [
+        {
+          "route_id": "memory-family-v3-0f5b7f3d3094e700e78f12b9-change-route-z",
+          "subject_id": "memory-family-v3-0f5b7f3d3094e700e78f12b9-change-subject-z",
+          "tick": 639
+        }
+      ],
+      "run_id": "39a5ccd6b5bb4e9f88632df98a6b878d",
+      "status": "scored",
+      "supervisor_failure_reason": null,
+      "total_ticks": 846,
+      "trace_digest": "d59ce0f8741b21012dc9c8e765a3935e5a5b66fb8502bd85a69eae87dc3deef3",
+      "unattempted_reason": null,
+      "wall": {
+        "continuation_wall_seconds": 16.20282845001202,
+        "owner_seconds": 36.594900669995695,
+        "parent_audit_seconds": 1.3043780610023532,
+        "returncode": 0,
+        "supervision_status": "completed",
+        "worker_seconds": 36.07183374802116
+      }
+    },
+    {
+      "acquisition_ticks": 637,
+      "audit": {
+        "error": null,
+        "raw_audit_pass": true
+      },
+      "capped_ticks": 212,
+      "condition": "sham",
+      "continuation_ticks": 212,
+      "cpu": {
+        "collect_error": null,
+        "cpu_seconds": 31.264691,
+        "drained": true,
+        "killed": false,
+        "removed": true,
+        "rusage_children_seconds": 31.30111099999999,
+        "system_usec": 4405813,
+        "usage_usec": 31264691,
+        "user_usec": 26858878
+      },
+      "first_commitment_blocked": false,
+      "goal": true,
+      "index": 13,
+      "kind": "null",
+      "label": "null/sham",
+      "operation": "condition",
+      "outcome_reason": "goal",
+      "outcome_type": null,
+      "path_length_m": 5.256171412224814,
+      "per_tick_wall": {
+        "owner_wall_seconds_per_tick": 0.19513206748579592,
+        "policy_latency_seconds": {
+          "count": 212,
+          "median": 0.020128636504523456,
+          "p95": 0.03985343500971794,
+          "sum": 4.885917066130787
+        },
+        "step_latency_seconds": {
+          "count": 212,
+          "median": 0.003969466488342732,
+          "p95": 0.004343909997260198,
+          "sum": 0.8173842508113012
+        },
+        "step_plus_policy_seconds": {
+          "count": 212,
+          "median": 0.02404033399943728,
+          "p95": 0.0583919039927423,
+          "sum": 5.703301316942088
+        }
+      },
+      "post_event_samples": [
+        675,
+        676,
+        677,
+        678,
+        679,
+        680,
+        681,
+        682,
+        683,
+        684,
+        685,
+        686,
+        687,
+        688,
+        689,
+        690,
+        691,
+        692,
+        693,
+        694,
+        695,
+        696,
+        697,
+        698,
+        699,
+        700,
+        701,
+        702,
+        703,
+        704,
+        705,
+        706,
+        707,
+        708,
+        709
+      ],
+      "reacquire": {
+        "episodes": 0,
+        "first_tick": null,
+        "last_tick": null,
+        "phases": [],
+        "sides": [],
+        "targets": [],
+        "ticks": 0
+      },
+      "retained_task_failure_reason": null,
+      "route_commits": [
+        {
+          "route_id": "memory-family-v3-0f5b7f3d3094e700e78f12b9-null-route-z",
+          "subject_id": "memory-family-v3-0f5b7f3d3094e700e78f12b9-null-subject-z",
+          "tick": 639
+        }
+      ],
+      "run_id": "b794d1fcadd54934811e0410bf804b1e",
+      "status": "scored",
+      "supervisor_failure_reason": null,
+      "total_ticks": 849,
+      "trace_digest": "0a3beec2cd2287a053d3623055da4c4a9f4570697992bb1c2545608513f0fd50",
+      "unattempted_reason": null,
+      "wall": {
+        "continuation_wall_seconds": 20.82970130298054,
+        "owner_seconds": 41.89419840899063,
+        "parent_audit_seconds": 1.3257759869738948,
+        "returncode": 0,
+        "supervision_status": "completed",
+        "worker_seconds": 41.36799830698874
+      }
+    },
+    {
+      "acquisition_ticks": 637,
+      "audit": {
+        "error": null,
+        "raw_audit_pass": true
+      },
+      "capped_ticks": 216,
+      "condition": "sham",
+      "continuation_ticks": 216,
+      "cpu": {
+        "collect_error": null,
+        "cpu_seconds": 31.339525,
+        "drained": true,
+        "killed": false,
+        "removed": true,
+        "rusage_children_seconds": 31.37617899999998,
+        "system_usec": 4464336,
+        "usage_usec": 31339525,
+        "user_usec": 26875188
+      },
+      "first_commitment_blocked": false,
+      "goal": true,
+      "index": 14,
+      "kind": "no-event",
+      "label": "no-event/sham",
+      "operation": "condition",
+      "outcome_reason": "goal",
+      "outcome_type": null,
+      "path_length_m": 5.317010665478028,
+      "per_tick_wall": {
+        "owner_wall_seconds_per_tick": 0.1760546918564985,
+        "policy_latency_seconds": {
+          "count": 216,
+          "median": 0.02029516799666453,
+          "p95": 0.021496444009244442,
+          "sum": 4.532995363755617
+        },
+        "step_latency_seconds": {
+          "count": 216,
+          "median": 0.003992876503616571,
+          "p95": 0.004455801012227312,
+          "sum": 0.8364968493406195
+        },
+        "step_plus_policy_seconds": {
+          "count": 216,
+          "median": 0.024263112994958647,
+          "p95": 0.0254973619885277,
+          "sum": 5.369492213096237
+        }
+      },
+      "post_event_samples": [],
+      "reacquire": {
+        "episodes": 0,
+        "first_tick": null,
+        "last_tick": null,
+        "phases": [],
+        "sides": [],
+        "targets": [],
+        "ticks": 0
+      },
+      "retained_task_failure_reason": null,
+      "route_commits": [
+        {
+          "route_id": "memory-family-v3-0f5b7f3d3094e700e78f12b9-no-event-route-a",
+          "subject_id": "memory-family-v3-0f5b7f3d3094e700e78f12b9-no-event-subject-a",
+          "tick": 639
+        }
+      ],
+      "run_id": "6e3b757580e14730a3d4c3b9e800a8c6",
+      "status": "scored",
+      "supervisor_failure_reason": null,
+      "total_ticks": 853,
+      "trace_digest": "fd28d09f605cc28353f8cbcebed7f7909e612b63af794114e30614764397e2ac",
+      "unattempted_reason": null,
+      "wall": {
+        "continuation_wall_seconds": 17.75657363299979,
+        "owner_seconds": 38.558649451995734,
+        "parent_audit_seconds": 1.3021917319856584,
+        "returncode": 0,
+        "supervision_status": "completed",
+        "worker_seconds": 38.02781344100367
+      }
+    }
+  ],
+  "pair_audits": {
+    "change": {
+      "case_id": "family-d0-r42-change",
+      "closed_route_cost_observed": true,
+      "commitment_before_fresh_sample": true,
+      "false_targeting_cost_observed": false,
+      "kind": "change",
+      "m_caused_route_difference": true,
+      "own_sham_identical": true,
+      "scores": {
+        "no-U": 510,
+        "own": 209,
+        "sham": 209,
+        "swapped": 510
+      }
+    },
+    "no-event": {
+      "case_id": "family-d0-r42-no-event",
+      "closed_route_cost_observed": false,
+      "commitment_before_fresh_sample": true,
+      "false_targeting_cost_observed": false,
+      "kind": "no-event",
+      "m_caused_route_difference": false,
+      "own_sham_identical": true,
+      "scores": {
+        "no-U": 216,
+        "own": 216,
+        "sham": 216,
+        "swapped": 216
+      }
+    },
+    "null": {
+      "case_id": "family-d0-r42-null",
+      "closed_route_cost_observed": false,
+      "commitment_before_fresh_sample": true,
+      "false_targeting_cost_observed": false,
+      "kind": "null",
+      "m_caused_route_difference": true,
+      "own_sham_identical": true,
+      "scores": {
+        "no-U": 216,
+        "own": 212,
+        "sham": 212,
+        "swapped": 216
+      }
+    }
+  },
+  "per_kind": {
+    "change": {
+      "capped_ticks": {
+        "no-U": 510,
+        "own": 209,
+        "sham": 209,
+        "swapped": 510
+      },
+      "goal": {
+        "no-U": true,
+        "own": true,
+        "sham": true,
+        "swapped": true
+      },
+      "goal_own_minus_no_u": 0,
+      "goal_own_minus_swapped": 0,
+      "own_minus_no_u": -301,
+      "own_minus_swapped": -301,
+      "own_sham_identical": true,
+      "scored_conditions": [
+        "no-U",
+        "own",
+        "sham",
+        "swapped"
+      ]
+    },
+    "no-event": {
+      "capped_ticks": {
+        "no-U": 216,
+        "own": 216,
+        "sham": 216,
+        "swapped": 216
+      },
+      "goal": {
+        "no-U": true,
+        "own": true,
+        "sham": true,
+        "swapped": true
+      },
+      "goal_own_minus_no_u": 0,
+      "goal_own_minus_swapped": 0,
+      "own_minus_no_u": 0,
+      "own_minus_swapped": 0,
+      "own_sham_identical": true,
+      "scored_conditions": [
+        "no-U",
+        "own",
+        "sham",
+        "swapped"
+      ]
+    },
+    "null": {
+      "capped_ticks": {
+        "no-U": 216,
+        "own": 212,
+        "sham": 212,
+        "swapped": 216
+      },
+      "goal": {
+        "no-U": true,
+        "own": true,
+        "sham": true,
+        "swapped": true
+      },
+      "goal_own_minus_no_u": 0,
+      "goal_own_minus_swapped": 0,
+      "own_minus_no_u": -4,
+      "own_minus_swapped": -4,
+      "own_sham_identical": true,
+      "scored_conditions": [
+        "no-U",
+        "own",
+        "sham",
+        "swapped"
+      ]
+    }
+  },
+  "protocol": {
+    "acquisition_cap": 1200,
+    "acquisition_external_seconds": 190,
+    "acquisition_internal_seconds": 180,
+    "admission_margin_seconds": 30,
+    "arm_schedule": "registered_profile(case.profile_sha256).arm_schedule",
+    "baseline_protocol_sha256": "da20791d6440cc8175881d58c1e75faa8f78c1a1907935e29efec77d6d970fda",
+    "block": 0,
+    "case_generator": "memory_decision_world.make_family_case",
+    "condition_external_seconds": 160,
+    "condition_internal_seconds": 150,
+    "conditions": [
+      "own",
+      "swapped",
+      "no-U",
+      "sham"
+    ],
+    "continuation_cap": 900,
+    "continuation_max_bytes": 402653184,
+    "controller": "flynn",
+    "device": "cpu",
+    "headroom_bytes": 67108864,
+    "history_inputs": {
+      "own": [
+        "docs/reports/memory-m0/local_cue-history.json",
+        "055b32ef3e3554234b3eb70df15b9d2b424cebc8e5a4901e7edfc3ab42267621"
+      ],
+      "swapped": [
+        "docs/reports/memory-m0/paired_cue-history.json",
+        "c7d85452157d7beceacf3be8b3e667008f0d555fa77bcaf26b6a2468912e2729"
+      ]
+    },
+    "history_key": "case.regime",
+    "history_lineage": "regenerated-memory-M0",
+    "id": "memory-M3-replication",
+    "kind_average": "equal-weight-over-all-three-kinds-else-null-incomplete",
+    "kinds": [
+      "change",
+      "null",
+      "no-event"
+    ],
+    "label": "feasibility",
+    "log_max_bytes": 1048576,
+    "memory_runtime": "v2-reacquire-v1",
+    "min_free_bytes": 2147483648,
+    "owner_order": [
+      [
+        "prefix",
+        "change",
+        null
+      ],
+      [
+        "prefix",
+        "null",
+        null
+      ],
+      [
+        "prefix",
+        "no-event",
+        null
+      ],
+      [
+        "condition",
+        "change",
+        "own"
+      ],
+      [
+        "condition",
+        "change",
+        "no-U"
+      ],
+      [
+        "condition",
+        "change",
+        "swapped"
+      ],
+      [
+        "condition",
+        "null",
+        "own"
+      ],
+      [
+        "condition",
+        "null",
+        "no-U"
+      ],
+      [
+        "condition",
+        "null",
+        "swapped"
+      ],
+      [
+        "condition",
+        "no-event",
+        "own"
+      ],
+      [
+        "condition",
+        "no-event",
+        "no-U"
+      ],
+      [
+        "condition",
+        "no-event",
+        "swapped"
+      ],
+      [
+        "condition",
+        "change",
+        "sham"
+      ],
+      [
+        "condition",
+        "null",
+        "sham"
+      ],
+      [
+        "condition",
+        "no-event",
+        "sham"
+      ]
+    ],
+    "phase_max_bytes": 8589934592,
+    "prefix_max_bytes": 536870912,
+    "primary_contrasts": [
+      "own-minus-no-U",
+      "own-minus-swapped"
+    ],
+    "qualifier": "Feasibility only: one development family (correlated cases), no inferential claim, not the registered v3 development phase, no R2/held-out/biological/physical claim.",
+    "r2_complete": false,
+    "retries": 0,
+    "rows": [
+      9,
+      42,
+      17
+    ],
+    "scenario": "memory-decision-v2",
+    "scope": "feasibility-family-not-v3-development",
+    "score": "continuation ticks if goal else 900",
+    "snapshot_max_bytes": 16777216,
+    "split": "development",
+    "stage_internal_seconds": 1740,
+    "start_free_bytes": 10737418240,
+    "v3_development_phase": false,
+    "version": 1
+  },
+  "protocol_sha256": "3e9832cf1413aba03c2ca909a158bd3fc72b5e10fef8d600f58b1d301682e217",
+  "qualifier": "Feasibility only: one development family (correlated cases), no inferential claim, not the registered v3 development phase, no R2/held-out/biological/physical claim.",
+  "r2_complete": false,
+  "retries": 0,
+  "schema": "memory-m3-replication-report-v1",
+  "source_identity_unchanged": true,
+  "stage": "memory-M3",
+  "stage_internal_seconds": 1740,
+  "status": "complete",
+  "unattempted": [],
+  "v3_development_phase": false,
+  "wall_seconds": 739.1027785269835
+}
