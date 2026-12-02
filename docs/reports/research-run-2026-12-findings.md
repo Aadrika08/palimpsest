@@ -1,0 +1,124 @@
+# Research run, December 2026: findings
+
+Written 2026-12-02. The run covers stages v5–v10 (navigation) and memory M0, M1-smoke and M1.
+
+**Governance.** Stage decisions up to v5-S1 were the owner's. From 2026-12-01 they were Claude's, under the owner's
+delegation ("decide yourself for go and no-go this point onwards"). Every stage had:
+
+- a frozen protocol and an execution manifest;
+- at least one independent AI review before it ran;
+- one attempt;
+- an independent read-only audit afterwards.
+
+Reviews and audits are AI review, not human acceptance. Thresholds were never relaxed and no paid compute was used.
+**No capability or qualification claim is made.**
+
+## 1. Navigation: DAgger-style advice collapses the student's heading, and the initialisation seed decides it
+
+**Setting.** The student is the connectome-constrained FLYNN controller on the MaleCNS-reduced original topology. Its
+recurrent weights are frozen; the encoder and readout are trained. It is trained on the v4 matched clock (1,440
+updates × 32 rows) with Adam (lr 1e-3, gradient cap 1). There are two corpora:
+
+- the old corpus: teacher and recovery rows, 2,117 rows;
+- the augmented corpus: the old corpus plus 5,080 advice rows that the analytic teacher labelled on learner-visited
+  states.
+
+**Measure.** The open-loop collapse detector G1 is computed on recorded-dev rows 1008–1011 and calibrated on v4's
+checkpoints. A model passes when its heading circular-std ratio is ≥ 0.5 and its correlation with the target is > 0.
+
+| Stage | Question | Outcome |
+| --- | --- | --- |
+| v5 (A0, S1) | Do recovery-label filtering (R1), 4× updates or both fix the collapse? | No. R1 lowers velocity error, but heading stays collapsed. |
+| v6 (D0) | Where is the signal lost? | Readout layer 2 is ≥ 93.75% never-positive in every augmented model. In the 4 models with exactly constant output it is 100%, so the output is the final bias by construction. The rule could not fire on layer 2, a calibration defect that is recorded. |
+| v7 | Do lr 1e-4 or gradient cap 0.1 fix it? | No. lr 1e-4 keeps layer 2 alive but barely trains; with cap 0.1, layer 2 dies anyway. |
+| v8 | Advice dose × LeakyReLU readout | Any dose ≥ 3 advice sources (1,581 rows, one scene) collapses heading under both activations. A leaky readout neither rescues nor harms. |
+| v9 | Clip advice heading targets to ±π/2 or ±π/4? | No. Advice targets are far wider than the old corpus's: median \|target\| 1.20 rad vs 0.019. |
+| **v10** | **Init seed vs data-order seed** | **The initialisation seed decides (A0 init-determined; A1 9.3×).** |
+
+**Headline (v10, audited; pre-registered A0–A3).**
+
+- **The augmented corpus collapses heading in 12 of 13 random initialisations**, Clopper–Pearson 95% interval
+  [0.64, 1.00]. That includes all 10 of 10 hypothesis-free seeds (13–22), interval [0.69, 1].
+- **The old corpus collapses in 0 of 13**, interval [0, 0.25].
+- **G1 pass rates are 0/13 and 10/13** respectively.
+- **Every interval pair is disjoint.**
+- The only escaping initialisation (seed 10) still fails G1.
+- Data order changes the size of the escape, not whether it happens.
+
+**Reading.** Adding learner-state advice labels with wide heading targets drives this frozen-recurrence student into an
+input-independent heading output in almost every initialisation. None of the single-knob fixes tried prevents it:
+
+- data filtering;
+- longer training;
+- lower learning rate;
+- tighter gradient clipping;
+- a leaky readout;
+- target clipping.
+
+Whether a model escapes is fixed at initialisation. This explains the v2–v4 navigation gate failures: augmented arms
+scored 0/4 on every seed.
+
+**Scope.** Open-loop G1 only; closed-loop navigation was not tested after v4. Fixed corpus and model. The recorded-dev
+rows were reused for every look.
+
+## 2. Memory: the study's histories are recovered, but its contrast is confounded by a structural hand-off artefact
+
+**M0: recovery of the lost histories (65 CPU-s).**
+
+- The two E/U history bundles, lost with a deleted checkout, were regenerated with the unchanged producer.
+- The fitted U payloads are **byte-identical** to the lost 2026-10-02 bundles.
+- The bundles are now in the repository: `docs/reports/memory-m0/`.
+
+**M1-smoke (97.8 CPU-s).** The copied audits passed on real v3 recordings. Per-owner cgroup CPU was measured.
+
+**M1: one v3 development family, row 4, 15 owners (558.8 CPU-s).**
+
+- **Raw contrast.** Own − no-U = own − swapped = +354 ticks; goal-rate difference −2/3.
+- **Own memory behaved as designed.** Own U marked the closure subject uncertain, so `_choose` committed to the
+  observed-open route-a, which is correct avoidance in the change case.
+- **Own and sham then failed at the route-a exit-to-goal hand-off.** They arrived turned about 62°, which put the goal
+  at about −93°, outside the ±90° field of view. The runtime raised `CueUnavailable`, which the rule scores as 900.
+- **no-U and swapped reached the goal** through the other route or approach.
+- **So the contrast measures a geometry artefact, not a memory cost.**
+
+**Structural hazard (pure screen of all 48 v3 rows).**
+
+- In every row, 86.5–88.0% of legitimate visible exit arrivals have the goal unavailable at the hand-off; row 4 is
+  87.7%.
+- A different row cannot avoid this. The v3 contrasts cannot measure memory until the hand-off is fixed.
+- A fix needs a reviewed, non-privileged reacquisition rule in the shared runtime (`memory_decision.py:497`). For
+  example, a bounded search turn when the next waypoint is not yet visible, applied equally to all conditions. This is
+  a v-next protocol decision and was not attempted here.
+
+**Cost (first measured memory CPU).**
+
+- About 48 CPU-s per acquisition, and about 20.1 + 0.049 × ticks CPU-s per condition.
+- The registered v3 development block (144 acquisitions + 1,296 conditions) is estimated at **about 51k CPU-s, 1.19×
+  the 43.2k memory lane**.
+- Fixed per-owner overhead alone takes about 83% of the lane. Warm or reused owners would be needed before v3 is
+  affordable.
+
+## Budget
+
+Totals from the ledger, plus the earlier report-based charges:
+
+| Lane | Used | Cap |
+| --- | ---: | ---: |
+| navigation | 3,076.9 | 14,400 |
+| memory | 721.5 | 43,200 |
+| puck | 173.2 | 18,000 |
+| audit (report-based) | 1,222.5 | 3,600 |
+| final (report-based) | 3,450.8 | 7,200 |
+
+Total: about 8,645 CPU-s, or 2.4 of 24 CPU-hours.
+
+## What remains open
+
+- **Navigation:** a fix for advice-induced collapse that does not depend on the initialisation, for example a
+  different readout, unfrozen recurrence, or a student that can observe the teacher's recovery phase. Each would be a
+  new protocol. Closed-loop testing of any G1-passing model.
+- **Memory:** a reviewed hand-off reacquisition rule, followed by a reduction in per-owner overhead. Only then the
+  registered v3 blocks.
+- **Puck v4:** not attempted. It uses the same analytic teacher, so the navigation findings likely apply.
+- **Owner and co-author gates:** the paper submission (due 2026-12-10), the Apache-2.0 attestations, the six-artwork
+  review, second-machine reproduction and a public archive.
