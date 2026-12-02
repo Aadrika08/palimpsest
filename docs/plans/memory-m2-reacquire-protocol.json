@@ -1,0 +1,35 @@
+{
+ "schema": "memory-m2-reacquire-family-plan-v1",
+ "protocol_id": "memory-M2-reacquire-family",
+ "status": "draft-pre-registration",
+ "drafted": "2026-12-02",
+ "decision_authority": "Claude (AI) under owner delegation of 2026-12-01; AI review is not human acceptance",
+ "code_protocol_sha256": "da20791d6440cc8175881d58c1e75faa8f78c1a1907935e29efec77d6d970fda",
+ "code_protocol_note": "PROTOCOL in scripts/memory_m2_reacquire_family.py; equals the memory-M1 code PROTOCOL (f6cd8624...) plus id, memory_runtime and baseline_protocol_sha256",
+ "row": 4,
+ "human_protocol": "docs/plans/memory-m2-reacquire-protocol.md",
+ "runtime": {
+  "name": "v2-reacquire-v1",
+  "module": "src/palimpsest/memory_decision_reacquire.py",
+  "frozen_runtime_sha256": "064c589f33711b4afd5de995f0132562cd5808ca1b420444a24c68ddeadb8526",
+  "rule": "when the current target landmark is not visible: emit fixed bearing +pi/2 and audit memory_reacquire; existing waypoint deadline bounds the search"
+ },
+ "baseline": {
+  "stage": "memory-M1",
+  "report": "docs/reports/memory-m1/RESULT.md"
+ },
+ "readings": {
+  "C1_control_first": "no-U and swapped in every kind, and all conditions in no-event: goal, continuation ticks, path length and route commits equal memory-M1; any difference stops interpretation",
+  "G_sham": "own and sham identical in every kind",
+  "R_a": "own or sham fails in change or null: reacquire insufficient",
+  "R_b": "own reaches the goal in change and null: report own-minus-no-U and own-minus-swapped per kind and family mean",
+  "prediction_not_gate": "change < 0, null > 0, no-event = 0"
+ },
+ "one_attempt_rules": "one attempt; kill, timeout or non-complete receipt ends M2; no retries; caps as memory-M1",
+ "budget": {
+  "lane": "memory",
+  "worst_case_cpu_seconds": 1800,
+  "m1_charge_cpu_seconds": 558.759
+ },
+ "qualification_claims": "none; one family, n=1 per cell, no inferential test"
+}
