@@ -806,6 +806,7 @@ def audit_run(job, supervised, deadline=None):
             raise ValueError('Commitment lacks public tick')
     transitions = [d for d in details if d['kind'] == 'memory_transition']
     inspections = [d for d in details if d['kind'] == 'memory_inspection']
+    searches = [d for d in details if d['kind'] == 'memory_reacquire']
     scored_start = snapshot['application']['episode_step']
     scored = [row for row in data['rows'] if int(row['tick']) >= scored_start]
     if report['continuation_ticks'] != len(scored):
@@ -829,6 +830,12 @@ def audit_run(job, supervised, deadline=None):
         'inspection_count': len(inspections), 'replans': sum(t['to'] == 'replan' for t in transitions),
         'retreat_completed': any(t['from'] == 'retreat' and t['to'] == 'replan' for t in transitions),
         'unavailable_cues': int((report.get('outcome') or {}).get('type') == 'CueUnavailable'),
+        'reacquire': {'ticks': len(searches), 'first_tick': searches[0]['tick'] if searches else None,
+            'last_tick': searches[-1]['tick'] if searches else None,
+            'episodes': sum(1 for i, d in enumerate(searches) if i == 0 or d['tick'] != searches[i-1]['tick']+1),
+            'phases': sorted({d['phase'] for d in searches}), 'targets': sorted({d['landmark_id'] for d in searches}),
+            'sides': sorted({1 if d['bearing'][1] > 0 else -1 for d in searches})},
+        'supervisor_failure_reason': report['final_memory']['supervisor'].get('failure_reason'),
         'first_commitment_blocked': bool(commits and gate_result == 'closed' and
             commits[0]['subject_id'] == job['case'].get('closure_subject_id')),
         'tick_timing': tick_timing(data['rows'], report.get('wall_seconds'))}

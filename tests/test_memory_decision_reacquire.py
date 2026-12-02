@@ -96,9 +96,13 @@ class ReacquireBehaviourTests(DecisionTests):
         hidden['arrivals'] = []
         with self.assertRaises(frozen.CueUnavailable):
             frozen.advance_memory(state, hidden)
+        for previous, side in ((None, 1.), (0.5, 1.), (-0.5, -1.)):  # straight ahead -> left; else continue the side
+            prior = copy.deepcopy(state)
+            if previous is not None:
+                prior['cursor']['bearing'] = [math.cos(previous), math.sin(previous)]
+            angle = side*variant.REACQUIRE_BEARING_RAD
+            self.assertEqual(variant.advance_memory(prior, hidden)[1], [math.cos(angle), math.sin(angle)])
         searched, bearing, audit = variant.advance_memory(state, hidden)
-        angle = variant.REACQUIRE_BEARING_RAD
-        self.assertEqual(bearing, [math.cos(angle), math.sin(angle)])
         reacquire = [item for item in audit if item['kind'] == 'memory_reacquire']
         self.assertEqual(len(reacquire), 1)
         self.assertFalse([item for item in audit if item['kind'] == 'memory_bridge'])

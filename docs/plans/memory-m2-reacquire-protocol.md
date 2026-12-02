@@ -28,14 +28,28 @@ verifies. The variant module `src/palimpsest/memory_decision_reacquire.py` reuse
 
 - **When:** the phase is not `failure` and the current target landmark is not in the packet's visible landmarks.
   Under the frozen runtime this raised `CueUnavailable`.
-- **Action:** emit the fixed bearing `[cos(+π/2), sin(+π/2)]`, a hard left, and record a `memory_reacquire` audit
-  entry with the tick, target and phase. When the target is visible again, the frozen bridge logic resumes unchanged.
+- **Action:** emit a hard turn, the bearing `[cos(±π/2), sin(±π/2)]`, and record a `memory_reacquire` audit entry
+  with the tick, target, phase and bearing.
+  - The side continues the controller's last emitted bearing: right if its y component is < 0, otherwise left
+    (including when there is none or it points straight ahead).
+  - During a search the emitted bearing keeps that side.
+  - When the target is visible again, the frozen bridge logic resumes unchanged.
+- **Disclosure (choice of side):**
+  - The first draft used a fixed left turn.
+  - The pre-GO review read M1's recordings and showed why that fails. FLYNN does not turn in place: it walks about
+    0.024 m/tick while turning about 2–2.5°/tick. At row 4's route-a exit the goal lies about 3° to the right of the
+    field of view, so a left search needs about 177° and likely meets the post or the separator.
+  - "Continue the last side" was then adopted. It is a non-privileged rule, and the review confirmed it fixes the M1
+    pose.
+  - **The rule was chosen with knowledge of the M1 failure pose.** Over all sampled unsafe poses it picks the shorter
+    side 52.8% of the time (16,398 ties), so it is not generally better than a fixed side. M2 is not a test of the rule.
+    The rule only removes the confound, equally for every condition. The quantity under test is the memory contrast.
 - **Bound:** none new. The existing waypoint deadline (300 ticks from waypoint start) ends an unsuccessful search as
   `waypoint_timeout`, which scores 900.
 - **Non-privilege:**
   - The rule reads only the packet's visible-landmark ids and the current phase and target. It never reads pose, the
     goal position, geometry or the condition.
-  - The direction is fixed in advance. It is never chosen per case.
+  - The side depends only on the controller's own previous command. It never depends on the case or the condition.
   - The code path is the same for own, swapped, no-U and sham.
 
 **Engine:** one option, `memory_runtime ∈ {'v2' (default), 'v2-reacquire-v1'}`, on `Engine.__init__` and
@@ -61,26 +75,56 @@ This is shared code and gets its own independent review before the GO.
 - Histories: the memory-M0 bundles, pinned as in M1.
 - 15 owners: 3 acquisitions plus 12 conditions (own, swapped, no-U, sham per kind). One attempt each, no retries.
 - Caps as in M1. Score: ticks if the goal is reached, otherwise 900, capped at 900.
-- Driver: a declared-edit copy of `scripts/memory_feasibility_family.py`. Its only edits are the protocol hash, the
-  runtime option and the output root.
+- Driver: `scripts/memory_m2_reacquire_family.py`, a declared-edit copy of `scripts/memory_feasibility_family.py`.
+  `tests/test_memory_m2_reacquire_family.py` pins the exact diff, which covers:
+  - the stage name and protocol identity, including `memory_runtime` and the M1 baseline hash;
+  - the report and plan schema names, the plan path and the input files;
+  - `Engine.open(memory_runtime=…)`, which the manifest check requires;
+  - the independent packet replay through the variant;
+  - a per-owner `reacquire` summary (ticks, episodes, first and last tick, phases, targets and sides) plus
+    `supervisor_failure_reason`;
+  - the CLI no longer offers `--stage smoke`.
+- Disclosed leftovers, not used by M2:
+  - `protocol_mode` still admits the M1 smoke protocol hash;
+  - `main()` keeps dead smoke branches;
+  - the row screen still emits schema `memory-m1-row-screen-v1`.
+- Shared-code change: `src/palimpsest/replay.py` forwards `manifest['memory_runtime']` (default `'v2'`) to
+  `Engine.open`, so an M2 recording replays under its own runtime.
 
 ## Pre-registered readings
 
-**Control C1 (confound-removal check, evaluated first).** In M1, no-U and swapped never hit an unavailable target.
-Their goal, continuation ticks, path length and route commits must therefore equal M1's in every kind. The no-event
-kind must also equal M1's for every condition.
+**Control C1 (determinism and confound-removal check, evaluated first).** The edited branch is reached only
+where the frozen runtime would have raised. No M1 owner raised except own and sham in change and null. So these M2
+owners must reproduce M1 exactly:
+- all 3 acquisitions;
+- no-U and swapped in every kind;
+- every condition in no-event.
 
-- C1 fails if any of these differ. Then the variant changed more than the hand-off. Stop, report it, and do not
-  interpret the contrasts.
+For each, all of these must hold:
+- zero `memory_reacquire` events;
+- `trace_digest` equal to M1;
+- goal, continuation ticks, path length and route commits equal to M1;
+- for acquisitions, equal `invariant` and `final_memory` hashes.
 
-**Gate G-sham.** Own and sham must be identical in every kind, as in M1.
+C1 fails if any of these differ. Then determinism or the variant changed more than the hand-off. Stop, report it,
+and do not interpret the contrasts.
 
-If C1 and G-sham pass, the readings are:
+**Gate G-sham.** Own and sham are identical in every kind, as in M1.
+
+**Readings.** These are exhaustive and are applied only if C1 and G-sham pass. They are judged on own and sham in
+change and null:
 
 | Reading | Condition | Interpretation |
 | --- | --- | --- |
-| R-a: reacquire insufficient | own or sham still fails at a hand-off (timeout or another `CueUnavailable`-class end) in change or null | The rule does not fix the confound. Record it; memory v3 stays blocked. |
-| R-b: memory contrast measured | own reaches the goal in change and in null | Report own − no-U and own − swapped per kind and as the family mean. **Prediction, not a gate:** change < 0 (own avoids the blocked route-z directly; no-U and swapped retreat, 534 ticks in M1); null > 0 (own takes the slightly costlier route-a); no-event = 0. |
+| R-b: memory contrast measured | own (and so sham) reaches the goal in both change and null | Report own − no-U and own − swapped per kind and as the family mean, with each owner's reacquire summary. **Prediction, not a gate:** change < 0 (own avoids the blocked route-z directly; no-U and swapped retreat, 534 ticks in M1); null > 0 (own takes the slightly costlier route-a); no-event = 0. |
+| R-a: reacquire insufficient | anything else: a natural failure of any kind (including `waypoint_timeout`, a stall or contact end, or a `continuation_timeout`), or an infrastructure stop caused by the search | The rule does not remove the confound. Record the failure reason, the reacquire summary and the final pose; memory v3 stays blocked. Contrasts are reported descriptively only. |
+
+**Infrastructure stops during a search.** A separator crossing outside the admitted apertures fails `audit_run`'s
+bypass check, which is an infrastructure failure. The M1 driver then stops the stage, and the remaining owners go
+unattempted. The first condition owner is change/own, so this can end M2 after one condition.
+- Pre-registered classification: R-a ("search left the admitted route"). The run is not repeated.
+- Any other infrastructure stop that is unrelated to a search (receipt, kill, identity) is an operational failure
+  that ends M2, as in M1.
 
 Neither reading is a qualification or capability claim. This is one family: n = 1 per cell, with no inferential test.
 

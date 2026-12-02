@@ -330,7 +330,7 @@ def replay_run(source_run_path, destination_run_path, *, mode, repo_root, asset_
             controller=manifest["controller"], device=manifest["requested_device"], seed=manifest["seed"],
             scenario=profile["id"], texture=manifest["texture"], run_id=destination.name,
             storage_budget=storage_budget, memory_case=memory_case, expected_policy_identity=identity,
-            **restoration, **({} if recording_max_bytes is None else {"max_bytes": recording_max_bytes}),
+            memory_runtime=manifest.get('memory_runtime', 'v2'), **restoration, **({} if recording_max_bytes is None else {"max_bytes": recording_max_bytes}),
             **({} if diagnostics is None else {"diagnostics": diagnostics}))
         _compatible(data["events"], _events(destination), manifest['controller'], manifest['scenario']['id'])
         if not atomic_memory and not reference:

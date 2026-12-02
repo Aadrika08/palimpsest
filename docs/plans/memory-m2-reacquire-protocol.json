@@ -12,17 +12,18 @@
   "name": "v2-reacquire-v1",
   "module": "src/palimpsest/memory_decision_reacquire.py",
   "frozen_runtime_sha256": "064c589f33711b4afd5de995f0132562cd5808ca1b420444a24c68ddeadb8526",
-  "rule": "when the current target landmark is not visible: emit fixed bearing +pi/2 and audit memory_reacquire; existing waypoint deadline bounds the search"
+  "rule": "when the current target landmark is not visible: emit a hard turn (bearing +-pi/2) on the side of the controller's last emitted bearing (right if its y < 0, else left), audit memory_reacquire; existing waypoint deadline bounds the search",
+  "side_choice_disclosure": "first draft used fixed left; pre-GO review showed it is the long way (~177 deg) at row 4's route-a exit and FLYNN walks while turning; 'continue last side' adopted with knowledge of the M1 failure pose; it picks the shorter side on 52.8% of sampled unsafe poses"
  },
  "baseline": {
   "stage": "memory-M1",
   "report": "docs/reports/memory-m1/RESULT.md"
  },
  "readings": {
-  "C1_control_first": "no-U and swapped in every kind, and all conditions in no-event: goal, continuation ticks, path length and route commits equal memory-M1; any difference stops interpretation",
+  "C1_control_first": "acquisitions, no-U and swapped in every kind, and all conditions in no-event: zero memory_reacquire events, trace_digest equal to memory-M1, goal/continuation ticks/path length/route commits equal; acquisitions also equal invariant and final_memory hashes; any difference stops interpretation",
   "G_sham": "own and sham identical in every kind",
-  "R_a": "own or sham fails in change or null: reacquire insufficient",
-  "R_b": "own reaches the goal in change and null: report own-minus-no-U and own-minus-swapped per kind and family mean",
+  "R_b": "own (and sham) reach the goal in both change and null: report own-minus-no-U and own-minus-swapped per kind and family mean",
+  "R_a": "anything else (any natural failure, or an infrastructure stop caused by a search, e.g. separator bypass): reacquire insufficient",
   "prediction_not_gate": "change < 0, null > 0, no-event = 0"
  },
  "one_attempt_rules": "one attempt; kill, timeout or non-complete receipt ends M2; no retries; caps as memory-M1",
@@ -31,5 +32,9 @@
   "worst_case_cpu_seconds": 1800,
   "m1_charge_cpu_seconds": 558.759
  },
- "qualification_claims": "none; one family, n=1 per cell, no inferential test"
+ "qualification_claims": "none; one family, n=1 per cell, no inferential test",
+ "shared_code": [
+  "src/palimpsest/engine.py (memory_runtime option)",
+  "src/palimpsest/replay.py (forwards manifest memory_runtime)"
+ ]
 }

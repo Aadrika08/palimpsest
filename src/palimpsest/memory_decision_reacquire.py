@@ -2,8 +2,9 @@
 
 src/palimpsest/memory_decision.py is untouched (FROZEN_SHA256 below). Everything is imported from it except
 _advance_memory_core, which is a verbatim copy with one hunk: when the current target landmark is not in the
-packet's visible landmarks, emit the fixed bearing REACQUIRE_BEARING_RAD (a hard left) and record a
-memory_reacquire audit entry, instead of raising CueUnavailable. The rule reads no pose, geometry or condition.
+packet's visible landmarks, emit a hard turn (REACQUIRE_BEARING_RAD) on the side of the last emitted bearing
+(left when there is none or it is straight ahead) and record a memory_reacquire audit entry, instead of raising
+CueUnavailable. The rule reads only the controller's own previous command, never pose, geometry or condition.
 The existing waypoint deadline bounds the search. tests/test_memory_decision_reacquire.py checks the copy
 against the frozen source.
 """
@@ -18,7 +19,7 @@ RUNTIME = 'v2-reacquire-v1'
 FROZEN_SHA256 = '064c589f33711b4afd5de995f0132562cd5808ca1b420444a24c68ddeadb8526'
 REACQUIRE_BEARING_RAD = math.pi/2
 OLD_HUNK = "        if target not in landmarks:\n            raise CueUnavailable('selected_waypoint_unavailable: '+target)\n        angle=landmarks[target]\n        bearing=[math.cos(angle),math.sin(angle)]\n        audit.append({'kind':'memory_bridge','tick':tick,'landmark_id':target,'bearing':bearing.copy(),'phase':sup['phase']})\n"
-NEW_HUNK = "        if target not in landmarks:\n            # DECLARED EDIT (memory-M2): fixed-direction search turn instead of CueUnavailable.\n            bearing=[math.cos(REACQUIRE_BEARING_RAD),math.sin(REACQUIRE_BEARING_RAD)]\n            audit.append({'kind':'memory_reacquire','tick':tick,'landmark_id':target,'bearing':bearing.copy(),'phase':sup['phase']})\n        else:\n            angle=landmarks[target]\n            bearing=[math.cos(angle),math.sin(angle)]\n            audit.append({'kind':'memory_bridge','tick':tick,'landmark_id':target,'bearing':bearing.copy(),'phase':sup['phase']})\n"
+NEW_HUNK = "        if target not in landmarks:\n            # DECLARED EDIT (memory-M2): search turn instead of CueUnavailable, on the side of the last emitted bearing.\n            side=-1. if cursor is not None and cursor['bearing'][1]<0 else 1.\n            bearing=[math.cos(side*REACQUIRE_BEARING_RAD),math.sin(side*REACQUIRE_BEARING_RAD)]\n            audit.append({'kind':'memory_reacquire','tick':tick,'landmark_id':target,'bearing':bearing.copy(),'phase':sup['phase']})\n        else:\n            angle=landmarks[target]\n            bearing=[math.cos(angle),math.sin(angle)]\n            audit.append({'kind':'memory_bridge','tick':tick,'landmark_id':target,'bearing':bearing.copy(),'phase':sup['phase']})\n"
 
 
 def advance_memory(state,packet):
@@ -141,8 +142,9 @@ def _advance_memory_core(state,packet,terminal=None):
         bearing=[1.,0.] if cursor is None else cursor['bearing'].copy()
     else:
         if target not in landmarks:
-            # DECLARED EDIT (memory-M2): fixed-direction search turn instead of CueUnavailable.
-            bearing=[math.cos(REACQUIRE_BEARING_RAD),math.sin(REACQUIRE_BEARING_RAD)]
+            # DECLARED EDIT (memory-M2): search turn instead of CueUnavailable, on the side of the last emitted bearing.
+            side=-1. if cursor is not None and cursor['bearing'][1]<0 else 1.
+            bearing=[math.cos(side*REACQUIRE_BEARING_RAD),math.sin(side*REACQUIRE_BEARING_RAD)]
             audit.append({'kind':'memory_reacquire','tick':tick,'landmark_id':target,'bearing':bearing.copy(),'phase':sup['phase']})
         else:
             angle=landmarks[target]
