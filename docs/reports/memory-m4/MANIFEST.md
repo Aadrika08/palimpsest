@@ -54,8 +54,8 @@ development phase.
    the decision.
 3. The M4, M3 and memory tests pass. This is the **last** local test run until the batch ends.
 4. `--dry-run` validates row 32's GO with `load_go`, prints its command and GO, and launches nothing.
-6. The owner stays logged in for the batch, since lingering is off.
-5. The host is quiet, and `E` has ≥ 40 GiB free (24 × 1.2 GiB, plus the driver's 10 GiB start floor).
+5. The owner stays logged in for the batch, since lingering is off.
+6. The host is quiet, and `E` has ≥ 40 GiB free (24 × 1.2 GiB, plus the driver's 10 GiB start floor).
 
 ## Post-run
 
