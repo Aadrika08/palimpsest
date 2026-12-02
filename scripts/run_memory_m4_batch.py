@@ -28,6 +28,7 @@ LEDGER = Path('/home/utkarsh/.local/state/palimpsest/research-ledger.jsonl')
 PY = '/home/utkarsh/Work/shraddha/palimpsest/.venv/bin/python'
 ASSETS = '/home/utkarsh/Work/shraddha/palimpsest/data/assets/flynn'
 BATCH = EB/'memory-m4-batch'
+SAMPLE_SIZE = 24  # disk: about 1.2 GiB per row, 44 GiB free, driver floor 10 GiB (pre-registered)
 HASHED = {'protocol_sha256': 'docs/plans/memory-m4-census-protocol.json',
           'protocol_md_sha256': 'docs/plans/memory-m4-census-protocol.md',
           'manifest_sha256': 'docs/reports/memory-m4/MANIFEST.md',
@@ -107,7 +108,7 @@ def main(argv=None):
         raise SystemExit('HALT present; review and remove it before resuming')
     preflight(decision)
     previous = None
-    for row in census_order():
+    for row in census_order()[:SAMPLE_SIZE]:
         E = EB/('memory-m4-r%d' % row)
         if E.exists():  # launched before (complete or halted); never relaunched
             previous = row

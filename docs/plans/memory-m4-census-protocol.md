@@ -1,4 +1,4 @@
-# memory-M4: census of unregistered development block 1 under the unchanged memory-M2 runtime
+# memory-M4: seeded sample of 24 rows of unregistered development block 1, under the unchanged memory-M2 runtime
 
 Status: pre-registration drafted 2026-12-02, before any M4 run. It needs an independent AI review (a delta against
 memory-M3), then one recorded GO decision (Claude under the owner's delegation of 2026-12-01), with per-row GO
@@ -27,6 +27,20 @@ block 1; the only hit near it is a test fixture that uses block 7. M4 therefore 
 **Disclosure.** M1–M3 already ran 4 of the 48 registered block-0 families natively (rows 4, 9, 17 and 42), under a
 non-registered runtime and a 4-condition set. The frozen v3 analysis is unaffected. Whether a registered phase
 excludes those rows is the owner's call.
+
+## Sample size (disk-limited; fixed before any run)
+
+- The full census does not fit on disk:
+  - each row's raw evidence is about 1.2 GiB (measured on memory-M3 row 9);
+  - the evidence disk has about 44 GiB free;
+  - the driver refuses to start a stage below 10 GiB free.
+- Existing evidence is never deleted or compressed to make room.
+- **M4 therefore runs the first 24 rows of the pre-registered shuffled order** (about 29 GiB):
+  0, 1, 3, 6, 7, 10, 12, 13, 15, 18, 20, 21, 22, 24, 25, 26, 30, 31, 32, 33, 36, 39, 45 and 46. That is 13 "avoid"
+  and 11 "same" rows; 11 paired_cue and 13 local_cue.
+- The order was fixed by seed before any run, so the sample is outcome-blind.
+- The other 24 rows are not run. They stay available for a later stage if disk is freed.
+- Every measure below uses the 24 sampled rows as its denominator.
 
 ## What is unchanged
 
@@ -74,7 +88,7 @@ The readings are:
 **Primary measures** (the row is the unit: one closure trajectory per row):
 
 1. Count of rows at each reading.
-2. Completion: rows reading complete out of 48, with an exact Clopper–Pearson 95% interval.
+2. Completion: rows reading complete out of 24, with an exact Clopper–Pearson 95% interval.
 3. Probe/native first-commitment agreement over all kind × condition cells of the rows that report.
 4. Signed change-kind predictions: specified, checked and met. Also the number of rows with all their signed
    predictions met, out of the rows checked. The 24 determinism checks are reported separately.
@@ -104,10 +118,10 @@ The readings are:
     review, the remaining unlaunched rows may resume. The halted row is never retried.
   - No local test suites run on this machine during the batch (the storage writer lock is per user).
 - **Budget:**
-  - Expected: about 570 CPU-s per row, about 27k CPU-s in total.
+  - Expected: about 570 CPU-s per row, about 13.7k CPU-s for 24 rows.
   - Worst case: 1,800 CPU-s per row. The runner's lane reservation check is the backstop. A row it refuses reads
     "not run".
-  - Memory lane before M4: 2,956.627 of 43,200. Aggregate: about 3.0 of 24 CPU-h, rising to about 10.6.
+  - Memory lane before M4: 2,956.627 of 43,200. Aggregate: about 3.0 of 24 CPU-h, rising to about 6.8.
 - **Time box:** all runs by 2026-12-08, report by 2026-12-11.
 
 ## Audit

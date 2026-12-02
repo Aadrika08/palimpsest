@@ -105,6 +105,11 @@ class M4AnalysisTests(unittest.TestCase):
         self.assertEqual([round(x, 3) for x in a4.clopper_pearson(12, 13)], [0.64, 0.998])
         self.assertEqual(a4.clopper_pearson(48, 48)[1], 1.)
 
+    def test_sample_is_first_24_of_fixed_order(self):
+        self.assertEqual(a4.EXPECTED_ROWS, tuple(probe.census_order()[:24]))
+        from scripts import run_memory_m4_batch as batch
+        self.assertEqual(batch.SAMPLE_SIZE, 24)
+
     def test_census_order_is_a_fixed_shuffle(self):
         self.assertEqual(sorted(probe.census_order()), list(range(48)))
         self.assertEqual(probe.census_order(), probe.census_order())

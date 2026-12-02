@@ -331,7 +331,39 @@
   "lane": "memory",
   "expected_cpu_seconds_per_row": 570,
   "worst_case_cpu_seconds_per_row": 1800,
-  "lane_charged_before": 2956.627
+  "lane_charged_before": 2956.627,
+  "expected_total_cpu_seconds": 13680
  },
- "qualification_claims": "none; feasibility census of one unregistered development block, n=1 per cell"
+ "qualification_claims": "none; feasibility census of one unregistered development block, n=1 per cell",
+ "sample": {
+  "rule": "first 24 rows of launch_order.order",
+  "rows": [
+   32,
+   39,
+   15,
+   3,
+   30,
+   45,
+   6,
+   36,
+   13,
+   10,
+   24,
+   46,
+   7,
+   33,
+   31,
+   0,
+   18,
+   21,
+   26,
+   25,
+   22,
+   1,
+   12,
+   20
+  ],
+  "reason": "disk: ~1.2 GiB raw evidence per row, ~44 GiB free, driver start floor 10 GiB; no evidence deleted or compressed",
+  "denominator": 24
+ }
 }

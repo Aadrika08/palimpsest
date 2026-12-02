@@ -1,11 +1,11 @@
 """memory-M4 pre-registered analysis (pure; written before any M4 run): census of development block 1.
 
-Per row, the memory-M3 per-row logic (scripts/analyze_memory_m3.analyze_row) with the M4 binding (row, code protocol,
+The sample is the first 24 rows of the pre-registered block-1 order (disk-limited). Per row, the memory-M3 per-row logic (scripts/analyze_memory_m3.analyze_row) with the M4 binding (row, code protocol,
 stage, block 1, pinned block-1 probe). Across the 48 rows (a row without a report reads 'not run' and stays in every
 denominator), the primary measures are:
 
 * the count of rows at each reading;
-* completion: rows reading 'complete' out of 48, with an exact Clopper-Pearson 95% interval;
+* completion: rows reading 'complete' out of the 24 sampled rows, with an exact Clopper-Pearson 95% interval;
 * probe/native first-commitment agreement over all kind x condition cells of reported rows;
 * signed change-kind predictions: specified / checked / met, with the row as the unit (one closure trajectory per row);
   '0' predictions are determinism checks, reported separately.
@@ -27,7 +27,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts import analyze_memory_m3 as m3  # noqa: E402
 
-EXPECTED_ROWS = tuple(range(48))
+SAMPLE_SIZE = 24  # first rows of the pre-registered census order; disk-limited (protocol)
+from scripts.probe_memory_commitments import census_order  # noqa: E402
+EXPECTED_ROWS = tuple(census_order()[:SAMPLE_SIZE])
 BLOCK = 1
 EXPECTED_PROTOCOL_SHA256 = 'e0e73aa5756dfb0a11f54fd856fd0fa1f33ecc779aebb0fe791bd8dc65420b36'
 EXPECTED_STAGE = 'memory-M4'
