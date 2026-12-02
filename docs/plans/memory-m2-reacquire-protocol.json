@@ -1,0 +1,40 @@
+{
+ "schema": "memory-m2-reacquire-family-plan-v1",
+ "protocol_id": "memory-M2-reacquire-family",
+ "status": "draft-pre-registration",
+ "drafted": "2026-12-02",
+ "decision_authority": "Claude (AI) under owner delegation of 2026-12-01; AI review is not human acceptance",
+ "code_protocol_sha256": "da20791d6440cc8175881d58c1e75faa8f78c1a1907935e29efec77d6d970fda",
+ "code_protocol_note": "PROTOCOL in scripts/memory_m2_reacquire_family.py; equals the memory-M1 code PROTOCOL (f6cd8624...) plus id, memory_runtime and baseline_protocol_sha256",
+ "row": 4,
+ "human_protocol": "docs/plans/memory-m2-reacquire-protocol.md",
+ "runtime": {
+  "name": "v2-reacquire-v1",
+  "module": "src/palimpsest/memory_decision_reacquire.py",
+  "frozen_runtime_sha256": "064c589f33711b4afd5de995f0132562cd5808ca1b420444a24c68ddeadb8526",
+  "rule": "when the current target landmark is not visible: emit a hard turn (bearing +-pi/2) on the side of the controller's last emitted bearing (right if its y < 0, else left), audit memory_reacquire; existing waypoint deadline bounds the search",
+  "side_choice_disclosure": "first draft used fixed left; pre-GO review showed it is the long way (~177 deg) at row 4's route-a exit and FLYNN walks while turning; 'continue last side' adopted with knowledge of the M1 failure pose; it picks the shorter side on 52.8% of sampled unsafe poses"
+ },
+ "baseline": {
+  "stage": "memory-M1",
+  "report": "docs/reports/memory-m1/RESULT.md"
+ },
+ "readings": {
+  "C1_control_first": "acquisitions, no-U and swapped in every kind, and all conditions in no-event: zero memory_reacquire events, trace_digest equal to memory-M1, goal/continuation ticks/path length/route commits equal; acquisitions: equal path_length_m (M1 18.049703597061338), acquisition_ticks and total_ticks; acquisition trace_digest is vacuous (empty) and not used; reacquire None = not evaluable = C1 fails; any difference stops interpretation",
+  "G_sham": "own and sham identical in every kind",
+  "R_b": "own (and sham) reach the goal in both change and null: report own-minus-no-U and own-minus-swapped per kind and family mean",
+  "R_a": "anything else (any natural failure, or an infrastructure stop caused by a search, e.g. separator bypass): reacquire insufficient",
+  "prediction_not_gate": "change < 0, null > 0, no-event = 0"
+ },
+ "one_attempt_rules": "one attempt; kill, timeout or non-complete receipt ends M2; no retries; caps as memory-M1",
+ "budget": {
+  "lane": "memory",
+  "worst_case_cpu_seconds": 1800,
+  "m1_charge_cpu_seconds": 558.759
+ },
+ "qualification_claims": "none; one family, n=1 per cell, no inferential test",
+ "shared_code": [
+  "src/palimpsest/engine.py (memory_runtime option)",
+  "src/palimpsest/replay.py (forwards manifest memory_runtime)"
+ ]
+}

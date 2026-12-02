@@ -1,0 +1,64 @@
+{
+ "schema": "memory-m3-replication-plan-v1",
+ "protocol_id": "memory-M3-replication",
+ "status": "pre-registration",
+ "drafted": "2026-12-02",
+ "decision_authority": "Claude (AI) under owner delegation of 2026-12-01; AI review is not human acceptance",
+ "code_protocol_sha256": "3e9832cf1413aba03c2ca909a158bd3fc72b5e10fef8d600f58b1d301682e217",
+ "rows": [
+  9,
+  42,
+  17
+ ],
+ "human_protocol": "docs/plans/memory-m3-replication-protocol.md",
+ "runtime": {
+  "name": "v2-reacquire-v1",
+  "module": "src/palimpsest/memory_decision_reacquire.py",
+  "unchanged_from": "memory-M2"
+ },
+ "selection": {
+  "probe": "docs/reports/memory-m3/commitment-probe.json",
+  "rng": "random.Random(20261202)",
+  "strata": [
+   "paired_cue/avoid",
+   "local_cue/avoid excluding row 4",
+   "same (either regime)"
+  ],
+  "result": [
+   9,
+   42,
+   17
+  ],
+  "run_once_before_protocol": true
+ },
+ "predictions_change_kind": {
+  "9": {
+   "own_minus_no_u": "<0",
+   "own_minus_swapped": "<0"
+  },
+  "42": {
+   "own_minus_no_u": "<0",
+   "own_minus_swapped": "<0"
+  },
+  "17": {
+   "own_minus_no_u": "0",
+   "own_minus_swapped": "<0"
+  }
+ },
+ "analysis": "scripts/analyze_memory_m3.py",
+ "controls": [
+  "G-sham every kind",
+  "no-event identity across all four conditions"
+ ],
+ "stages": [
+  "memory-M3-r9",
+  "memory-M3-r42",
+  "memory-M3-r17"
+ ],
+ "budget": {
+  "lane": "memory",
+  "worst_case_cpu_seconds_per_row": 1800,
+  "expected_cpu_seconds_per_row": 570
+ },
+ "qualification_claims": "none; three families, n=1 per cell, no pooled test"
+}

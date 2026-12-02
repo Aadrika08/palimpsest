@@ -10,6 +10,7 @@ from palimpsest.engine import Engine
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE_COMMIT = '63d06ef'  # main with the v4 allow-list, before v5
+V5_FINAL = '4f91a596'  # main before memory-M2 added its memory_runtime hunk
 HUNK = ["            if not admitted:",
         "                from .male_navigation_research_v5 import Binding as NavigationBindingV5",
         "                admitted = type(research_binding) is NavigationBindingV5",
@@ -47,7 +48,7 @@ class AllowListV5(unittest.TestCase):
 
     def test_engine_diff_against_v4_main_is_exactly_the_v5_hunk(self):
         try:
-            diff = subprocess.run(['git', 'diff', '--unified=0', BASE_COMMIT, '--', 'src/palimpsest/engine.py'], cwd=ROOT,
+            diff = subprocess.run(['git', 'diff', '--unified=0', BASE_COMMIT, V5_FINAL, '--', 'src/palimpsest/engine.py'], cwd=ROOT,
                                   capture_output=True, text=True, check=True).stdout
         except (OSError, subprocess.CalledProcessError):
             self.skipTest('git history unavailable')

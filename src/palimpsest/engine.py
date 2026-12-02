@@ -104,8 +104,15 @@ class Engine:
 
     def __init__(self, env, writer, controller="manual", policy=None, teacher=None, seed=0,
                  scenario="reproduction", texture="checker", *, memory_case=None,
-                 restore_snapshot=None, replace_controller=False, memory_u=None):
+                 restore_snapshot=None, replace_controller=False, memory_u=None,
+                 memory_runtime='v2'):
         import numpy as np
+
+        if memory_runtime not in ('v2', 'v2-reacquire-v1') or (memory_runtime != 'v2' and scenario != 'memory-decision-v2'):
+            raise ValueError('unknown memory runtime')
+        self.memory_runtime = memory_runtime
+        if memory_runtime != 'v2':
+            writer.manifest['memory_runtime'] = memory_runtime
 
         if controller not in {"manual", "teacher", "flynn", *MALE_CONTROLLERS}:
             raise ValueError("unknown controller")
@@ -347,7 +354,7 @@ class Engine:
              max_bytes=2 * 1024**3, scenario="reproduction", texture="checker", run_id=None,
              storage_budget=None, memory_case=None, expected_policy_identity=None, *, research_binding=None,
              restore_snapshot=None, replace_controller=False, memory_u=None, diagnostics=None,
-             source_bootstrap_mode=None):
+             source_bootstrap_mode=None, memory_runtime='v2'):
         """Create an actual pinned runtime. The caller owns its process watchdog.
 
         ``diagnostics`` defaults to the ambient doctor. A held worker instead passes
@@ -537,7 +544,8 @@ class Engine:
                          source_sha256={str(path.relative_to(root)): sha256_file(path)
                                         for path in sorted((root / "src/palimpsest").glob("*.py"))})
             instance = cls(env, writer, controller, policy, teacher, seed, scenario, texture, memory_case=memory_case,
-                       restore_snapshot=restore_snapshot, replace_controller=replace_controller, memory_u=memory_u)
+                       restore_snapshot=restore_snapshot, replace_controller=replace_controller, memory_u=memory_u,
+                       memory_runtime=memory_runtime)
             if canonical_prepared: instance._source_structured_close = True
             return instance
         except BaseException as error:
@@ -1075,7 +1083,10 @@ class Engine:
             private,pose,circles = memory_decision_world.sensing_inputs(self.env,self.world_task_state)
             packet = memory_decision.capture_symbolic(private,pose,circles,episode_id=self.memory['episode_id'],tick=self.episode_step)
             self._event('memory_sensed',packet=packet)
-            self.memory,bearing,decisions = memory_decision.advance_memory(self.memory,packet)
+            runtime = memory_decision
+            if self.memory_runtime == 'v2-reacquire-v1':
+                from . import memory_decision_reacquire as runtime
+            self.memory,bearing,decisions = runtime.advance_memory(self.memory,packet)
             for decision in decisions:
                 self._event('memory_decision',detail=decision,route_anchor={'stage':'pre-control','xy':pose[:2]})
             self._event('memory_inspected',memory=memory_decision.inspect(self.memory))

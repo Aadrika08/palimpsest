@@ -1,0 +1,22 @@
+{
+ "decision": "GO",
+ "lane": "memory",
+ "stage": "memory-M3-r9",
+ "row": 9,
+ "protocol_sha256": "d2e40a4807d4dfb3e06ec03ba02184766bc8f9d225c6f83eee42a9b62610400d",
+ "protocol_md_sha256": "a1d29f036688984826cbb1d2817330ec6ce8481781abeada8c3cc62ead143cb4",
+ "manifest_sha256": "794dfe0cf3e26acf9fda5779988ca989d536e5155ceca33fa6c09a604733449c",
+ "code_protocol_sha256": "3e9832cf1413aba03c2ca909a158bd3fc72b5e10fef8d600f58b1d301682e217",
+ "runtime_sha256": "55d4cdf5e4e1e2860e910d35188ceee9e31ac23bbc20f235852dd1efb50eaa0a",
+ "analysis_sha256": "09c39fd79da84502f7f6ca77f5ea85ba44af2643e1672494c8ad1146869627b1",
+ "probe_sha256": "01dd4ff4659d9e3e4be67d1fc14cc1a5664fae344e3f509761a643b57ca94e8d",
+ "current_tree_head": "cc3682c0e8dbda17ad4269ec257b61be9deb68be",
+ "cpu_quota_k": 1,
+ "scientific_attempt": true,
+ "label": "feasibility (not the registered v3 development phase)",
+ "granted_by": "Claude (AI) under owner delegation of 2026-12-01",
+ "owner_delegation_words": "decide yourself for go and no-go this point onwards",
+ "basis": "independent pre-GO review APPROVE WITH CHANGES (must-fix + 4 should-fix applied) and delta review APPROVE (2 wording notes applied); pre-launch tests 57 passed",
+ "ai_review_note": "AI review is recorded as AI review, not human acceptance",
+ "granted_at": "2026-12-02"
+}

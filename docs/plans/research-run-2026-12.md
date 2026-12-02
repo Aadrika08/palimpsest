@@ -47,7 +47,8 @@ The paper is merged and belongs to the owner. Do not touch it.
   - Key finding (v10): the collapse is set by the initialisation seed. 12 of 13 advice-augmented seeds collapse;
     0 of 13 on the old corpus.
   - Navigation lane: 3,076.891 of 14,400.
-- **Canonical branch for this state file is now `study/memory-feasibility`.**
+- **Canonical branch for this state file is now `study/memory-reacquire`** (worktree `.worktrees/memory-reacquire`,
+  cut from `study/memory-feasibility` at `822ecdd`).
 - **Memory** (worktree `.worktrees/memory-feasibility`, branch `study/memory-feasibility`, PR #203):
   - **M0:** E/U bundles regenerated; U byte-identical to the lost 2026-10-02 bundles (65 CPU-s, audited).
   - **M1-smoke:** row 12, 97.8 CPU-s; audits pass on real v3 recordings; cgroup CPU measured.
@@ -59,16 +60,27 @@ The paper is merged and belongs to the owner. Do not touch it.
   - Cost: v3 dev block about 51k CPU-s (1.19x the 43.2k lane); fixed per-owner overhead about 83%.
   - Memory lane: 721.522 of 43,200.
 - **Findings report written:** `docs/reports/research-run-2026-12-findings.md` (commit `a663f60`).
+- **memory-M2 complete and audited (2026-12-02).** Reading R-b: change −315, null +16, no-event 0.
+  `docs/reports/memory-m2/RESULT.md`.
+- **memory-M3 complete and audited (2026-12-02).** Rows 9, 42 and 17; 5 of 5 signed predictions met, plus the
+  determinism check. Row 17 shows specificity.
+  - Caveats: three independent trajectories; the side rule went the long way in 2 of 4 searches (row 9).
+  - `docs/reports/memory-m3/RESULT.md`.
+  - Memory lane 2,956.627 of 43,200.
+- PR #203 is merged (main `e878b2b`).
 - **Next action:**
-  1. PR #203 merges on green exact head (background watcher).
-  2. Run one independent read-only AI check of the findings report against the RESULT files; fix any mismatch.
-  3. Then decide whether any further stage is worth its cost before 2026-12-11 (candidates: memory reacquire
-     protocol design only, no run; or stop and leave the run closed).
+  1. Merge main into `study/memory-reacquire` (never rebase: GO records pin `522eb5b` and `cc3682c`), then open its
+     PR. A background watcher merges it on a green exact head.
+  2. Remaining window to 2026-12-11. Options:
+     - (a) a better non-privileged hand-off rule (v-next; needs a state field, hence a runtime review);
+     - (b) stop and polish the findings report.
+     Decide by expected information per CPU-s. The paper stays the owner's.
 
 ## Time boxes (IST)
 - v8-S1 started by 2026-12-04 23:59, otherwise skip v8 (done).
 - v10-S1 started by 2026-12-03 23:59.
-- Memory feasibility family: built and reviewed by 2026-12-06, run by 2026-12-07.
+- Memory feasibility family: done (M1).
+- memory-M2: reviewed by 2026-12-04, run by 2026-12-07, otherwise close memory with the M1 finding.
 - v8-S2, if earned, started by 2026-12-07 23:59.
 - Memory feasibility decision by 2026-12-07.
 - Final follow-up report by 2026-12-11.

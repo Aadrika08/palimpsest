@@ -1,0 +1,3276 @@
+{
+ "native_work": false,
+ "rows": [
+  {
+   "change_pattern": "avoid",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": true,
+      "route_id": "memory-family-v3-0279abe602574cd4166b0a86-change-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-0279abe602574cd4166b0a86-change-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-0279abe602574cd4166b0a86-change-route-z"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-0279abe602574cd4166b0a86-change-route-a"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-0279abe602574cd4166b0a86-no-event-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-0279abe602574cd4166b0a86-no-event-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-0279abe602574cd4166b0a86-no-event-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-0279abe602574cd4166b0a86-no-event-route-a"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-0279abe602574cd4166b0a86-null-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-0279abe602574cd4166b0a86-null-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-0279abe602574cd4166b0a86-null-route-z"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-0279abe602574cd4166b0a86-null-route-a"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "local_cue",
+   "row": 0,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "avoid",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": true,
+      "route_id": "memory-family-v3-0f813831056a726453917d77-change-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-0f813831056a726453917d77-change-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-0f813831056a726453917d77-change-route-z"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-0f813831056a726453917d77-change-route-a"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-0f813831056a726453917d77-no-event-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-0f813831056a726453917d77-no-event-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-0f813831056a726453917d77-no-event-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-0f813831056a726453917d77-no-event-route-a"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-0f813831056a726453917d77-null-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-0f813831056a726453917d77-null-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-0f813831056a726453917d77-null-route-z"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-0f813831056a726453917d77-null-route-a"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "paired_cue",
+   "row": 1,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "same",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-03ee9e7459c0858920e29ae2-change-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-03ee9e7459c0858920e29ae2-change-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-03ee9e7459c0858920e29ae2-change-route-a"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-03ee9e7459c0858920e29ae2-change-route-z"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-03ee9e7459c0858920e29ae2-no-event-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-03ee9e7459c0858920e29ae2-no-event-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-03ee9e7459c0858920e29ae2-no-event-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-03ee9e7459c0858920e29ae2-no-event-route-a"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-03ee9e7459c0858920e29ae2-null-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-03ee9e7459c0858920e29ae2-null-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-03ee9e7459c0858920e29ae2-null-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-03ee9e7459c0858920e29ae2-null-route-z"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "local_cue",
+   "row": 2,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "same",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-da32e4f8bd3afd03bd3da068-change-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-da32e4f8bd3afd03bd3da068-change-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-da32e4f8bd3afd03bd3da068-change-route-a"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-da32e4f8bd3afd03bd3da068-change-route-z"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-da32e4f8bd3afd03bd3da068-no-event-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-da32e4f8bd3afd03bd3da068-no-event-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-da32e4f8bd3afd03bd3da068-no-event-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-da32e4f8bd3afd03bd3da068-no-event-route-a"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-da32e4f8bd3afd03bd3da068-null-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-da32e4f8bd3afd03bd3da068-null-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-da32e4f8bd3afd03bd3da068-null-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-da32e4f8bd3afd03bd3da068-null-route-z"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "paired_cue",
+   "row": 3,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "avoid",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": true,
+      "route_id": "memory-family-v3-a54cb2f83098a2346a9cc46e-change-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-a54cb2f83098a2346a9cc46e-change-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-a54cb2f83098a2346a9cc46e-change-route-a"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-a54cb2f83098a2346a9cc46e-change-route-z"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-a54cb2f83098a2346a9cc46e-no-event-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-a54cb2f83098a2346a9cc46e-no-event-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-a54cb2f83098a2346a9cc46e-no-event-route-z"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-a54cb2f83098a2346a9cc46e-no-event-route-z"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-a54cb2f83098a2346a9cc46e-null-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-a54cb2f83098a2346a9cc46e-null-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-a54cb2f83098a2346a9cc46e-null-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-a54cb2f83098a2346a9cc46e-null-route-z"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "local_cue",
+   "row": 4,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "avoid",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": true,
+      "route_id": "memory-family-v3-4887779135e6afaf1229abf5-change-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-4887779135e6afaf1229abf5-change-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-4887779135e6afaf1229abf5-change-route-a"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-4887779135e6afaf1229abf5-change-route-z"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-4887779135e6afaf1229abf5-no-event-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-4887779135e6afaf1229abf5-no-event-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-4887779135e6afaf1229abf5-no-event-route-z"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-4887779135e6afaf1229abf5-no-event-route-z"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-4887779135e6afaf1229abf5-null-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-4887779135e6afaf1229abf5-null-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-4887779135e6afaf1229abf5-null-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-4887779135e6afaf1229abf5-null-route-z"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "paired_cue",
+   "row": 5,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "same",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-c89a5ea803c1e0277d0ee7c9-change-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-c89a5ea803c1e0277d0ee7c9-change-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-c89a5ea803c1e0277d0ee7c9-change-route-z"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-c89a5ea803c1e0277d0ee7c9-change-route-a"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-c89a5ea803c1e0277d0ee7c9-no-event-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-c89a5ea803c1e0277d0ee7c9-no-event-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-c89a5ea803c1e0277d0ee7c9-no-event-route-z"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-c89a5ea803c1e0277d0ee7c9-no-event-route-z"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-c89a5ea803c1e0277d0ee7c9-null-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-c89a5ea803c1e0277d0ee7c9-null-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-c89a5ea803c1e0277d0ee7c9-null-route-z"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-c89a5ea803c1e0277d0ee7c9-null-route-a"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "local_cue",
+   "row": 6,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "same",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-49df0bb9049dad4d1c16d7cc-change-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-49df0bb9049dad4d1c16d7cc-change-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-49df0bb9049dad4d1c16d7cc-change-route-z"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-49df0bb9049dad4d1c16d7cc-change-route-a"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-49df0bb9049dad4d1c16d7cc-no-event-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-49df0bb9049dad4d1c16d7cc-no-event-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-49df0bb9049dad4d1c16d7cc-no-event-route-z"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-49df0bb9049dad4d1c16d7cc-no-event-route-z"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-49df0bb9049dad4d1c16d7cc-null-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-49df0bb9049dad4d1c16d7cc-null-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-49df0bb9049dad4d1c16d7cc-null-route-z"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-49df0bb9049dad4d1c16d7cc-null-route-a"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "paired_cue",
+   "row": 7,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "avoid",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": true,
+      "route_id": "memory-family-v3-dd7ddb74ac6acafbe41737b3-change-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-dd7ddb74ac6acafbe41737b3-change-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-dd7ddb74ac6acafbe41737b3-change-route-a"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-dd7ddb74ac6acafbe41737b3-change-route-z"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-dd7ddb74ac6acafbe41737b3-no-event-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-dd7ddb74ac6acafbe41737b3-no-event-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-dd7ddb74ac6acafbe41737b3-no-event-route-z"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-dd7ddb74ac6acafbe41737b3-no-event-route-z"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-dd7ddb74ac6acafbe41737b3-null-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-dd7ddb74ac6acafbe41737b3-null-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-dd7ddb74ac6acafbe41737b3-null-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-dd7ddb74ac6acafbe41737b3-null-route-z"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "local_cue",
+   "row": 8,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "avoid",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": true,
+      "route_id": "memory-family-v3-467fdb613ecca8aaa43c1aa5-change-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-467fdb613ecca8aaa43c1aa5-change-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-467fdb613ecca8aaa43c1aa5-change-route-a"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-467fdb613ecca8aaa43c1aa5-change-route-z"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-467fdb613ecca8aaa43c1aa5-no-event-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-467fdb613ecca8aaa43c1aa5-no-event-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-467fdb613ecca8aaa43c1aa5-no-event-route-z"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-467fdb613ecca8aaa43c1aa5-no-event-route-z"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-467fdb613ecca8aaa43c1aa5-null-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-467fdb613ecca8aaa43c1aa5-null-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-467fdb613ecca8aaa43c1aa5-null-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-467fdb613ecca8aaa43c1aa5-null-route-z"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "paired_cue",
+   "row": 9,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "same",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-78824dfc62c8eecd0fedf6d5-change-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-78824dfc62c8eecd0fedf6d5-change-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-78824dfc62c8eecd0fedf6d5-change-route-z"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-78824dfc62c8eecd0fedf6d5-change-route-a"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-78824dfc62c8eecd0fedf6d5-no-event-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-78824dfc62c8eecd0fedf6d5-no-event-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-78824dfc62c8eecd0fedf6d5-no-event-route-z"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-78824dfc62c8eecd0fedf6d5-no-event-route-z"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-78824dfc62c8eecd0fedf6d5-null-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-78824dfc62c8eecd0fedf6d5-null-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-78824dfc62c8eecd0fedf6d5-null-route-z"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-78824dfc62c8eecd0fedf6d5-null-route-a"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "local_cue",
+   "row": 10,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "same",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-f6a2ec4cfefc42be9da2c769-change-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-f6a2ec4cfefc42be9da2c769-change-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-f6a2ec4cfefc42be9da2c769-change-route-z"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-f6a2ec4cfefc42be9da2c769-change-route-a"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-f6a2ec4cfefc42be9da2c769-no-event-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-f6a2ec4cfefc42be9da2c769-no-event-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-f6a2ec4cfefc42be9da2c769-no-event-route-z"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-f6a2ec4cfefc42be9da2c769-no-event-route-z"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-f6a2ec4cfefc42be9da2c769-null-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-f6a2ec4cfefc42be9da2c769-null-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-f6a2ec4cfefc42be9da2c769-null-route-z"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-f6a2ec4cfefc42be9da2c769-null-route-a"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "paired_cue",
+   "row": 11,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "avoid",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": true,
+      "route_id": "memory-family-v3-922ac212996e1515fb1be577-change-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-922ac212996e1515fb1be577-change-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-922ac212996e1515fb1be577-change-route-z"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-922ac212996e1515fb1be577-change-route-a"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-922ac212996e1515fb1be577-no-event-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-922ac212996e1515fb1be577-no-event-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-922ac212996e1515fb1be577-no-event-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-922ac212996e1515fb1be577-no-event-route-a"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-922ac212996e1515fb1be577-null-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-922ac212996e1515fb1be577-null-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-922ac212996e1515fb1be577-null-route-z"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-922ac212996e1515fb1be577-null-route-a"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "local_cue",
+   "row": 12,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "avoid",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": true,
+      "route_id": "memory-family-v3-eddf6e0e4135c921a1c1b037-change-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-eddf6e0e4135c921a1c1b037-change-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-eddf6e0e4135c921a1c1b037-change-route-z"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-eddf6e0e4135c921a1c1b037-change-route-a"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-eddf6e0e4135c921a1c1b037-no-event-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-eddf6e0e4135c921a1c1b037-no-event-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-eddf6e0e4135c921a1c1b037-no-event-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-eddf6e0e4135c921a1c1b037-no-event-route-a"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-eddf6e0e4135c921a1c1b037-null-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-eddf6e0e4135c921a1c1b037-null-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-eddf6e0e4135c921a1c1b037-null-route-z"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-eddf6e0e4135c921a1c1b037-null-route-a"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "paired_cue",
+   "row": 13,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "same",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-c7f7f9872f48940e7c48ae71-change-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-c7f7f9872f48940e7c48ae71-change-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-c7f7f9872f48940e7c48ae71-change-route-a"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-c7f7f9872f48940e7c48ae71-change-route-z"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-c7f7f9872f48940e7c48ae71-no-event-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-c7f7f9872f48940e7c48ae71-no-event-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-c7f7f9872f48940e7c48ae71-no-event-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-c7f7f9872f48940e7c48ae71-no-event-route-a"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-c7f7f9872f48940e7c48ae71-null-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-c7f7f9872f48940e7c48ae71-null-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-c7f7f9872f48940e7c48ae71-null-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-c7f7f9872f48940e7c48ae71-null-route-z"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "local_cue",
+   "row": 14,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "same",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-d1c099626e5bc7c0d0da41b3-change-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-d1c099626e5bc7c0d0da41b3-change-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-d1c099626e5bc7c0d0da41b3-change-route-a"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-d1c099626e5bc7c0d0da41b3-change-route-z"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-d1c099626e5bc7c0d0da41b3-no-event-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-d1c099626e5bc7c0d0da41b3-no-event-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-d1c099626e5bc7c0d0da41b3-no-event-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-d1c099626e5bc7c0d0da41b3-no-event-route-a"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-d1c099626e5bc7c0d0da41b3-null-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-d1c099626e5bc7c0d0da41b3-null-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-d1c099626e5bc7c0d0da41b3-null-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-d1c099626e5bc7c0d0da41b3-null-route-z"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "paired_cue",
+   "row": 15,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "same",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-7084fec7b0c30cd27f9461bb-change-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-7084fec7b0c30cd27f9461bb-change-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-7084fec7b0c30cd27f9461bb-change-route-z"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-7084fec7b0c30cd27f9461bb-change-route-a"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-7084fec7b0c30cd27f9461bb-no-event-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-7084fec7b0c30cd27f9461bb-no-event-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-7084fec7b0c30cd27f9461bb-no-event-route-z"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-7084fec7b0c30cd27f9461bb-no-event-route-z"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-7084fec7b0c30cd27f9461bb-null-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-7084fec7b0c30cd27f9461bb-null-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-7084fec7b0c30cd27f9461bb-null-route-z"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-7084fec7b0c30cd27f9461bb-null-route-a"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "local_cue",
+   "row": 16,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "same",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-89d177c6611733da43eca488-change-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-89d177c6611733da43eca488-change-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-89d177c6611733da43eca488-change-route-z"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-89d177c6611733da43eca488-change-route-a"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-89d177c6611733da43eca488-no-event-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-89d177c6611733da43eca488-no-event-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-89d177c6611733da43eca488-no-event-route-z"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-89d177c6611733da43eca488-no-event-route-z"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-89d177c6611733da43eca488-null-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-89d177c6611733da43eca488-null-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-89d177c6611733da43eca488-null-route-z"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-89d177c6611733da43eca488-null-route-a"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "paired_cue",
+   "row": 17,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "avoid",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": true,
+      "route_id": "memory-family-v3-80ca911b594ec66ad14ab58a-change-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-80ca911b594ec66ad14ab58a-change-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-80ca911b594ec66ad14ab58a-change-route-a"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-80ca911b594ec66ad14ab58a-change-route-z"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-80ca911b594ec66ad14ab58a-no-event-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-80ca911b594ec66ad14ab58a-no-event-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-80ca911b594ec66ad14ab58a-no-event-route-z"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-80ca911b594ec66ad14ab58a-no-event-route-z"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-80ca911b594ec66ad14ab58a-null-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-80ca911b594ec66ad14ab58a-null-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-80ca911b594ec66ad14ab58a-null-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-80ca911b594ec66ad14ab58a-null-route-z"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "local_cue",
+   "row": 18,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "avoid",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": true,
+      "route_id": "memory-family-v3-7a7171471d8c146a6f11f206-change-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-7a7171471d8c146a6f11f206-change-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-7a7171471d8c146a6f11f206-change-route-a"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-7a7171471d8c146a6f11f206-change-route-z"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-7a7171471d8c146a6f11f206-no-event-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-7a7171471d8c146a6f11f206-no-event-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-7a7171471d8c146a6f11f206-no-event-route-z"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-7a7171471d8c146a6f11f206-no-event-route-z"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-7a7171471d8c146a6f11f206-null-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-7a7171471d8c146a6f11f206-null-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-7a7171471d8c146a6f11f206-null-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-7a7171471d8c146a6f11f206-null-route-z"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "paired_cue",
+   "row": 19,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "same",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-95b79e40dbf68f26f11b6b1f-change-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-95b79e40dbf68f26f11b6b1f-change-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-95b79e40dbf68f26f11b6b1f-change-route-a"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-95b79e40dbf68f26f11b6b1f-change-route-z"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-95b79e40dbf68f26f11b6b1f-no-event-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-95b79e40dbf68f26f11b6b1f-no-event-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-95b79e40dbf68f26f11b6b1f-no-event-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-95b79e40dbf68f26f11b6b1f-no-event-route-a"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-95b79e40dbf68f26f11b6b1f-null-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-95b79e40dbf68f26f11b6b1f-null-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-95b79e40dbf68f26f11b6b1f-null-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-95b79e40dbf68f26f11b6b1f-null-route-z"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "local_cue",
+   "row": 20,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "same",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-77f8fc0bdd034f78fa18d352-change-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-77f8fc0bdd034f78fa18d352-change-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-77f8fc0bdd034f78fa18d352-change-route-a"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-77f8fc0bdd034f78fa18d352-change-route-z"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-77f8fc0bdd034f78fa18d352-no-event-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-77f8fc0bdd034f78fa18d352-no-event-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-77f8fc0bdd034f78fa18d352-no-event-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-77f8fc0bdd034f78fa18d352-no-event-route-a"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-77f8fc0bdd034f78fa18d352-null-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-77f8fc0bdd034f78fa18d352-null-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-77f8fc0bdd034f78fa18d352-null-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-77f8fc0bdd034f78fa18d352-null-route-z"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "paired_cue",
+   "row": 21,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "avoid",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": true,
+      "route_id": "memory-family-v3-bad1d97e6b6003bc2c6ac353-change-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-bad1d97e6b6003bc2c6ac353-change-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-bad1d97e6b6003bc2c6ac353-change-route-z"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-bad1d97e6b6003bc2c6ac353-change-route-a"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-bad1d97e6b6003bc2c6ac353-no-event-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-bad1d97e6b6003bc2c6ac353-no-event-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-bad1d97e6b6003bc2c6ac353-no-event-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-bad1d97e6b6003bc2c6ac353-no-event-route-a"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-bad1d97e6b6003bc2c6ac353-null-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-bad1d97e6b6003bc2c6ac353-null-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-bad1d97e6b6003bc2c6ac353-null-route-z"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-bad1d97e6b6003bc2c6ac353-null-route-a"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "local_cue",
+   "row": 22,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "avoid",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": true,
+      "route_id": "memory-family-v3-21313e694f06d63dad0d1b66-change-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-21313e694f06d63dad0d1b66-change-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-21313e694f06d63dad0d1b66-change-route-z"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-21313e694f06d63dad0d1b66-change-route-a"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-21313e694f06d63dad0d1b66-no-event-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-21313e694f06d63dad0d1b66-no-event-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-21313e694f06d63dad0d1b66-no-event-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-21313e694f06d63dad0d1b66-no-event-route-a"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-21313e694f06d63dad0d1b66-null-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-21313e694f06d63dad0d1b66-null-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-21313e694f06d63dad0d1b66-null-route-z"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-21313e694f06d63dad0d1b66-null-route-a"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "paired_cue",
+   "row": 23,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "same",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-55e301c5504839f2b9d320d8-change-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-55e301c5504839f2b9d320d8-change-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-55e301c5504839f2b9d320d8-change-route-z"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-55e301c5504839f2b9d320d8-change-route-a"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-55e301c5504839f2b9d320d8-no-event-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-55e301c5504839f2b9d320d8-no-event-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-55e301c5504839f2b9d320d8-no-event-route-z"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-55e301c5504839f2b9d320d8-no-event-route-z"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-55e301c5504839f2b9d320d8-null-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-55e301c5504839f2b9d320d8-null-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-55e301c5504839f2b9d320d8-null-route-z"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-55e301c5504839f2b9d320d8-null-route-a"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "local_cue",
+   "row": 24,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "same",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-1b0f5701b5c612d1a253b5e7-change-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-1b0f5701b5c612d1a253b5e7-change-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-1b0f5701b5c612d1a253b5e7-change-route-z"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-1b0f5701b5c612d1a253b5e7-change-route-a"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-1b0f5701b5c612d1a253b5e7-no-event-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-1b0f5701b5c612d1a253b5e7-no-event-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-1b0f5701b5c612d1a253b5e7-no-event-route-z"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-1b0f5701b5c612d1a253b5e7-no-event-route-z"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-1b0f5701b5c612d1a253b5e7-null-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-1b0f5701b5c612d1a253b5e7-null-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-1b0f5701b5c612d1a253b5e7-null-route-z"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-1b0f5701b5c612d1a253b5e7-null-route-a"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "paired_cue",
+   "row": 25,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "avoid",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": true,
+      "route_id": "memory-family-v3-5cf39289836572a3ca724f98-change-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-5cf39289836572a3ca724f98-change-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-5cf39289836572a3ca724f98-change-route-a"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-5cf39289836572a3ca724f98-change-route-z"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-5cf39289836572a3ca724f98-no-event-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-5cf39289836572a3ca724f98-no-event-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-5cf39289836572a3ca724f98-no-event-route-z"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-5cf39289836572a3ca724f98-no-event-route-z"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-5cf39289836572a3ca724f98-null-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-5cf39289836572a3ca724f98-null-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-5cf39289836572a3ca724f98-null-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-5cf39289836572a3ca724f98-null-route-z"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "local_cue",
+   "row": 26,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "avoid",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": true,
+      "route_id": "memory-family-v3-97e6e2284ba348391a64183c-change-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-97e6e2284ba348391a64183c-change-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-97e6e2284ba348391a64183c-change-route-a"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-97e6e2284ba348391a64183c-change-route-z"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-97e6e2284ba348391a64183c-no-event-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-97e6e2284ba348391a64183c-no-event-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-97e6e2284ba348391a64183c-no-event-route-z"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-97e6e2284ba348391a64183c-no-event-route-z"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-97e6e2284ba348391a64183c-null-route-z"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-97e6e2284ba348391a64183c-null-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-97e6e2284ba348391a64183c-null-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-97e6e2284ba348391a64183c-null-route-z"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "paired_cue",
+   "row": 27,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "same",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-5668842cffb92bb0194ebdc1-change-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-5668842cffb92bb0194ebdc1-change-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-5668842cffb92bb0194ebdc1-change-route-a"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-5668842cffb92bb0194ebdc1-change-route-z"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-5668842cffb92bb0194ebdc1-no-event-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-5668842cffb92bb0194ebdc1-no-event-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-5668842cffb92bb0194ebdc1-no-event-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-5668842cffb92bb0194ebdc1-no-event-route-a"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-5668842cffb92bb0194ebdc1-null-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-5668842cffb92bb0194ebdc1-null-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-5668842cffb92bb0194ebdc1-null-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-5668842cffb92bb0194ebdc1-null-route-z"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "local_cue",
+   "row": 28,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "same",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-cdadd4e0f28aa7cd6d52de6a-change-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-cdadd4e0f28aa7cd6d52de6a-change-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-cdadd4e0f28aa7cd6d52de6a-change-route-a"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-cdadd4e0f28aa7cd6d52de6a-change-route-z"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-cdadd4e0f28aa7cd6d52de6a-no-event-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-cdadd4e0f28aa7cd6d52de6a-no-event-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-cdadd4e0f28aa7cd6d52de6a-no-event-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-cdadd4e0f28aa7cd6d52de6a-no-event-route-a"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-cdadd4e0f28aa7cd6d52de6a-null-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-cdadd4e0f28aa7cd6d52de6a-null-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-cdadd4e0f28aa7cd6d52de6a-null-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-cdadd4e0f28aa7cd6d52de6a-null-route-z"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "paired_cue",
+   "row": 29,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "avoid",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": true,
+      "route_id": "memory-family-v3-b01c786c097a83a241344253-change-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-b01c786c097a83a241344253-change-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-b01c786c097a83a241344253-change-route-z"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-b01c786c097a83a241344253-change-route-a"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-b01c786c097a83a241344253-no-event-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-b01c786c097a83a241344253-no-event-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-b01c786c097a83a241344253-no-event-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-b01c786c097a83a241344253-no-event-route-a"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-b01c786c097a83a241344253-null-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-b01c786c097a83a241344253-null-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-b01c786c097a83a241344253-null-route-z"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-b01c786c097a83a241344253-null-route-a"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "local_cue",
+   "row": 30,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "avoid",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": true,
+      "route_id": "memory-family-v3-792f4a94592118a59ca21b36-change-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-792f4a94592118a59ca21b36-change-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-792f4a94592118a59ca21b36-change-route-z"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-792f4a94592118a59ca21b36-change-route-a"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-792f4a94592118a59ca21b36-no-event-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-792f4a94592118a59ca21b36-no-event-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-792f4a94592118a59ca21b36-no-event-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-792f4a94592118a59ca21b36-no-event-route-a"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-792f4a94592118a59ca21b36-null-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-792f4a94592118a59ca21b36-null-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-792f4a94592118a59ca21b36-null-route-z"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-792f4a94592118a59ca21b36-null-route-a"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "paired_cue",
+   "row": 31,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "avoid",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": true,
+      "route_id": "memory-family-v3-f288603e9d4fb4ccfa4398fb-change-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-f288603e9d4fb4ccfa4398fb-change-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-f288603e9d4fb4ccfa4398fb-change-route-z"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-f288603e9d4fb4ccfa4398fb-change-route-a"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-f288603e9d4fb4ccfa4398fb-no-event-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-f288603e9d4fb4ccfa4398fb-no-event-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-f288603e9d4fb4ccfa4398fb-no-event-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-f288603e9d4fb4ccfa4398fb-no-event-route-a"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-f288603e9d4fb4ccfa4398fb-null-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-f288603e9d4fb4ccfa4398fb-null-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-f288603e9d4fb4ccfa4398fb-null-route-z"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-f288603e9d4fb4ccfa4398fb-null-route-a"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "local_cue",
+   "row": 32,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "avoid",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": true,
+      "route_id": "memory-family-v3-82e4bce736d00117fb0e3226-change-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-82e4bce736d00117fb0e3226-change-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-82e4bce736d00117fb0e3226-change-route-z"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-82e4bce736d00117fb0e3226-change-route-a"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-82e4bce736d00117fb0e3226-no-event-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-82e4bce736d00117fb0e3226-no-event-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-82e4bce736d00117fb0e3226-no-event-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-82e4bce736d00117fb0e3226-no-event-route-a"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-82e4bce736d00117fb0e3226-null-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-82e4bce736d00117fb0e3226-null-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-82e4bce736d00117fb0e3226-null-route-z"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-82e4bce736d00117fb0e3226-null-route-a"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "paired_cue",
+   "row": 33,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "same",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-ee93c6a86bb867eb493ebb8b-change-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-ee93c6a86bb867eb493ebb8b-change-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-ee93c6a86bb867eb493ebb8b-change-route-a"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-ee93c6a86bb867eb493ebb8b-change-route-z"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-ee93c6a86bb867eb493ebb8b-no-event-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-ee93c6a86bb867eb493ebb8b-no-event-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-ee93c6a86bb867eb493ebb8b-no-event-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-ee93c6a86bb867eb493ebb8b-no-event-route-a"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-ee93c6a86bb867eb493ebb8b-null-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-ee93c6a86bb867eb493ebb8b-null-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-ee93c6a86bb867eb493ebb8b-null-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-ee93c6a86bb867eb493ebb8b-null-route-z"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "local_cue",
+   "row": 34,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "same",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-35b37fc678259f9ea4769923-change-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-35b37fc678259f9ea4769923-change-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-35b37fc678259f9ea4769923-change-route-a"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-35b37fc678259f9ea4769923-change-route-z"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-35b37fc678259f9ea4769923-no-event-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-35b37fc678259f9ea4769923-no-event-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-35b37fc678259f9ea4769923-no-event-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-35b37fc678259f9ea4769923-no-event-route-a"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-35b37fc678259f9ea4769923-null-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-35b37fc678259f9ea4769923-null-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-35b37fc678259f9ea4769923-null-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-35b37fc678259f9ea4769923-null-route-z"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "paired_cue",
+   "row": 35,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "avoid",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": true,
+      "route_id": "memory-family-v3-583eb7926a3795cdc8cd40bf-change-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-583eb7926a3795cdc8cd40bf-change-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-583eb7926a3795cdc8cd40bf-change-route-z"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-583eb7926a3795cdc8cd40bf-change-route-a"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-583eb7926a3795cdc8cd40bf-no-event-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-583eb7926a3795cdc8cd40bf-no-event-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-583eb7926a3795cdc8cd40bf-no-event-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-583eb7926a3795cdc8cd40bf-no-event-route-a"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-583eb7926a3795cdc8cd40bf-null-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-583eb7926a3795cdc8cd40bf-null-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-583eb7926a3795cdc8cd40bf-null-route-z"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-583eb7926a3795cdc8cd40bf-null-route-a"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "local_cue",
+   "row": 36,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "avoid",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": true,
+      "route_id": "memory-family-v3-a485fdb437558b34f0e94bf5-change-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-a485fdb437558b34f0e94bf5-change-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-a485fdb437558b34f0e94bf5-change-route-z"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-a485fdb437558b34f0e94bf5-change-route-a"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-a485fdb437558b34f0e94bf5-no-event-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-a485fdb437558b34f0e94bf5-no-event-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-a485fdb437558b34f0e94bf5-no-event-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-a485fdb437558b34f0e94bf5-no-event-route-a"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-a485fdb437558b34f0e94bf5-null-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-a485fdb437558b34f0e94bf5-null-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-a485fdb437558b34f0e94bf5-null-route-z"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-a485fdb437558b34f0e94bf5-null-route-a"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "paired_cue",
+   "row": 37,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "same",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-8b46eb2dd9e746a7e30a725a-change-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-8b46eb2dd9e746a7e30a725a-change-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-8b46eb2dd9e746a7e30a725a-change-route-a"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-8b46eb2dd9e746a7e30a725a-change-route-z"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-8b46eb2dd9e746a7e30a725a-no-event-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-8b46eb2dd9e746a7e30a725a-no-event-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-8b46eb2dd9e746a7e30a725a-no-event-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-8b46eb2dd9e746a7e30a725a-no-event-route-a"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-8b46eb2dd9e746a7e30a725a-null-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-8b46eb2dd9e746a7e30a725a-null-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-8b46eb2dd9e746a7e30a725a-null-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-8b46eb2dd9e746a7e30a725a-null-route-z"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "local_cue",
+   "row": 38,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "same",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-caacf3353781e10edb2812c8-change-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-caacf3353781e10edb2812c8-change-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-caacf3353781e10edb2812c8-change-route-a"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-caacf3353781e10edb2812c8-change-route-z"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-caacf3353781e10edb2812c8-no-event-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-caacf3353781e10edb2812c8-no-event-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-caacf3353781e10edb2812c8-no-event-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-caacf3353781e10edb2812c8-no-event-route-a"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-caacf3353781e10edb2812c8-null-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-caacf3353781e10edb2812c8-null-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-caacf3353781e10edb2812c8-null-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-caacf3353781e10edb2812c8-null-route-z"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "paired_cue",
+   "row": 39,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "same",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-39f193992d089ad9c134092d-change-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-39f193992d089ad9c134092d-change-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-39f193992d089ad9c134092d-change-route-a"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-39f193992d089ad9c134092d-change-route-z"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-39f193992d089ad9c134092d-no-event-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-39f193992d089ad9c134092d-no-event-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-39f193992d089ad9c134092d-no-event-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-39f193992d089ad9c134092d-no-event-route-a"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-39f193992d089ad9c134092d-null-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-39f193992d089ad9c134092d-null-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-39f193992d089ad9c134092d-null-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-39f193992d089ad9c134092d-null-route-z"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "local_cue",
+   "row": 40,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "same",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-b18043b55d0cb53e2f237056-change-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-b18043b55d0cb53e2f237056-change-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-b18043b55d0cb53e2f237056-change-route-a"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-b18043b55d0cb53e2f237056-change-route-z"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-b18043b55d0cb53e2f237056-no-event-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-b18043b55d0cb53e2f237056-no-event-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-b18043b55d0cb53e2f237056-no-event-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-b18043b55d0cb53e2f237056-no-event-route-a"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-b18043b55d0cb53e2f237056-null-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-b18043b55d0cb53e2f237056-null-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-b18043b55d0cb53e2f237056-null-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-b18043b55d0cb53e2f237056-null-route-z"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "paired_cue",
+   "row": 41,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "avoid",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": true,
+      "route_id": "memory-family-v3-0f5b7f3d3094e700e78f12b9-change-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-0f5b7f3d3094e700e78f12b9-change-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-0f5b7f3d3094e700e78f12b9-change-route-z"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-0f5b7f3d3094e700e78f12b9-change-route-a"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-0f5b7f3d3094e700e78f12b9-no-event-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-0f5b7f3d3094e700e78f12b9-no-event-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-0f5b7f3d3094e700e78f12b9-no-event-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-0f5b7f3d3094e700e78f12b9-no-event-route-a"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-0f5b7f3d3094e700e78f12b9-null-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-0f5b7f3d3094e700e78f12b9-null-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-0f5b7f3d3094e700e78f12b9-null-route-z"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-0f5b7f3d3094e700e78f12b9-null-route-a"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "local_cue",
+   "row": 42,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "avoid",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": true,
+      "route_id": "memory-family-v3-82d49fd4afa5b4d842f6df77-change-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-82d49fd4afa5b4d842f6df77-change-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-82d49fd4afa5b4d842f6df77-change-route-z"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-82d49fd4afa5b4d842f6df77-change-route-a"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-82d49fd4afa5b4d842f6df77-no-event-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-82d49fd4afa5b4d842f6df77-no-event-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-82d49fd4afa5b4d842f6df77-no-event-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-82d49fd4afa5b4d842f6df77-no-event-route-a"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-82d49fd4afa5b4d842f6df77-null-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-82d49fd4afa5b4d842f6df77-null-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-82d49fd4afa5b4d842f6df77-null-route-z"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-82d49fd4afa5b4d842f6df77-null-route-a"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "paired_cue",
+   "row": 43,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "same",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-073c712886b34ccdbb341651-change-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-073c712886b34ccdbb341651-change-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-073c712886b34ccdbb341651-change-route-a"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-073c712886b34ccdbb341651-change-route-z"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-073c712886b34ccdbb341651-no-event-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-073c712886b34ccdbb341651-no-event-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-073c712886b34ccdbb341651-no-event-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-073c712886b34ccdbb341651-no-event-route-a"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-073c712886b34ccdbb341651-null-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-073c712886b34ccdbb341651-null-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-073c712886b34ccdbb341651-null-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-073c712886b34ccdbb341651-null-route-z"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "local_cue",
+   "row": 44,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "same",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-2c59aabdd6bbbcddeaaad894-change-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-2c59aabdd6bbbcddeaaad894-change-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-2c59aabdd6bbbcddeaaad894-change-route-a"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-2c59aabdd6bbbcddeaaad894-change-route-z"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-2c59aabdd6bbbcddeaaad894-no-event-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-2c59aabdd6bbbcddeaaad894-no-event-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-2c59aabdd6bbbcddeaaad894-no-event-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-2c59aabdd6bbbcddeaaad894-no-event-route-a"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-2c59aabdd6bbbcddeaaad894-null-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-2c59aabdd6bbbcddeaaad894-null-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-2c59aabdd6bbbcddeaaad894-null-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-2c59aabdd6bbbcddeaaad894-null-route-z"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "paired_cue",
+   "row": 45,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "avoid",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": true,
+      "route_id": "memory-family-v3-b88b6c43d37e66b8122fed36-change-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-b88b6c43d37e66b8122fed36-change-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-b88b6c43d37e66b8122fed36-change-route-z"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-b88b6c43d37e66b8122fed36-change-route-a"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-b88b6c43d37e66b8122fed36-no-event-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-b88b6c43d37e66b8122fed36-no-event-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-b88b6c43d37e66b8122fed36-no-event-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-b88b6c43d37e66b8122fed36-no-event-route-a"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-b88b6c43d37e66b8122fed36-null-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-b88b6c43d37e66b8122fed36-null-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-b88b6c43d37e66b8122fed36-null-route-z"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-b88b6c43d37e66b8122fed36-null-route-a"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "local_cue",
+   "row": 46,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  },
+  {
+   "change_pattern": "avoid",
+   "commitments": {
+    "change": {
+     "no-U": {
+      "closure": true,
+      "route_id": "memory-family-v3-1d5982e1c8afc13d416a78cf-change-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-1d5982e1c8afc13d416a78cf-change-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-1d5982e1c8afc13d416a78cf-change-route-z"
+     },
+     "swapped": {
+      "closure": true,
+      "route_id": "memory-family-v3-1d5982e1c8afc13d416a78cf-change-route-a"
+     }
+    },
+    "no-event": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-1d5982e1c8afc13d416a78cf-no-event-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-1d5982e1c8afc13d416a78cf-no-event-route-a"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-1d5982e1c8afc13d416a78cf-no-event-route-a"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-1d5982e1c8afc13d416a78cf-no-event-route-a"
+     }
+    },
+    "null": {
+     "no-U": {
+      "closure": false,
+      "route_id": "memory-family-v3-1d5982e1c8afc13d416a78cf-null-route-a"
+     },
+     "own": {
+      "closure": false,
+      "route_id": "memory-family-v3-1d5982e1c8afc13d416a78cf-null-route-z"
+     },
+     "sham": {
+      "closure": false,
+      "route_id": "memory-family-v3-1d5982e1c8afc13d416a78cf-null-route-z"
+     },
+     "swapped": {
+      "closure": false,
+      "route_id": "memory-family-v3-1d5982e1c8afc13d416a78cf-null-route-a"
+     }
+    }
+   },
+   "no_event_all_equal": true,
+   "own_equals_sham": true,
+   "regime": "paired_cue",
+   "row": 47,
+   "specific": {
+    "change": true,
+    "no-event": false,
+    "null": true
+   }
+  }
+ ],
+ "schema": "memory-commitment-probe-v1",
+ "summary": {
+  "local_cue/avoid/specific-change=True": 12,
+  "local_cue/same/specific-change=True": 12,
+  "paired_cue/avoid/specific-change=True": 12,
+  "paired_cue/same/specific-change=True": 12
+ }
+}

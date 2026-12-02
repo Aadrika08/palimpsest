@@ -1,6 +1,6 @@
 # Research run, December 2026: findings
 
-Written 2026-12-02. The run covers stages v5–v10 (navigation) and memory M0, M1-smoke and M1.
+Written 2026-12-02. The run covers stages v5–v10 (navigation) and memory M0, M1-smoke, M1, M2 and M3 (M2 and M3 added the same day).
 
 **Governance.** Stage decisions up to v5-S1 were the owner's. From 2026-12-01 they were Claude's, under the owner's
 delegation ("decide yourself for go and no-go this point onwards"). Every stage had:
@@ -94,9 +94,8 @@ rows were reused for every look.
 - Correction: an earlier version of this screen divided by the visible count instead of the tested count. It reported
   0.865–0.880 and called that a fraction.
 - A different row cannot avoid this. The v3 contrasts cannot measure memory until the hand-off is fixed.
-- A fix needs a reviewed, non-privileged reacquisition rule in the shared runtime (`memory_decision.py:497`). For
-  example, a bounded search turn when the next waypoint is not yet visible, applied equally to all conditions. This is
-  a v-next protocol decision and was not attempted here.
+- The fix is a reviewed, non-privileged reacquisition rule, applied equally to all conditions. memory-M2 below
+  tests it.
 
 **Cost (first measured memory CPU).**
 
@@ -106,6 +105,51 @@ rows were reused for every look.
 - Fixed per-owner overhead alone takes about 83% of the lane. Warm or reused owners would be needed before v3 is
   affordable.
 
+**M2: with the hand-off fixed, the same family measures a memory contrast (566.1 CPU-s; audited; `docs/reports/memory-m2/`).**
+
+- **Runtime variant.** `v2-reacquire-v1` leaves the frozen runtime byte-identical. When the target is not visible,
+  the variant emits a hard turn on the side of the last emitted bearing.
+  - That rule was chosen with knowledge of the M1 failure pose, and this is disclosed.
+  - The analysis script was written before the run.
+- **Control C1 passed.** Every owner that never reached the edited branch reproduced M1 bit for bit, with zero
+  searches. G-sham also passed.
+- **Reading R-b.** All twelve conditions reached the goal. The searches were one right turn each, 8 and 11 ticks.
+
+  | Kind | own − no-U (= own − swapped) |
+  | --- | ---: |
+  | change | **−315 ticks** |
+  | null | **+16 ticks** |
+  | no-event | 0 |
+
+- **change:** own memory skipped the closed route-z. no-U and swapped committed to it, found it blocked, retreated
+  and replanned.
+- **null:** the +16 sits in route-a's exit-to-goal hand-off, with up to about 11 ticks of search. It is not a longer
+  route.
+- **Scope:** one family, n = 1 per cell, no inferential test, no generality across rows. This replaces M1's +354
+  artefact.
+
+**M3: replication on three fresh rows, with the M2 runtime unchanged (1,669 CPU-s; audited; `docs/reports/memory-m3/`).**
+
+- **Probe.** A zero-CPU symbolic first-commitment probe of all 48 rows sorts them into 24 "avoid" rows and 24 "same"
+  rows, split evenly by regime.
+- **Rows.** A committed seeded stratified draw chose rows 9 (paired_cue, avoid), 42 (local_cue, avoid) and 17
+  (paired_cue, same). Predictions were fixed before any run.
+- **Result.** All three rows are complete. The probe matched every native first commitment, and the controls passed.
+
+  | Row | change: own − no-U | change: own − swapped |
+  | --- | ---: | ---: |
+  | 9 | −170 | −170 |
+  | 42 | −301 | −301 |
+  | 17 | **0** | **−317** |
+
+  **5 of 5 signed predictions met**, plus the row-17 determinism check.
+- **Row 17 shows specificity.** Own memory equals no memory, and the wrong memory pays the closure detour.
+- **Caveats:**
+  - These are three independent closure-avoidance trajectories, not five. no-U equals swapped in rows 9 and 42.
+  - The side rule went the long way in 2 of 4 search episodes (all in row 9). That cost about 110 ticks, and the
+    hand-off, not memory, set row 9's null +115.
+  - n = 1 per cell; no pooled test.
+
 ## Budget
 
 Totals from the ledger, plus the earlier report-based charges:
@@ -113,20 +157,22 @@ Totals from the ledger, plus the earlier report-based charges:
 | Lane | Used | Cap |
 | --- | ---: | ---: |
 | navigation | 3,076.9 | 14,400 |
-| memory | 721.5 | 43,200 |
+| memory | 2,956.6 | 43,200 |
 | puck | 173.2 | 18,000 |
 | audit (report-based) | 1,222.5 | 3,600 |
 | final (report-based) | 3,450.8 | 7,200 |
 
-Total: about 8,645 CPU-s, or 2.4 of 24 CPU-hours.
+Total: about 10,880 CPU-s, or 3.0 of 24 CPU-hours.
 
 ## What remains open
 
 - **Navigation:** a fix for advice-induced collapse that does not depend on the initialisation, for example a
   different readout, unfrozen recurrence, or a student that can observe the teacher's recovery phase. Each would be a
   new protocol. Closed-loop testing of any G1-passing model.
-- **Memory:** a reviewed hand-off reacquisition rule, followed by a reduction in per-owner overhead. Only then the
-  registered v3 blocks.
+- **Memory:**
+  - The M2/M3 result covers four families. Before the registered v3 blocks, two things are needed:
+    - a better non-privileged hand-off rule, since the current one takes the long way about half the time;
+    - lower per-owner overhead, since the v3 block is about 51k CPU-s against the 43.2k lane.
 - **Puck v4:** stopped after scene-ID admission (173 CPU-s charged); no training. It uses the same analytic teacher, so the navigation findings likely apply.
 - **Owner and co-author gates:** the paper submission (due 2026-12-10), the Apache-2.0 attestations, the six-artwork
   review, second-machine reproduction and a public archive.
