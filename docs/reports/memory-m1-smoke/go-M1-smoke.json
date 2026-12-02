@@ -1,0 +1,15 @@
+{
+ "decision": "GO",
+ "lane": "memory",
+ "stage": "memory-M1-smoke",
+ "protocol_sha256": "1c76a58c1eb877742201138ea297c0ed508c14a769e1d5a4c138a413566aa2dc",
+ "manifest_sha256": "1d20b3b29dce80c2f3cdd6a9b48d795776b07216bf5395bb1a1f3ba6696482e5",
+ "current_tree_head": "b30627955ae916af015cc86af261f251d8248bba",
+ "cpu_quota_k": 1,
+ "scientific_attempt": false,
+ "purpose": "infrastructure smoke before memory-M1 (row 12; 1 change acquisition + 1 no-U condition); not a feasibility result",
+ "granted_by": "Claude (AI) under owner delegation of 2026-12-01",
+ "owner_delegation_words": "decide yourself for go and no-go this point onwards",
+ "basis": "independent M1 review (APPROVE WITH CHANGES; smoke recommended) and smoke delta review (APPROVE WITH CHANGES at 8de7724); all changes applied at b306279; pins verified",
+ "granted_at": "2026-12-02"
+}
