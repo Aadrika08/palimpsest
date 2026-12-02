@@ -6,7 +6,7 @@ docs/plans/memory-m3-replication-protocol.md in this order:
 0. Binding: the report's family row, code protocol and stage must equal the expected ones; the probe file sha256
    must equal PROBE_SHA256 (checked in main). Rows are exactly EXPECTED_ROWS; a row without a report is 'not run'.
 1. Infrastructure: a stage stop, unattempted owners or a non-complete stage reads
-   'incomplete: infrastructure stop' (a search-caused bypass is pre-registered as incomplete).
+   'incomplete: stopped/unattempted' (a search-caused bypass is pre-registered as incomplete).
 2. Probe/native agreement: each change-kind condition's first native route commitment must equal the probe's;
    otherwise 'probe/native mismatch: not interpreted'.
 3. Controls: G-sham (own and sham identical in every kind) and no-event identity (own, no-U, swapped, sham).
@@ -75,6 +75,8 @@ def analyze_row(row, report, probe_row, *, protocol_sha256=EXPECTED_PROTOCOL_SHA
     commits = {c: ((cells.get(('change', c)) or {}).get('route_commits') or [{}])[0].get('route_id') for c in CONDITIONS}
     probe_commits = {c: probe_row['commitments']['change'][c]['route_id'] for c in CONDITIONS}
     agreement = {c: commits[c] == probe_commits[c] for c in CONDITIONS if commits[c] is not None}
+    precommit_failure = any(commits[c] is None and (cells.get(('change', c)) or {}).get('status') == 'scored'
+                            and cells[('change', c)].get('goal') is not True for c in CONDITIONS)
     controls = {'g_sham': {k: same(cells.get((k, 'own')), cells.get((k, 'sham'))) for k in KINDS},
                 'no_event_identical': all(same(cells.get(('no-event', 'own')), cells.get(('no-event', c)))
                                           for c in CONDITIONS[1:])}
@@ -89,7 +91,9 @@ def analyze_row(row, report, probe_row, *, protocol_sha256=EXPECTED_PROTOCOL_SHA
                                          and (cells.get((kind, other)) or {}).get('status') == 'scored' else None)
                            for other in ('no-U', 'swapped')}
     if infrastructure:
-        reading = 'incomplete: infrastructure stop'
+        reading = 'incomplete: stopped/unattempted'
+    elif precommit_failure:
+        reading = 'incomplete: descriptive only'
     elif not all(agreement.values()) or len(agreement) != len(CONDITIONS):
         reading = 'probe/native mismatch: not interpreted'
     elif not controls['passed']:

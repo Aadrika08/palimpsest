@@ -88,7 +88,7 @@ The first matching line wins:
 
 | Reading | Condition |
 | --- | --- |
-| incomplete: infrastructure stop | stage stop, unattempted owners, or a stage status other than complete. This includes a search-caused separator bypass. |
+| incomplete: stopped/unattempted | stage stop, unattempted owners, or a stage status other than complete. This includes a search-caused separator bypass. |
 | probe/native mismatch: not interpreted | a change-kind condition's first native route commitment differs from the probe's |
 | controls-failed: not interpreted | G-sham or no-event identity fails |
 | incomplete: descriptive only | any of the 12 conditions failed to reach the goal (including "reacquire insufficient on this row") |

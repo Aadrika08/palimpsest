@@ -51,7 +51,7 @@ class AnalyzeM3Tests(unittest.TestCase):
         for row in report['owners']:
             if row['condition'] == 'sham':
                 row.update(status='unattempted', trace_digest=None)
-        self.assertEqual(row4(report)['rows'][0]['reading'], 'incomplete: infrastructure stop')
+        self.assertEqual(row4(report)['rows'][0]['reading'], 'incomplete: stopped/unattempted')
 
     def test_probe_native_mismatch_blocks_checks(self):
         report = copy.deepcopy(M2)
