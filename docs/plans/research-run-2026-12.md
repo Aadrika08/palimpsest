@@ -43,22 +43,27 @@ The paper is merged and belongs to the owner. Do not touch it.
    - The v8 branch `study/navigation-v8` is cut from `study/navigation-v7`. Rebase onto main after both merge.
 
 ## Current state (update after every step)
-- **Navigation results (v8, v9, v10):** done and audited. They are on `study/navigation-v10` with PR pending.
-  - The key result is v10: collapse is set by the initialisation seed.
-  - Advice-augmented training collapses 12 of 13 seeds (10 of 10 hypothesis-free); the old corpus collapses 0 of 13.
-  - Every interval pair is disjoint.
+- **Navigation v5–v10 are done and merged** (PR #202, main `67500f0`).
+  - Key finding (v10): the collapse is set by the initialisation seed. 12 of 13 advice-augmented seeds collapse;
+    0 of 13 on the old corpus.
   - Navigation lane: 3,076.891 of 14,400.
-- **Memory:** worktree `.worktrees/memory-feasibility`, branch `study/memory-feasibility` from origin/main.
-  - The historical E/U bundles were lost.
-  - memory-M0 regenerates them with the unchanged producer `scripts/acquire_memory_history.py`. Manifest written at
-    `f7a3bc3`; review running.
-  - After M0, decide on M1, the one-family feasibility run. Skip M1 if both fitted U are empty.
+- **Canonical branch for this state file is now `study/memory-feasibility`.**
+- **Memory** (worktree `.worktrees/memory-feasibility`, branch `study/memory-feasibility`, PR #203):
+  - **M0:** E/U bundles regenerated; U byte-identical to the lost 2026-10-02 bundles (65 CPU-s, audited).
+  - **M1-smoke:** row 12, 97.8 CPU-s; audits pass on real v3 recordings; cgroup CPU measured.
+  - **M1:** row 4, 15 owners, 558.8 CPU-s, audited. The raw contrast (+354 ticks, -2/3 goal) is an exit-to-goal
+    FOV hand-off artefact (`CueUnavailable`, `memory_decision.py:497`), not a memory cost.
+  - **Hazard screen (pure, all 48 v3 rows):** 0.464-0.468 of legitimate exit arrival poses have the goal unavailable, all field-of-view misses (the first screen version reported unsafe:visible odds 0.865-0.880 as a fraction; corrected).
+    Structural; no row avoids it. Decision: no runtime patch in this run; a reviewed reacquisition rule is a v-next
+    protocol item.
+  - Cost: v3 dev block about 51k CPU-s (1.19x the 43.2k lane); fixed per-owner overhead about 83%.
+  - Memory lane: 721.522 of 43,200.
+- **Findings report written:** `docs/reports/research-run-2026-12-findings.md` (commit `a663f60`).
 - **Next action:**
-  1. Push `study/navigation-v10` and open the PR.
-  2. Apply the M0 review, then GO and run.
-  3. Audit M0.
-  4. Decide M1.
-  5. Write the follow-up report draft for v5 to v10 (`docs/reports/navigation-collapse-2026-12.md`).
+  1. PR #203 merges on green exact head (background watcher).
+  2. Run one independent read-only AI check of the findings report against the RESULT files; fix any mismatch.
+  3. Then decide whether any further stage is worth its cost before 2026-12-11 (candidates: memory reacquire
+     protocol design only, no run; or stop and leave the run closed).
 
 ## Time boxes (IST)
 - v8-S1 started by 2026-12-04 23:59, otherwise skip v8 (done).
