@@ -48,23 +48,22 @@ The paper is merged and belongs to the owner. Do not touch it.
     0 of 13 on the old corpus.
   - Navigation lane: 3,076.891 of 14,400.
 - **Canonical branch for this state file is now `study/memory-feasibility`.**
-- **Memory** (worktree `.worktrees/memory-feasibility`, branch `study/memory-feasibility`, pushed later):
-  - **memory-M0:** the lost E/U bundles were regenerated. 65 CPU-s; audit confirmed. The U payloads are
-    byte-identical to the lost 2026-10-02 bundles.
-  - **memory-M1-smoke:** row 12, 97.8 CPU-s. Audits pass on real v3 recordings, cgroup CPU is measured, and the caps
-    are unchanged.
-  - **memory-M1** (row 4, 15 owners, 558.8 CPU-s): complete.
-    - Own and sham fail the change and null kinds: a natural end at about 145 ticks, scored 900.
-    - no-U and swapped reach the goal.
-    - Own − no-U = +354 ticks, with goal difference −2/3. Own memory hurts in this family.
-    - Measured memory CPU: about 48 CPU-s per acquisition and 27–47 CPU-s per condition.
-  - The audit, including the failure mechanism and the cost extrapolation, is running.
+- **Memory** (worktree `.worktrees/memory-feasibility`, branch `study/memory-feasibility`, PR #203):
+  - **M0:** E/U bundles regenerated; U byte-identical to the lost 2026-10-02 bundles (65 CPU-s, audited).
+  - **M1-smoke:** row 12, 97.8 CPU-s; audits pass on real v3 recordings; cgroup CPU measured.
+  - **M1:** row 4, 15 owners, 558.8 CPU-s, audited. The raw contrast (+354 ticks, -2/3 goal) is an exit-to-goal
+    FOV hand-off artefact (`CueUnavailable`, `memory_decision.py:497`), not a memory cost.
+  - **Hazard screen (pure, all 48 v3 rows):** 0.865-0.880 of visible exit arrivals have the goal unavailable.
+    Structural; no row avoids it. Decision: no runtime patch in this run; a reviewed reacquisition rule is a v-next
+    protocol item.
+  - Cost: v3 dev block about 51k CPU-s (1.19x the 43.2k lane); fixed per-owner overhead about 83%.
   - Memory lane: 721.522 of 43,200.
+- **Findings report written:** `docs/reports/research-run-2026-12-findings.md` (commit `a663f60`).
 - **Next action:**
-  1. Write the M1 RESULT after the audit.
-  2. Push `study/memory-feasibility` and open a PR.
-  3. Write the follow-up report (`docs/reports/research-run-2026-12-findings.md`) covering the navigation collapse
-     and the memory feasibility results.
+  1. PR #203 merges on green exact head (background watcher).
+  2. Run one independent read-only AI check of the findings report against the RESULT files; fix any mismatch.
+  3. Then decide whether any further stage is worth its cost before 2026-12-11 (candidates: memory reacquire
+     protocol design only, no run; or stop and leave the run closed).
 
 ## Time boxes (IST)
 - v8-S1 started by 2026-12-04 23:59, otherwise skip v8 (done).
