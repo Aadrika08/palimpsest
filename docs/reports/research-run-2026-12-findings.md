@@ -87,8 +87,12 @@ rows were reused for every look.
 
 - A post-hoc pure screen (`scripts/screen_memory_exit_goal_hazard.py`), with no RESULT or audit. The per-row figure is
   the worst case over kinds and sides.
-- In every row, 86.5–88.0% of legitimate visible exit arrivals have the goal unavailable at the hand-off; row 4 is
-  87.7%.
+- In every row, 46.4–46.8% of legitimate exit arrival poses have the goal unavailable at the hand-off; row 4 is
+  46.7%.
+- Every unavailable case is a field-of-view miss: the goal is in range with line of sight. A fixed-direction in-place
+  turn of at most 180° would recover all of them, or at most 90° turning the shorter way.
+- Correction: an earlier version of this screen divided by the visible count instead of the tested count. It reported
+  0.865–0.880 and called that a fraction.
 - A different row cannot avoid this. The v3 contrasts cannot measure memory until the hand-off is fixed.
 - A fix needs a reviewed, non-privileged reacquisition rule in the shared runtime (`memory_decision.py:497`). For
   example, a bounded search turn when the next waypoint is not yet visible, applied equally to all conditions. This is

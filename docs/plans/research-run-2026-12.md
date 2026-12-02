@@ -53,7 +53,7 @@ The paper is merged and belongs to the owner. Do not touch it.
   - **M1-smoke:** row 12, 97.8 CPU-s; audits pass on real v3 recordings; cgroup CPU measured.
   - **M1:** row 4, 15 owners, 558.8 CPU-s, audited. The raw contrast (+354 ticks, -2/3 goal) is an exit-to-goal
     FOV hand-off artefact (`CueUnavailable`, `memory_decision.py:497`), not a memory cost.
-  - **Hazard screen (pure, all 48 v3 rows):** 0.865-0.880 of visible exit arrivals have the goal unavailable.
+  - **Hazard screen (pure, all 48 v3 rows):** 0.464-0.468 of legitimate exit arrival poses have the goal unavailable, all field-of-view misses (the first screen version reported unsafe:visible odds 0.865-0.880 as a fraction; corrected).
     Structural; no row avoids it. Decision: no runtime patch in this run; a reviewed reacquisition rule is a v-next
     protocol item.
   - Cost: v3 dev block about 51k CPU-s (1.19x the 43.2k lane); fixed per-owner overhead about 83%.
