@@ -73,9 +73,13 @@ def screen(family_dir):
         owners.append({'kind': row['kind'], 'condition': row['condition'], 'run_id': row['run_id'],
                        'episodes': episodes_for_owner(family_dir/'runs'/row['run_id'])})
     episodes = [e for o in owners for e in o['episodes']]
+    # Distinct episodes exclude sham, whose trace equals own's (gate G-sham).
+    distinct = [e for o in owners if o['condition'] != 'sham' for e in o['episodes']]
     return {'schema': 'memory-search-sides-v1', 'native_work': False, 'row': report['family']['row'],
             'block': report['family'].get('block'), 'owners': owners, 'episodes': len(episodes),
-            'long_way': sum(e['long_way'] for e in episodes), 'search_ticks': sum(e['ticks'] for e in episodes)}
+            'long_way': sum(e['long_way'] for e in episodes), 'search_ticks': sum(e['ticks'] for e in episodes),
+            'distinct_episodes': len(distinct), 'distinct_long_way': sum(e['long_way'] for e in distinct),
+            'distinct_search_ticks': sum(e['ticks'] for e in distinct)}
 
 
 if __name__ == '__main__':

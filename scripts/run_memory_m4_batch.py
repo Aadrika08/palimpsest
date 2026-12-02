@@ -3,14 +3,18 @@
 Before each row: the tree is clean at the decision's head, every MANIFEST pin matches, the previous launched row's
 receipt is complete/drained/rc 0/no survivors with exactly one charged ledger row, and this row has no evidence
 directory and no ledger row. Then it writes the row's GO record from computed hashes and runs the row once.
-Any refusal or a bad receipt writes HALT and exits; natural row outcomes never stop the batch. A row whose
-directory already exists is never relaunched (resume after review skips it).
+Any refusal, a bad receipt, low disk or an unexpected exception writes HALT and exits; natural row outcomes never
+stop the batch (but a driver infrastructure stop returns rc 1 and halts). A row whose directory already exists is
+never relaunched; on resume each such row must have a good receipt or be listed in the decision's
+reviewed_halted_rows. The would-be GO is validated with run_research_stage.load_go before any directory is made.
 
     python scripts/run_memory_m4_batch.py --decision EVIDENCE/memory-m4-batch/go-decision.json [--dry-run]
 
 The decision lives outside the repository (it records the tree head).
 """
 import argparse
+import fcntl
+import shutil
 import hashlib
 import json
 import re
@@ -55,7 +59,35 @@ def halt(reason, **detail):
 
 
 def ledger_rows(stage):
-    return [json.loads(line) for line in LEDGER.open() if json.loads(line).get('stage') == stage]
+    if not LEDGER.exists():
+        return []
+    rows = [json.loads(line) for line in LEDGER.read_text().splitlines() if line.strip()]
+    return [r for r in rows if r.get('stage') == stage]
+
+
+MIN_FREE_BYTES = int(11.5*2**30)  # driver start floor 10 GiB + one row's ~1.2 GiB raw evidence
+CODE_PROTOCOL_SHA256 = 'e0e73aa5756dfb0a11f54fd856fd0fa1f33ecc779aebb0fe791bd8dc65420b36'
+
+
+def row_go(decision, decision_path, row):
+    go = {k: v for k, v in decision.items() if k not in ('note', 'reviewed_halted_rows')}
+    go.update(stage='memory-M4-r%d' % row, row=row,
+              batch_decision_sha256=hashlib.sha256(decision_path.read_bytes()).hexdigest())
+    return go
+
+
+def validate_go(go, row):
+    sys.path.insert(0, str(W/'scripts'))
+    import run_research_stage
+    tmp = BATCH/('.go-check-r%d.json' % row)
+    tmp.write_text(json.dumps(go))
+    try:
+        run_research_stage.load_go(str(tmp), 'memory', 'memory-M4-r%d' % row)
+    finally:
+        tmp.unlink()
+    if (go.get('lane'), go.get('code_protocol_sha256'), go.get('cpu_quota_k'), go.get('row')) != \
+            ('memory', CODE_PROTOCOL_SHA256, 1, row):
+        raise ValueError('GO record fields do not bind memory/M4 code protocol/k=1/row')
 
 
 def preflight(decision):
@@ -95,7 +127,7 @@ def command(row):
             '--output', str(E/'family'), '--phase-root', str(E)]
 
 
-def main(argv=None):
+def run(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('--decision', required=True)
     parser.add_argument('--dry-run', action='store_true')
@@ -106,28 +138,27 @@ def main(argv=None):
         raise SystemExit('Not a memory-M4 GO decision')
     if (BATCH/'HALT').exists():
         raise SystemExit('HALT present; review and remove it before resuming')
+    reviewed = set(decision.get('reviewed_halted_rows', []))
     preflight(decision)
-    previous = None
     for row in census_order()[:SAMPLE_SIZE]:
         E = EB/('memory-m4-r%d' % row)
-        if E.exists():  # launched before (complete or halted); never relaunched
-            previous = row
+        if E.exists():  # launched before; never relaunched. A bad one must be listed as reviewed to continue.
+            ok, detail = receipt_ok(row)
+            if not ok and row not in reviewed:
+                halt('earlier row not complete and not reviewed', row=row, detail=detail)
             continue
-        if previous is not None:
-            ok, detail = receipt_ok(previous)
-            if not ok:
-                halt('previous receipt not complete', row=previous, detail=detail)
         if ledger_rows('memory-M4-r%d' % row):
             halt('ledger already has this stage', row=row)
         preflight(decision)
+        go = row_go(decision, decision_path, row)
+        validate_go(go, row)
+        if shutil.disk_usage(EB).free < MIN_FREE_BYTES:
+            halt('free disk below the row floor', row=row, free=shutil.disk_usage(EB).free)
         if args.dry_run:
             log(event='dry-run', row=row, command=command(row))
-            print(json.dumps({'row': row, 'command': command(row)}))
+            print(json.dumps({'row': row, 'command': command(row), 'go': go}))
             return 0
         E.mkdir()
-        go = {k: v for k, v in decision.items() if k != 'note'}
-        go.update(stage='memory-M4-r%d' % row, row=row,
-                  batch_decision_sha256=hashlib.sha256(decision_path.read_bytes()).hexdigest())
         (E/('go-M4-r%d.json' % row)).write_text(json.dumps(go, indent=1)+'\n')
         log(event='launch', row=row)
         with (BATCH/('r%d.log' % row)).open('w') as out:
@@ -136,9 +167,24 @@ def main(argv=None):
         log(event='done', row=row, rc=rc, receipt_ok=ok, detail=detail)
         if rc != 0 or not ok:
             halt('row stage not complete', row=row, rc=rc, detail=detail)
-        previous = row
     log(event='batch-complete')
     return 0
+
+
+def main(argv=None):
+    """One launcher at a time (file lock); any unexpected exception writes HALT."""
+    BATCH.mkdir(exist_ok=True)
+    with (BATCH/'lock').open('w') as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise SystemExit('Another memory-M4 launcher holds the lock')
+        try:
+            return run(argv)
+        except SystemExit:
+            raise
+        except Exception as error:  # noqa: BLE001
+            halt('launcher exception', error='%s: %s' % (type(error).__name__, error))
 
 
 if __name__ == '__main__':

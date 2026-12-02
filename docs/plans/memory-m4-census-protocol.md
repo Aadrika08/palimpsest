@@ -63,7 +63,7 @@ excludes those rows is the owner's call.
   - own equals sham in every row;
   - no-event commitments are identical across conditions in every row.
 - **Predictions:** each row's change-kind prediction comes from the probe, by the rule in
-  `scripts/analyze_memory_m3.py`. That gives 72 signed predictions and 24 determinism checks ("= 0"), listed per row
+  `scripts/analyze_memory_m3.py`. That gives 72 signed predictions and 24 determinism checks over the whole block. Over the 24-row sample there are **37 signed predictions and 11 determinism checks** ("= 0"), listed per row
   in the plan JSON.
   - If the probe had classed a row "other" or the screen had failed it, the row would have run with unspecified
     predictions and descriptive readings. Neither happened.
@@ -106,22 +106,32 @@ The readings are:
   32, 39, 15, 3, 30, 45, 6, 36, …
 - **Stages:** one runner stage per row, `memory-M4-rNN`. Each has its own GO record naming the row, a single attempt
   and its own receipt.
-- **Launcher:** `scripts/run_memory_m4_batch.py`, run detached. Before each row it:
+- **Launcher:** `scripts/run_memory_m4_batch.py`, run detached. A file lock means only one launcher runs at a time.
+  Before each row it:
   - verifies that the tree is clean at the GO head, and every manifest pin;
   - verifies that the previous row's receipt is complete and drained, with rc 0, no survivors and one charged ledger
     row;
+  - checks the row's GO with the runner's own `load_go`, and confirms it names memory, k = 1, the code protocol and
+    the row, all before making any row directory;
+  - checks that free disk is at least 11.5 GiB (the driver's 10 GiB floor plus one row);
   - writes the row's GO from computed hashes;
   - runs the row once.
 - **Stop rules:**
   - A row's natural outcome (any reading) never stops the batch.
-  - A kill, a timeout, a receipt that is not complete, or a launcher refusal halts the batch for review. After the
-    review, the remaining unlaunched rows may resume. The halted row is never retried.
+  - Each of these halts the batch for review and writes `HALT`:
+    - a kill or a timeout;
+    - a receipt that is not complete;
+    - a driver infrastructure stop, which returns rc 1;
+    - a launcher refusal or an unexpected launcher exception;
+    - low disk.
+  - After the review, the remaining unlaunched rows may resume. The halted row is listed in the decision's
+    `reviewed_halted_rows`, is never retried, and reads "incomplete" or "launched, no report".
   - No local test suites run on this machine during the batch (the storage writer lock is per user).
 - **Budget:**
   - Expected: about 570 CPU-s per row, about 13.7k CPU-s for 24 rows.
   - Worst case: 1,800 CPU-s per row. The runner's lane reservation check is the backstop. A row it refuses reads
     "not run".
-  - Memory lane before M4: 2,956.627 of 43,200. Aggregate: about 3.0 of 24 CPU-h, rising to about 6.8.
+  - Memory lane before M4: 2,956.627 of 43,200. Aggregate: ledger-charged stages total 6,206.7 CPU-s (about 1.7 CPU-h), rising to about 5.5. Including the earlier report-based audit and final charges, the total is about 3.0, rising to about 6.8 of 24.
 - **Time box:** all runs by 2026-12-08, report by 2026-12-11.
 
 ## Audit
@@ -130,6 +140,15 @@ One scripted independent read-only audit over all rows covers the raw-record che
 - identity, receipts and ledger;
 - probe/native agreement and controls, from raw arrays;
 - every search.
+
+## Disclosures fixed before the run
+
+- `row-screen-block1.json` carries the driver's hardcoded `preference` and `chosen_row_disclosure` text. Both describe
+  block-0 row 4. They are inherited text, are not about block 1, and play no part in admission, which checks only
+  `block`, `split` and `passing_rows`.
+- The driver admits all 48 block-1 rows. Only the launcher and the analysis limit the run to the 24-row sample.
+- User lingering is off (`loginctl`). If the owner logs out during the batch, the running row's unit dies. Its
+  receipt is then not complete, and the batch halts (resumable). The batch assumes the owner stays logged in.
 
 ## Not claimed
 

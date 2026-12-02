@@ -15,7 +15,7 @@ DECLARED_DIFF = [
     '-"""memory-M3: three fresh development rows under the unchanged memory-M2 reacquire runtime (feasibility).',
     '+"""memory-M4: census of unregistered development block 1 (48 rows) under the unchanged memory-M2 runtime (feasibility).',
     '+',
-    '+DECLARED-EDIT COPY of scripts/memory_m3_family.py (untouched); tests/test_memory_m4_family.py pins the exact diff.',
+    '+DECLARED-EDIT COPY of scripts/memory_m3_family.py (untouched); tests/test_memory_m4.py pins the exact diff.',
     '+Edits: STAGE; ROWS = all 48; BLOCK = 1 (the registered v3 phases use development block 0); PROTOCOL id and M3',
     '+baseline; schema names; PROTOCOL_PLAN; ROW_SCREEN = the committed block-1 screen; INPUT_FILES (+ this driver and',
     '+the M3 driver); check_plan_documents also requires the screen block to equal BLOCK. One runner stage',
@@ -119,6 +119,7 @@ class M4AnalysisTests(unittest.TestCase):
         from scripts import memory_search_sides as sides
         result = sides.screen(EVIDENCE/'memory-m3-r9/family')
         self.assertEqual((result['episodes'], result['long_way'], result['search_ticks']), (8, 4, 250))
+        self.assertEqual((result['distinct_episodes'], result['distinct_long_way'], result['distinct_search_ticks']), (4, 2, 125))
         own = [o for o in result['owners'] if o['condition'] == 'own']
         self.assertEqual([(e['ticks'], e['long_way']) for o in own for e in o['episodes']],
                          [(10, False), (42, True), (25, False), (48, True)])
@@ -135,6 +136,50 @@ class M4LauncherTests(unittest.TestCase):
         self.assertTrue(cmd[cmd.index('--go-record')+1].endswith('memory-m4-r32/go-M4-r32.json'))
         self.assertEqual(set(batch.HASHED), {'protocol_sha256', 'protocol_md_sha256', 'manifest_sha256', 'runtime_sha256',
                                              'analysis_sha256', 'probe_sha256', 'launcher_sha256'})
+
+
+
+class M4LauncherResumeTests(unittest.TestCase):
+    def setUp(self):
+        import tempfile
+        from unittest import mock
+        from scripts import run_memory_m4_batch as batch
+        self.batch, self.tmp = batch, Path(tempfile.mkdtemp())
+        self.decision = {'decision': 'GO', 'stage': 'memory-M4', 'lane': 'memory', 'granted_by': 'Claude (AI) test',
+                         'granted_at': '2026-12-02', 'protocol_sha256': 'x', 'cpu_quota_k': 1,
+                         'code_protocol_sha256': batch.CODE_PROTOCOL_SHA256}
+        for name, value in (('EB', self.tmp), ('BATCH', self.tmp/'memory-m4-batch'), ('LEDGER', self.tmp/'ledger.jsonl'),
+                            ('MIN_FREE_BYTES', 0)):  # the temp dir sits on a small tmpfs
+            patcher = mock.patch.object(batch, name, value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+        patcher = mock.patch.object(batch, 'preflight', lambda decision: None)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def dry_run(self, decision):
+        path = self.tmp/'decision.json'
+        path.write_text(json.dumps(decision))
+        return self.batch.main(['--decision', str(path), '--dry-run'])
+
+    def test_halted_row_blocks_resume_unless_reviewed(self):
+        first = probe.census_order()[0]
+        (self.tmp/('memory-m4-r%d' % first)).mkdir()
+        with self.assertRaises(SystemExit):
+            self.dry_run(self.decision)
+        self.assertIn('not reviewed', (self.tmp/'memory-m4-batch'/'HALT').read_text())
+        (self.tmp/'memory-m4-batch'/'HALT').unlink()
+        self.assertEqual(self.dry_run(dict(self.decision, reviewed_halted_rows=[first])), 0)
+        log = (self.tmp/'memory-m4-batch'/'batch.jsonl').read_text()
+        self.assertIn('"row": %d' % probe.census_order()[1], log)
+        self.assertFalse((self.tmp/('memory-m4-r%d' % probe.census_order()[1])).exists())
+
+    def test_incomplete_decision_is_refused_before_any_row_directory(self):
+        bad = {k: v for k, v in self.decision.items() if k != 'granted_by'}
+        with self.assertRaises(SystemExit):
+            self.dry_run(bad)
+        self.assertIn('launcher exception', (self.tmp/'memory-m4-batch'/'HALT').read_text())
+        self.assertFalse(any(p.name.startswith('memory-m4-r') for p in self.tmp.iterdir()))
 
 
 if __name__ == '__main__':

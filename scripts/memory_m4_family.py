@@ -1,6 +1,6 @@
 """memory-M4: census of unregistered development block 1 (48 rows) under the unchanged memory-M2 runtime (feasibility).
 
-DECLARED-EDIT COPY of scripts/memory_m3_family.py (untouched); tests/test_memory_m4_family.py pins the exact diff.
+DECLARED-EDIT COPY of scripts/memory_m3_family.py (untouched); tests/test_memory_m4.py pins the exact diff.
 Edits: STAGE; ROWS = all 48; BLOCK = 1 (the registered v3 phases use development block 0); PROTOCOL id and M3
 baseline; schema names; PROTOCOL_PLAN; ROW_SCREEN = the committed block-1 screen; INPUT_FILES (+ this driver and
 the M3 driver); check_plan_documents also requires the screen block to equal BLOCK. One runner stage

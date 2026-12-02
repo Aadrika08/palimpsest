@@ -1,8 +1,8 @@
 """memory-M4 pre-registered analysis (pure; written before any M4 run): census of development block 1.
 
 The sample is the first 24 rows of the pre-registered block-1 order (disk-limited). Per row, the memory-M3 per-row logic (scripts/analyze_memory_m3.analyze_row) with the M4 binding (row, code protocol,
-stage, block 1, pinned block-1 probe). Across the 48 rows (a row without a report reads 'not run' and stays in every
-denominator), the primary measures are:
+stage, block 1, pinned block-1 probe). Across the 24 sampled rows (a row never launched reads 'not run', a launched
+row without a report reads 'launched, no report'; both stay in every denominator), the primary measures are:
 
 * the count of rows at each reading;
 * completion: rows reading 'complete' out of the 24 sampled rows, with an exact Clopper-Pearson 95% interval;
@@ -70,7 +70,7 @@ def all_cell_agreement(report, probe_row):
     return result
 
 
-def analyze(probe, reports, searches=None, *, expected_rows=EXPECTED_ROWS, block=BLOCK,
+def analyze(probe, reports, searches=None, *, launched=None, expected_rows=EXPECTED_ROWS, block=BLOCK,
             protocol_sha256=EXPECTED_PROTOCOL_SHA256, stage=EXPECTED_STAGE):
     if probe.get('block', 0) != block:
         raise ValueError('Probe is not of block %d' % block)
@@ -80,7 +80,7 @@ def analyze(probe, reports, searches=None, *, expected_rows=EXPECTED_ROWS, block
     rows, agreement = [], {'checked': 0, 'agree': 0, 'mismatches': []}
     for row in expected_rows:
         if row not in reports:
-            rows.append({'row': row, 'reading': 'not run'})
+            rows.append({'row': row, 'reading': 'launched, no report' if row in (launched or ()) else 'not run'})
             continue
         report = reports[row]
         if (report.get('family') or {}).get('block') != block:
@@ -92,8 +92,9 @@ def analyze(probe, reports, searches=None, *, expected_rows=EXPECTED_ROWS, block
         agreement['agree'] += cells['agree']
         agreement['mismatches'] += [[row]+m for m in cells['mismatches']]
         if searches is not None and row in searches:
-            result['search_sides'] = {'episodes': searches[row]['episodes'], 'long_way': searches[row]['long_way'],
-                                      'search_ticks': searches[row]['search_ticks']}
+            found = searches[row]
+            result['search_sides'] = ({'error': found['error']} if 'error' in found else
+                                      {k: found[k] for k in ('distinct_episodes', 'distinct_long_way', 'distinct_search_ticks')})
         rows.append(result)
     readings = {}
     for r in rows:
@@ -106,7 +107,7 @@ def analyze(probe, reports, searches=None, *, expected_rows=EXPECTED_ROWS, block
                     if m3.predicted_sign(probe_rows[row]['commitments']['change'], other) in ('<0', '>0'))
     row_level = [r for r in rows if r.get('change_predictions')
                  and any(p['role'] == 'substantive' and p['checked'] for p in r['change_predictions'].values())]
-    with_search = [r['search_sides'] for r in rows if 'search_sides' in r]
+    with_search = [r['search_sides'] for r in rows if 'search_sides' in r and 'error' not in r['search_sides']]
     return {'schema': 'memory-m4-analysis-v1', 'block': block, 'rows': rows, 'readings': readings,
             'completion': {'complete': complete, 'of': len(expected_rows),
                            'clopper_pearson_95': clopper_pearson(complete, len(expected_rows))},
@@ -119,9 +120,11 @@ def analyze(probe, reports, searches=None, *, expected_rows=EXPECTED_ROWS, block
             'rows_with_substantive_checked': len(row_level),
             'determinism_checks': {'checked': sum(p['checked'] for p in determinism),
                                    'met': sum(1 for p in determinism if p['met'])},
-            'searches': {'rows_screened': len(with_search), 'episodes': sum(s['episodes'] for s in with_search),
-                         'long_way': sum(s['long_way'] for s in with_search),
-                         'search_ticks': sum(s['search_ticks'] for s in with_search)}}
+            'searches': {'rows_screened': len(with_search),
+                         'rows_screen_error': sum(1 for r in rows if 'error' in r.get('search_sides', {})),
+                         'distinct_episodes': sum(s['distinct_episodes'] for s in with_search),
+                         'distinct_long_way': sum(s['distinct_long_way'] for s in with_search),
+                         'distinct_search_ticks': sum(s['distinct_search_ticks'] for s in with_search)}}
 
 
 def main(argv=None):
@@ -134,13 +137,19 @@ def main(argv=None):
     if hashlib.sha256(raw).hexdigest() != PROBE_SHA256:
         raise SystemExit('Probe file sha256 differs from the pinned block-1 probe')
     from scripts import memory_search_sides
-    reports, searches = {}, {}
+    reports, searches, launched = {}, {}, set()
     for row in EXPECTED_ROWS:
-        family = Path(args.evidence_root)/('memory-m4-r%d' % row)/'family'
+        stage_dir = Path(args.evidence_root)/('memory-m4-r%d' % row)
+        family = stage_dir/'family'
+        if stage_dir.exists():
+            launched.add(row)
         if (family/'report.json').exists():
             reports[row] = json.loads((family/'report.json').read_text())
-            searches[row] = memory_search_sides.screen(family)
-    text = json.dumps(analyze(json.loads(raw), reports, searches), indent=1, sort_keys=True)+'\n'
+            try:
+                searches[row] = memory_search_sides.screen(family)
+            except Exception as error:  # noqa: BLE001  a screen failure must not abort the primary measures
+                searches[row] = {'error': '%s: %s' % (type(error).__name__, error)}
+    text = json.dumps(analyze(json.loads(raw), reports, searches, launched=launched), indent=1, sort_keys=True)+'\n'
     if args.output:
         with open(args.output, 'x') as stream:
             stream.write(text)

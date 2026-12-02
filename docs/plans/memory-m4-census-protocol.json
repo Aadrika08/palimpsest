@@ -332,7 +332,11 @@
   "expected_cpu_seconds_per_row": 570,
   "worst_case_cpu_seconds_per_row": 1800,
   "lane_charged_before": 2956.627,
-  "expected_total_cpu_seconds": 13680
+  "expected_total_cpu_seconds": 13680,
+  "aggregate_before": {
+   "ledger_cpu_seconds": 6206.7,
+   "with_report_based_audit_final_cpu_hours": 3.0
+  }
  },
  "qualification_claims": "none; feasibility census of one unregistered development block, n=1 per cell",
  "sample": {
@@ -364,6 +368,11 @@
    20
   ],
   "reason": "disk: ~1.2 GiB raw evidence per row, ~44 GiB free, driver start floor 10 GiB; no evidence deleted or compressed",
-  "denominator": 24
- }
+  "denominator": 24,
+  "prediction_counts": {
+   "signed": 37,
+   "zero_determinism": 11
+  }
+ },
+ "stop_rules": "halt (HALT file) on kill/timeout, incomplete receipt, driver infrastructure stop (rc 1), launcher refusal or exception, free disk < 11.5 GiB; resume only after review with the halted row in decision.reviewed_halted_rows; never relaunched"
 }
