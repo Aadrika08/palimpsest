@@ -91,10 +91,27 @@ The paper is merged and belongs to the owner. Do not touch it.
   - lingering is off, so a long batch assumes the owner stays logged in.
 - **Possible next stage (not decided):** the other 24 block-1 rows. btrfs compression made the real disk cost about
   0.3 GiB per row, so they would likely fit. It needs its own manifest, review and GO, after the host precondition.
+- **PR #205 (memory-M4) merged 2026-12-02 20:26 IST; main `b3dd800`.**
+  - **Process breach, disclosed.** The merge watcher merged before the `fixtures` check finished: its jq read an
+    in-progress check as an empty string. Main's push CI on `b3dd800` then passed (run 46908574161).
+  - Fix: future watchers require every check to have `status == COMPLETED` and `conclusion == SUCCESS`, or gate on
+    the exit code of `gh pr checks --watch`.
+  - The full local suite does not pass on this host. It had 82 failures, in puck, lab-refresh and memory-publisher
+    tests, none of them touching changed code. They are environmental, from `$HOME` churn and tmpfs-only tests, and
+    some were not classified. CI is the gate.
+- **Decision (Claude, under delegation, 2026-12-02): NO-GO for the remaining 24 block-1 rows in this run.**
+  - **Lane headroom.** The memory lane has 20,330 CPU-s left. In the slow host regime 24 rows cost about 26k
+    (about 1,100 each), and the per-row worst-case reservation is 1,800.
+  - **Host.** The machine is on AC, but the power profile is `power-saver`, which is the owner's setting. Per-tick CPU
+    has not been confirmed back near ~100 ms, and one owner used 128.6 s of its 150 s deadline in the slow regime.
+  - **Value.** 22 independent complete rows already answer the M4 questions. A further 24 rows would narrow the
+    interval but would not change a reading.
+  - **When to revisit.** After the owner restores a normal power profile, and if the owner wants it, run it as a new
+    stage with its own manifest, review and GO.
 - **Next action:**
-  1. Merge the M4 PR from `study/memory-m4` on a green exact head, as Aadrika08.
-  2. Then decide on the remaining block-1 rows or a better hand-off rule, or close memory and write the final
-     follow-up report (due 2026-12-11).
+  1. Draft the final follow-up report, `docs/reports/project-status-2026-12-10.md` (due 2026-12-11).
+  2. Wait on owner decisions: whether M2–M4 enter the paper (freeze 2026-12-08), the block-0 exclusion, the
+     OpenReview submission (2026-12-10), and the co-author gates.
 
 ## Time boxes (IST)
 - v8-S1 started by 2026-12-04 23:59, otherwise skip v8 (done).
