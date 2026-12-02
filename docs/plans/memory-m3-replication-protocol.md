@@ -36,12 +36,14 @@ The probe also found:
 - own = sham in every row;
 - no-event commitments are identical across conditions in every row.
 
-**Draw.** `random.Random(20261202)` (today's date). Three strata, in this order, one row each:
+**Draw.** `rng = random.Random(20261202)` (today's date), then `rng.choice(sorted(stratum))` for each stratum in
+this order, one row each:
 1. paired_cue/avoid;
-2. local_cue/avoid, excluding row 4;
+2. local_cue/avoid;
 3. same, either regime.
 
-The draw was run once, before this protocol was written. Its result is **rows 9, 42 and 17**. All three pass the
+Row 4 is excluded from every stratum. The draw is committed as `draw_rows` in `scripts/probe_memory_commitments.py`
+and reproduced by a test. It was run once, before this protocol was written. Its result is **rows 9, 42 and 17**. All three pass the
 committed row screen (`docs/reports/memory-m1/row-screen.json`, all 48 rows pass).
 
 | Row | Regime | Pattern | Probe change-kind commitments | Predicted own − no-U | Predicted own − swapped |
@@ -75,21 +77,37 @@ null and no-event are reported descriptively.
 
 If a control fails for a row, that row is "not interpreted".
 
-## Readings (per row, by `scripts/analyze_memory_m3.py`, written and tested before the run)
+## Readings (per row, by `scripts/analyze_memory_m3.py`, written before the run and revised by the pre-GO review)
+
+The analysis first checks binding, and refuses on any mismatch:
+- the report's family row, code protocol (`3e9832cf…`) and stage (`memory-M3`) must match;
+- the probe file must match its pinned sha (`01dd4ff4…`);
+- the rows must be exactly {9, 42, 17}, and a row without a report reads "not run".
+
+The first matching line wins:
 
 | Reading | Condition |
 | --- | --- |
-| controls-failed | G-sham or no-event identity fails: not interpreted |
-| incomplete | any of the 12 conditions failed to reach the goal (any natural failure), or the stage stopped. Contrasts are descriptive; failures and reacquire summaries are listed. This includes "reacquire insufficient on this row". |
-| complete: predictions all met / not all met | all 12 reached the goal; each specified change-kind prediction is checked by sign (exactly 0 for "= 0") |
+| incomplete: infrastructure stop | stage stop, unattempted owners, or a stage status other than complete. This includes a search-caused separator bypass. |
+| probe/native mismatch: not interpreted | a change-kind condition's first native route commitment differs from the probe's |
+| controls-failed: not interpreted | G-sham or no-event identity fails |
+| incomplete: descriptive only | any of the 12 conditions failed to reach the goal (including "reacquire insufficient on this row") |
+| complete | all 12 reached the goal. Each specified change-kind prediction is checked by sign. |
 
-**Across rows:** report the number of predictions checked and met, out of the 6 specified (2 per row). There is no
-pooled test. Each row is one family, n = 1 per cell.
+**Tally across rows.**
+- **Substantive:** the signed predictions ("< 0") are 5 in all: rows 9 and 42 (both contrasts) and row 17
+  own − swapped. Report how many of the 5 were checked and met. There is no pooled test, and each row is one family
+  with n = 1 per cell.
+- **Determinism check:** row 17 own − no-U is predicted to be exactly 0 by code. `_choose` reads only fact category
+  and cost, and a replan needs an observed blocked sample. It is reported separately and is not counted as a
+  replication.
 
 ## Stages, budget, stop rules
 
 - **One runner stage per row:** `memory-M3-r9`, `memory-M3-r42` and `memory-M3-r17`.
   - Each has its own GO record, single attempt and receipt.
+  - Each GO record names its `row`.
+  - The pre-launch check and the analysis both require `report.family.row` to equal that row.
   - Order: 9, 42, 17.
   - A row's outcome does not change whether the next row runs, unless that row's receipt shows an operational
     failure caused by infrastructure. Then stop and review.

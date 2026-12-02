@@ -50,5 +50,17 @@ def probe(repo=REPO):
     return {'schema': 'memory-commitment-probe-v1', 'native_work': False, 'rows': rows, 'summary': summary}
 
 
+def draw_rows(probe_result, seed=20261202):
+    """memory-M3 row draw: random.Random(seed).choice(sorted(stratum)) per stratum, in this order:
+    paired_cue/avoid; local_cue/avoid excluding row 4; same (either regime, excluding row 4)."""
+    import random
+    rng = random.Random(seed)
+    rows = probe_result['rows']
+    strata = (('paired_cue', 'avoid'), ('local_cue', 'avoid'), (None, 'same'))
+    return [rng.choice(sorted(r['row'] for r in rows if r['change_pattern'] == pattern and r['row'] != 4
+                              and (regime is None or r['regime'] == regime)))
+            for regime, pattern in strata]
+
+
 if __name__ == '__main__':
     print(json.dumps(probe(), indent=1, sort_keys=True))
