@@ -1,8 +1,9 @@
-# Palimpsest: closing status (written 2 December 2026, for the 10 December 2026 deadline)
+# Palimpsest: closing status (first written 2 December 2026; updated the same evening after the research run's navigation v8–v10 and memory M0–M4 stages; for the 10 December 2026 deadline)
 
 This report records what the project shows, what it does not show, and which gates remain open. It closes the
 research work scoped by the owner on 1 December 2026: submit the paper, and run navigation v5 to a pass or fail.
-Nothing open is declared done here.
+It also covers the 10-day research run that followed: navigation v8–v10 and memory M0–M4. The detailed record is in
+`docs/reports/research-run-2026-12-findings.md`. Nothing open is declared done here.
 
 ## Shown
 
@@ -35,20 +36,61 @@ Nothing open is declared done here.
 - **Capability.** No capability claim is made. Even v4's uncollapsed original-corpus models reached only 1, 2 and 1
   of 4 development goals.
 
+**Navigation v8–v10 (research run; audited; findings report section 1).**
+
+- **v8 (advice dose × LeakyReLU readout).** Any dose of 3 or more advice sources fails G1 under both activations; the
+  leaky readout neither rescues nor harms.
+- **v9 (advice heading targets clipped to ±π/2 or ±π/4).** Not on every seed: ±π/2 passes G1 on seed 10 only.
+- **v10 (initialisation seed vs data-order seed; pre-registered).** The initialisation seed decides.
+  - The augmented corpus collapses heading in **12 of 13** initialisations (95% CI 0.64–1.00), including all 10
+    hypothesis-free seeds.
+  - The old corpus collapses in **0 of 13** (95% CI 0–0.25).
+  - Data order changes how big the escape is, not whether it happens.
+- **Scope.** Open-loop G1 only; closed-loop navigation was not tested after v4.
+
+**Memory M0–M4 (research run; each stage audited except M1-smoke; findings report section 2).**
+
+- **M0.** The lost E/U history bundles were regenerated. The fitted U payloads are byte-identical to the lost
+  2026-10-02 bundles.
+- **M1.** One v3 development family (block-0 row 4). Its raw contrast (+354 ticks) turned out to be a field-of-view
+  hand-off artefact at the route exit, not a memory cost. A pure screen found the hazard in every v3 row.
+- **M2.** A reviewed reacquire rule (`v2-reacquire-v1`) fixes the hand-off. On the same family, the change kind gives
+  own − no-U = **−315 ticks**: own memory skips the closed route.
+- **M3.** Replication on three seeded block-0 rows (9, 42, 17). **5 of 5** signed predictions were met, and row 17
+  shows specificity.
+- **M4.** A seeded 24-row sample of unregistered development block 1:
+  - **22/24** rows complete (95% CI 0.730–0.990);
+  - the zero-CPU probe matched **288/288** native first commitments;
+  - every checked signed prediction was met, in **22/22** rows;
+  - **11/11** determinism checks.
+- **Across M2–M4:** 28 families from two development blocks have run, and 26 are complete.
+- **Caveats:**
+  - n = 1 per cell, and there is no pooled test.
+  - Predictions within a row are not independent.
+  - The reacquire rule still goes the long way on some goal searches (7 of 32 distinct searches in M4).
+  - M4's two incomplete rows share one exit geometry.
+- **Not claimed:** the registered v3 phases, a population effect, or any capability or qualification.
+
 ## Not done (open; not declared finished)
 
-- **Navigation capability.** Not achieved. Fixes that remain untried and would each need a new protocol:
-  - a different readout activation, such as LeakyReLU;
-  - unfreezing the recurrent weights;
-  - giving the student the teacher's recovery phase;
-  - clipping or relabelling advice heading targets.
+- **Navigation capability.** Not achieved.
+  - v8 tried a LeakyReLU readout and v9 tried clipping advice heading targets; neither works on every seed.
+  - v10 shows that whether a model escapes the collapse is fixed by the initialisation seed.
+  - Untried, and each would need a new protocol: unfreezing the recurrent weights, giving the student the teacher's
+    recovery phase, relabelling the advice heading targets, and closed-loop testing of any model that passes G1.
 - **Puck v4.** Stopped after scene-ID admission; 173 CPU-s of the 18,000 lane charged.
-  - It relabels with the same analytic teacher, so the v5–v7 findings are likely relevant.
+  - It relabels with the same analytic teacher, so the v5–v10 findings are likely relevant.
   - Missing tooling: collection launcher, data preparation, trainer, mechanism admission, and the 24-owner evaluator.
-- **Memory study.** Not started; 0 of 43,200 CPU-s charged.
-  - It is blocked by process start-up cost: 2,880 fresh workers × about 25 CPU-s = 20.1 CPU-h, against a 12-hour lane.
-  - A reviewed warm-fork contract, where the nine conditions fork from one warm source, would bring start-up to about
-    7,245 CPU-s (`docs/plans/memory-confirmatory-v3-design.md:97`). No such contract exists yet.
+- **Registered memory v3 phases.** Not run. The feasibility stages above are not the registered phases.
+  - Measured cost: the v3 development block would take about 51k CPU-s, 1.19 times the 43.2k memory lane. Fixed
+    per-owner overhead is about 83% of that.
+  - A warm-fork or reused-owner contract would be needed first. So would a better non-privileged hand-off rule.
+  - The remaining 24 block-1 rows were not run: Claude decided NO-GO under the delegation, on lane headroom and the
+    host's power profile.
+- **Owner decisions on memory:**
+  - whether M2–M4 enter the paper (freeze 2026-12-08);
+  - whether a registered phase excludes block-0 rows 4, 9, 17 and 42, which M1–M3 ran under a different runtime and
+    4 of 9 conditions.
 - **Owner and co-author gates (only the owner or Aadrika can close these):**
   - a full read of the paper, and the OpenReview submission by 10 December 23:59 AoE;
   - the first author reviewing three other submissions, as the workshop's call for papers requires;
@@ -61,13 +103,14 @@ Nothing open is declared done here.
 
 | Lane | Cap (CPU-s) | Used (CPU-s) |
 | --- | ---: | ---: |
-| navigation | 14,400 | 1,987.3 |
+| navigation | 14,400 | 3,076.9 |
 | puck | 18,000 | 173.2 |
 | audit | 3,600 | 1,222.5 (report-based) |
 | final | 7,200 | 3,450.8 (report-based) |
-| memory | 43,200 | 0 |
+| memory | 43,200 | 22,870.0 |
 
-The total is about 6,834 CPU-s, or 1.9 of the 24 aggregate CPU-hours. No paid compute was used.
+The total is about 30,793 CPU-s, or 8.55 of the 24 aggregate CPU-hours. Ledger-charged stages alone come to
+26,120.1 CPU-s. No paid compute was used.
 
 ## Governance record
 
@@ -80,3 +123,14 @@ The total is about 6,834 CPU-s, or 1.9 of the 24 aggregate CPU-hours. No paid co
   recorded as AI review, not human acceptance.
 - **Not covered by the delegation.** No attestation, authorship decision or acceptance was made on behalf of the owner
   or Aadrika.
+- **Commit identity.** From 2 December 2026, on the owner's instruction, commits in this project are authored as
+  Aadrika Maurya and pushed via the Aadrika08 account.
+- **Process issues, disclosed.**
+  - PR #205 (memory-M4) merged before its `fixtures` CI check finished. The merge watcher read an in-progress check
+    as complete. Main's CI on the merge commit then passed, and watchers now require every check to be completed and
+    successful.
+  - The full local test suite does not pass on this host. 82 failures are in puck, lab-refresh and memory-publisher
+    tests, from host-environment checks such as `$HOME` churn and tmpfs-only tests; some were not classified. CI on a
+    clean runner is the gate.
+  - The M4 batch ran partly on battery, with a low-battery suspend. Its cost rose 45%, but its results did not change,
+    because the simulation is deterministic.
