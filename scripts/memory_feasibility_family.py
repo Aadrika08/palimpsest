@@ -107,12 +107,16 @@ PROTOCOL = {'version': 1, 'id': 'memory-M1-feasibility-family',
 PROTOCOL_SHA256 = sha(PROTOCOL)
 SMOKE_STAGE = 'memory-M1-smoke'
 SMOKE_DEFAULT_ROW = 12
-SMOKE_INTERNAL_SECONDS = 340
+SMOKE_INTERNAL_SECONDS = 420
 SMOKE_ORDER = (('prefix', 'change', None), ('condition', 'change', 'no-U'))
 SMOKE_PLAN = 'docs/plans/memory-m1-smoke-protocol.json'
 SMOKE_TIMING_RULE = {'condition_wall_per_tick_max_seconds': .12, 'acquisition_wall_max_seconds': 150,
+    'margin_seconds': 15, 'condition_projected_max_seconds': 135, 'acquisition_projected_max_seconds': 135,
+    'acquisition_ticks_max': 1080,
     'condition_metric': 'condition worker continuation-loop wall seconds / continuation ticks',
+    'condition_projected': '(condition owner wall - continuation-loop wall) + 900 x per-tick wall',
     'acquisition_metric': 'acquisition owner wall seconds (bounded_process elapsed)',
+    'acquisition_projected': 'acquisition owner wall (natural acquisition); its ticks must stay <= 1080 (90% of 1200)',
     'consequence': 'raise the memory-M1 caps before the M1 GO; infrastructure-only change with a delta review'}
 SMOKE_QUALIFIER = ('Infrastructure smoke for memory-M1 only: two owners on a non-M1 row; no scientific, '
                    'feasibility-contrast, R2 or v3-development claim.')
@@ -156,11 +160,13 @@ def protocol_mode(protocol_sha256):
     if protocol_sha256 == PROTOCOL_SHA256:
         return {'name': 'family', 'protocol': PROTOCOL, 'stage': STAGE, 'order': OWNER_ORDER,
                 'internal_seconds': STAGE_INTERNAL_SECONDS, 'label': 'feasibility', 'qualifier': QUALIFIER,
-                'default_row': ROW, 'schema': 'memory-m1-feasibility-family-report-v1'}
+                'default_row': ROW, 'schema': 'memory-m1-feasibility-family-report-v1',
+                'plan_schema': 'memory-m1-feasibility-family-plan-v1'}
     if protocol_sha256 == SMOKE_PROTOCOL_SHA256:
         return {'name': 'smoke', 'protocol': SMOKE_PROTOCOL, 'stage': SMOKE_STAGE, 'order': SMOKE_ORDER,
                 'internal_seconds': SMOKE_INTERNAL_SECONDS, 'label': 'smoke', 'qualifier': SMOKE_QUALIFIER,
-                'default_row': SMOKE_DEFAULT_ROW, 'schema': 'memory-m1-smoke-report-v1'}
+                'default_row': SMOKE_DEFAULT_ROW, 'schema': 'memory-m1-smoke-report-v1',
+                'plan_schema': 'memory-m1-smoke-plan-v1'}
     raise ValueError('Unknown memory-M1 protocol')
 
 
@@ -340,7 +346,8 @@ class OwnerCgroups:
                 break
             except OSError as error:
                 result.update(removed=False, remove_error=str(error), remove_attempts=attempt+1)
-                time.sleep(.1)
+                if attempt < 4:
+                    time.sleep(.1)
         return result
 
 
@@ -1161,22 +1168,33 @@ def worker_report_hashes(full):
 
 
 def smoke_timing(rows):
-    """Pre-declared rule: raise the M1 caps if either measured wall exceeds its threshold."""
-    acquisition = next((r for r in rows if r['operation'] == 'prefix' and r['wall']), None)
+    """Pre-declared rule: raise the M1 caps if any measured or projected wall/tick check fails."""
+    rule = SMOKE_TIMING_RULE
+    acquisition = next((r for r in rows if r['operation'] == 'prefix' and r['wall']
+                        and r['status'] == 'acquired'), None)
     condition = next((r for r in rows if r['operation'] == 'condition' and r['status'] == 'scored'
                       and r['wall'] and r['continuation_ticks']), None)
     acquisition_wall = acquisition['wall']['owner_seconds'] if acquisition else None
-    per_tick = None
+    acquisition_ticks = acquisition['acquisition_ticks'] if acquisition else None
+    per_tick = projected = None
     if condition and condition['wall'].get('continuation_wall_seconds') is not None:
-        per_tick = condition['wall']['continuation_wall_seconds']/condition['continuation_ticks']
+        loop = condition['wall']['continuation_wall_seconds']
+        per_tick = loop/condition['continuation_ticks']
+        projected = (condition['wall']['owner_seconds']-loop)+900*per_tick
     exceeded = []
-    if acquisition_wall is not None and acquisition_wall > SMOKE_TIMING_RULE['acquisition_wall_max_seconds']:
+    if acquisition_wall is not None and acquisition_wall > rule['acquisition_wall_max_seconds']:
         exceeded.append('acquisition_wall')
-    if per_tick is not None and per_tick > SMOKE_TIMING_RULE['condition_wall_per_tick_max_seconds']:
+    if acquisition_wall is not None and acquisition_wall > rule['acquisition_projected_max_seconds']:
+        exceeded.append('acquisition_projected')
+    if acquisition_ticks is not None and acquisition_ticks > rule['acquisition_ticks_max']:
+        exceeded.append('acquisition_ticks_near_cap')
+    if per_tick is not None and per_tick > rule['condition_wall_per_tick_max_seconds']:
         exceeded.append('condition_wall_per_tick')
-    measured = acquisition_wall is not None and per_tick is not None
-    return {'rule': SMOKE_TIMING_RULE, 'acquisition_wall_seconds': acquisition_wall,
-            'condition_wall_per_tick_seconds': per_tick,
+    if projected is not None and projected > rule['condition_projected_max_seconds']:
+        exceeded.append('condition_projected')
+    measured = acquisition_wall is not None and acquisition_ticks is not None and per_tick is not None
+    return {'rule': rule, 'acquisition_wall_seconds': acquisition_wall, 'acquisition_ticks': acquisition_ticks,
+            'condition_wall_per_tick_seconds': per_tick, 'condition_projected_900_tick_seconds': projected,
             'condition_owner_wall_seconds': condition['wall']['owner_seconds'] if condition else None,
             'exceeded': exceeded, 'measured': measured,
             'raise_m1_caps': True if exceeded else (False if measured else None)}
@@ -1259,7 +1277,7 @@ def run_family(repo, assets, output, phase_root, *, cgroups, started=None, launc
     if not all(world.geometry_check(case)['valid'] for case in cases.values()):
         raise ValueError('Family geometry invalid; no native owner')
     inputs = input_ledger(repo)
-    plan = {'schema': 'memory-m1-feasibility-family-plan-v1', 'protocol': mode['protocol'],
+    plan = {'schema': mode['plan_schema'], 'protocol': mode['protocol'],
         'protocol_sha256': protocol_sha256, 'stage': mode['stage'], 'row': row, 'repo': str(repo), 'assets': str(assets),
         'history_root': str(history_root), 'output': str(output), 'phase_root': str(phase_root),
         'source_identity': identity, 'cases': cases, 'input_hash_ledger': inputs}
@@ -1293,8 +1311,8 @@ def run_family(repo, assets, output, phase_root, *, cgroups, started=None, launc
         cpu['work_cpu_seconds'] = None
         cpu['reconciliation'] = ('Auditor compares owners_plus_parent_seconds with receipt work_cpu_seconds; '
                                  'the remainder is interpreter start-up before each worker joins its leaf.')
-        gates = [{'kind': kind, 'gate': 'own-sham-identical', 'passed': per_kind[kind]['own_sham_identical']}
-                 for kind in KINDS]
+        gates = ([{'kind': kind, 'gate': 'own-sham-identical', 'passed': per_kind[kind]['own_sham_identical']}
+                  for kind in KINDS] if mode['name'] == 'family' else [])
         report = {'schema': mode['schema'], 'stage': mode['stage'],
             'label': mode['label'], 'v3_development_phase': False, 'r2_complete': False, 'retries': 0,
             'qualifier': mode['qualifier'], 'protocol': mode['protocol'], 'protocol_sha256': protocol_sha256,
@@ -1312,6 +1330,7 @@ def run_family(repo, assets, output, phase_root, *, cgroups, started=None, launc
             'stage_internal_seconds': mode['internal_seconds'], 'wall_seconds': _now()-started}
         if mode['name'] == 'smoke':
             report['timing_rule'] = smoke_timing(rows)
+            report['gates_not_applicable'] = 'the smoke runs no own/sham pair and no null/no-event kind'
         attempted = len(rows)-len(report['unattempted'])
         report['status'] = ('infrastructure-stop' if stop or errors or unchanged is not True else
                             'complete' if attempted == len(mode['order']) else 'partial-unattempted')

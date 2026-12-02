@@ -657,9 +657,11 @@ def test_committed_protocol_and_row_screen_bind_this_code():
     assert smoke['code_protocol_sha256'] == m.SMOKE_PROTOCOL_SHA256 and smoke['base_protocol_sha256'] == m.PROTOCOL_SHA256
     assert smoke['timing_rule']['condition_wall_per_tick_max_seconds'] == m.SMOKE_TIMING_RULE['condition_wall_per_tick_max_seconds']
     assert smoke['timing_rule']['acquisition_wall_max_seconds'] == m.SMOKE_TIMING_RULE['acquisition_wall_max_seconds']
-    assert smoke['budget']['runtime_max_sec'] == 395 and smoke['budget']['worst_case_cpu'] == 400
+    assert smoke['budget']['runtime_max_sec'] == 475 and smoke['budget']['worst_case_cpu'] == 480
+    assert smoke['timing_rule']['condition_projected_max_seconds'] == m.SMOKE_TIMING_RULE['condition_projected_max_seconds']
     plan = json.loads((REPO/m.PROTOCOL_PLAN).read_text())
     assert plan['code_protocol_sha256'] == m.PROTOCOL_SHA256
+    assert set(plan['governance']) == {'smoke_precedence', 'caps_in_code_protocol', 'post_infrastructure_stop_rule'}
     assert plan['labels'] == {'label': 'feasibility', 'v3_development_phase': False, 'r2_complete': False, 'retries': 0}
     screen = json.loads((REPO/m.ROW_SCREEN).read_text())
     assert len(screen['rows']) == 48 and screen['native_work'] is False and m.ROW in screen['passing_rows']
@@ -884,3 +886,35 @@ def test_process_launch_failure_removes_the_leaf(tmp_path, monkeypatch):
         m.launch_owner(m.family_specs()[0], plan, pilot.phase_budget(plan['phase_root']), m._now()+1000,
                        cgroups, 0, operation='prefix')
     assert not list(cgroups.work.glob('owner-*'))
+
+
+def test_smoke_deadline_admits_the_condition_after_a_150_s_acquisition(tmp_path, monkeypatch):
+    assert m.SMOKE_INTERNAL_SECONDS == 420 and m.SMOKE_PROTOCOL['stage_internal_seconds'] == 420
+    report, launched, _ = run_stub_stage(tmp_path, monkeypatch, {'change/no-U': {'ticks': 300}},
+                                         protocol_sha256=m.SMOKE_PROTOCOL_SHA256, seconds_per_owner=150.)
+    assert launched == ['change/acquisition', 'change/no-U'] and report['status'] == 'complete'
+    assert report['gates'] == [] and report['failed_gates'] == [] and 'gates_not_applicable' in report
+
+
+def smoke_rows(acquisition_wall=100., acquisition_ticks=500, owner=60., loop=40., ticks=400):
+    return [{'operation': 'prefix', 'status': 'acquired', 'acquisition_ticks': acquisition_ticks,
+             'wall': {'owner_seconds': acquisition_wall}},
+            {'operation': 'condition', 'status': 'scored', 'continuation_ticks': ticks,
+             'wall': {'owner_seconds': owner, 'continuation_wall_seconds': loop}}]
+
+
+def test_smoke_timing_rule_projects_a_900_tick_condition_and_checks_the_acquisition():
+    ok = m.smoke_timing(smoke_rows())
+    assert ok['condition_wall_per_tick_seconds'] == pytest.approx(.1)
+    assert ok['condition_projected_900_tick_seconds'] == pytest.approx(110.)
+    assert ok['exceeded'] == [] and ok['raise_m1_caps'] is False
+    for rows, expected in ((smoke_rows(owner=100.), ['condition_projected']),
+                           (smoke_rows(acquisition_wall=140.), ['acquisition_projected']),
+                           (smoke_rows(acquisition_wall=151.), ['acquisition_wall', 'acquisition_projected']),
+                           (smoke_rows(acquisition_ticks=1100), ['acquisition_ticks_near_cap']),
+                           (smoke_rows(loop=52., ticks=400), ['condition_wall_per_tick']),
+                           (smoke_rows(owner=80., loop=52.), ['condition_wall_per_tick', 'condition_projected'])):
+        result = m.smoke_timing(rows)
+        assert result['exceeded'] == expected and result['raise_m1_caps'] is True
+    unmeasured = m.smoke_timing(smoke_rows()[:1])
+    assert unmeasured['measured'] is False and unmeasured['raise_m1_caps'] is None
