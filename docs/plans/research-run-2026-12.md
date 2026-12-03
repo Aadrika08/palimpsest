@@ -122,14 +122,35 @@ The paper is merged and belongs to the owner. Do not touch it.
     in the census are on north exits.
   - **Cost:** 14,336.988 CPU-s. Memory lane 37,207.001 of 43,200; ledger 40,457.1 CPU-s (11.24 CPU-h); about
     12.54 CPU-h aggregate.
+- **PR #208 (memory-M4b) merged on 2026-12-03,** after all checks completed and succeeded on the exact head; main
+  is at `9a67d08`.
+- **Owner decisions, 2026-12-03 (about 17:30 IST).**
+  - Claude listed the open decisions with their pros and cons. The owner then asked: "if this was your research what
+    would you suggest we do".
+  - The owner replied to Claude's recommendation: "i go with your recommendation". That reply adopts the following,
+    each as the owner's decision:
+    1. **Paper.** Submitted unchanged (option A). Memory M2–M4b does not enter the workshop paper; it is kept for a
+       separate write-up.
+    2. **Submission timing.** The owner and Aadrika read the PDF and submit by 2026-12-09 IST, a day early.
+       - Aadrika's three reviews are to be confirmed first. That is an owner action.
+    3. **M4b resume deviation.** Accepted, with the disclosure kept as written in `docs/reports/memory-m4b/RESULT.md`.
+    4. **Block-0 rows 4, 9, 17 and 42.** Deferred; they would be excluded if a registered phase is ever run.
+    5. **Public archive.** Only after acceptance, to protect double-blind review. The Apache-2.0 attestations and the
+       six-artwork review are done at release time.
+       - These stay owner and co-author gates. Claude does not attest or accept on their behalf.
+    6. **Second-machine reproduction.** After submission; the paper does not claim it.
+    7. **Navigation.** Stopped. v5–v10 stand as the negative result.
+    8. **One final memory stage, the exit-orbit fix (memory-M5).**
+       - A pre-registered change to the reacquire rule, screened first at zero CPU on every block-1 exit leg.
+       - Then native runs of only the affected rows, 12, 22, 20 and 40, expected to cost about 2,400 CPU-s.
+       - It needs its own manifest, AI review and GO, made by Claude under the delegation, and it is planned for
+         2026-12-04 to 07.
+       - It does not touch the paper.
 - **Next action:**
-  1. Merge PR #208 (memory-M4b) only when every check is completed and successful on the exact head.
-  2. Final follow-up report: `docs/reports/project-status-2026-12-10.md` is updated through M4b. Refresh it by
-     2026-12-11 if anything else changes.
-  3. Wait on owner decisions: whether M2–M4b enter the paper (freeze 2026-12-08), the block-0 exclusion, acceptance
-     of the M4b resume deviation, the OpenReview submission (2026-12-10), and the co-author gates.
-  4. No new native stage is planned. The memory lane has 5,993 CPU-s left, which is not enough for another 24-row
-     batch.
+  1. Draft the memory-M5 protocol: diagnose the orbit, define the rule change, build the zero-CPU screen, set the
+     pass rule.
+  2. Refresh the final follow-up report by 2026-12-11.
+  3. Owner actions: confirm Aadrika's reviews, read the paper, submit by 2026-12-09, and close the co-author gates.
 
 ## Time boxes (IST)
 - v8-S1 started by 2026-12-04 23:59, otherwise skip v8 (done).
