@@ -16,6 +16,10 @@ about one turn radius (15 ticks at about 0.025 m/tick) moves the turn circle's c
 The rule reads only the controller's own previous decisions (state['last_decisions']), its own leg clock
 (supervisor waypoint_started_tick) and the current packet; never pose, geometry or condition. When the trigger never
 fires, every command equals memory_decision_reacquire's. tests/test_memory_decision_escape.py checks the copy.
+
+Edge cases (none occurs in the 18 owners the memory-M5 screen names): if the target changes during an escape (an
+arrival), the next decision belongs to the new target and the memory-M2 side rule applies, turning left after a
+straight command; the trigger is not restricted to a phase, so an escape can start in any non-terminal phase.
 """
 import copy
 import math

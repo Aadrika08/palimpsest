@@ -22,24 +22,24 @@ test.
 | Ledger before | memory 37,207.001 of 43,200 |
 | Expected | about 540–720 CPU-s and about 15 min of wall time per row; about 2.4–2.9k CPU-s and 1 h in all |
 | Launcher | `scripts/run_memory_m5_batch.py --decision <decision>`, run detached (`setsid nohup`). It logs to `memory-m5-batch/batch.jsonl` and writes `HALT` on any refusal, bad receipt or host stop |
-| Other pins | `upstream/fly-gym` at `b7a7764` |
+| Other pins | `upstream/fly-gym` at `8d96459` |
 
 ## File pins (sha256)
 
 | Path | sha256 |
 | --- | --- |
-| `docs/plans/memory-m5-exit-orbit-protocol.json` | `3f20b8edc2c30d143ebf5d66b6fffb7f65db7deb94b17778acb7a179166dbfca` |
-| `docs/plans/memory-m5-exit-orbit-protocol.md` | `483b3fb062db928f26602c740adcd67f1a8f6da625104966e33d98deef636ea3` |
+| `docs/plans/memory-m5-exit-orbit-protocol.json` | `6334b20f2ce2fcdde68b80cdcebbd55dac768153828ca5d5e77a9130f331f486` |
+| `docs/plans/memory-m5-exit-orbit-protocol.md` | `1b6a0a18d30a9b53c30c90d546b532f227d26f997514731ca970f7ab1b99f45b` |
 | `docs/plans/memory-m4-census-protocol.json` | `89b3a9cc6f04845509269a0c0f9d8b28cd75854935b78134c7128d276b5e1a53` |
 | `docs/reports/memory-m4/row-screen-block1.json` | `c3b3990552422c2016716d5ae942881ba366e4dd429bf755d412dd04dde67131` |
 | `docs/reports/memory-m4/commitment-probe-block1.json` | `1f9e30070aec9388f3379a5d0f3bf0b13f5fd4839e0ed3fe6bbf775af81463c7` |
 | `docs/reports/memory-m5/escape-screen.json` | `4987bce83d768f2cc9163b910559860d6531c33c3de181de8869ffb851401f9c` |
 | `scripts/screen_memory_m5.py` | `afe4f2327dec34d044de0d7e5c3b0e17fb0f87c35e2ab7d1ac56a6b82b101c62` |
 | `scripts/probe_memory_commitments.py` | `f28a6c76a9add8e1b080d340dd7966cc07949923963a1c9ca9867e9f72651919` |
-| `scripts/analyze_memory_m5.py` | `8a4a074639b615fa339eb9ba8bc1f401ea08afc7ff8337c28462ed5bb6f8d981` |
+| `scripts/analyze_memory_m5.py` | `da9d9be17162571e1f35aaaa989c8b622dcd02ccbd741b8494c0db6d3ed8869b` |
 | `scripts/analyze_memory_m4.py` | `4d432ce22519f0c6360e10b7af93a8ce82242f2120a10bb76ccddba3ed8538f0` |
 | `scripts/analyze_memory_m3.py` | `09c39fd79da84502f7f6ca77f5ea85ba44af2643e1672494c8ad1146869627b1` |
-| `scripts/run_memory_m5_batch.py` | `d46e5a3cf8469310fe8ea42db79f4c6139f2662270f9bc5e380a1da782ad7ae1` |
+| `scripts/run_memory_m5_batch.py` | `2e8ac8f9865a91f330c9adff58bd5f84c3d2abe22bf937b99283f74f4b397898` |
 | `scripts/run_memory_m4b_batch.py` | `67453067f364f4811b0ed7015c3e30b07b6a42ff3e2e07e5b311da0639ee6972` |
 | `scripts/memory_m5_family.py` | `5d5a6fdb919891716012c3772bfbc3943c162464e6ebd55288e7c96a29d124cb` |
 | `scripts/memory_m4_family.py` | `b28d2987d4272d3a534d50859c670038754fd53157c9452d93f445b4e53331de` |
@@ -48,7 +48,7 @@ test.
 | `scripts/memory_feasibility_family.py` | `0b59ea62288fa1128a0c88817d40acaa2a68d764d8a237ef12090086e8e9de10` |
 | `scripts/memory_decision_pilot.py` | `586d22eaf2e6271d91c62553f0022d6c0c701939e5415da5fba6d548de1c6d3c` |
 | `scripts/run_research_stage.py` | `a76de323489141165ede9a64797bfb20443b86f3b291f9fb8b24022a0df8ed5a` |
-| `src/palimpsest/memory_decision_escape.py` | `6222791f94cd9dfd16bf913b4220445dea6db5268ffa9d94f97d178f0ce6485b` |
+| `src/palimpsest/memory_decision_escape.py` | `8ec99b5ce26bc96f309c059a833122a88fd00afa79a0ceb6c43e37fd88490fab` |
 | `src/palimpsest/memory_decision_reacquire.py` | `55d4cdf5e4e1e2860e910d35188ceee9e31ac23bbc20f235852dd1efb50eaa0a` |
 | `src/palimpsest/memory_decision.py` | `064c589f33711b4afd5de995f0132562cd5808ca1b420444a24c68ddeadb8526` |
 | `src/palimpsest/memory_decision_world.py` | `d518e0cdaa6ac2352c7ed681ca85d7722708b50feb106ad0f9cb8c3f6fa75991` |
@@ -61,7 +61,8 @@ test.
 ## Pre-launch (once, before starting the launcher)
 
 1. **Clean tree and green CI.** The worktree `.worktrees/memory-m5` is clean at the decision's head, CI is green on
-   that head, and every pin above matches. The launcher re-checks the tree and the pins before every row.
+   that head, and every pin above matches. `upstream/fly-gym` is initialised and clean at `8d96459`. The launcher
+   re-checks the tree, the submodule and the pins before every row.
 2. **No earlier evidence.** There is no `memory-m5-rNN` evidence directory and no `memory-M5-*` ledger row.
    `memory-m5-batch/` holds only the decision.
 3. **No tests after the GO.** No tests run in this worktree after the GO.

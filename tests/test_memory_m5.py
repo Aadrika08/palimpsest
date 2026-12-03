@@ -66,7 +66,8 @@ LAUNCHER_DIFF = [
     '+Edits: ROWS = (12, 20, 22, 40), the rows the exact replay screen (docs/reports/memory-m5/escape-screen.json) says',
     '+diverge; stage memory-M5-rNN, evidence memory-m5-rNN, batch dir memory-m5-batch, decision stage memory-M5; HASHED',
     '+paths of the M5 protocol, manifest, escape runtime, analysis and launcher; driver scripts/memory_m5_family.py and its',
-    '+code protocol. The host stop rules of memory-M4b are kept unchanged.',
+    '+code protocol; preflight also requires the upstream/fly-gym submodule initialised and clean at UPSTREAM_PIN. The',
+    '+host stop rules of memory-M4b are kept unchanged.',
     '+',
     '+    python scripts/run_memory_m5_batch.py --decision EVIDENCE/memory-m5-batch/go-decision.json [--dry-run]',
     '+',
@@ -89,6 +90,7 @@ LAUNCHER_DIFF = [
     "-          'launcher_sha256': 'scripts/run_memory_m4b_batch.py'}",
     "+          'launcher_sha256': 'scripts/run_memory_m5_batch.py'}",
     "-CODE_PROTOCOL_SHA256 = 'e0e73aa5756dfb0a11f54fd856fd0fa1f33ecc779aebb0fe791bd8dc65420b36'",
+    "+UPSTREAM_PIN = '8d964599119b420de67ee259434d273651a1a76d'  # palimpsest.assets.UPSTREAM_COMMIT",
     "+CODE_PROTOCOL_SHA256 = '19c3ac2f2f0eea17303f08e785f6753f7a162ad112b05c83ec2c632cb4e68879'",
     "-        raise ValueError('Row %r is not a memory-M4b row' % row)",
     "+        raise ValueError('Row %r is not a memory-M5 row' % row)",
@@ -99,6 +101,11 @@ LAUNCHER_DIFF = [
     "-        raise ValueError('GO record fields do not bind memory/M4 code protocol/k=1/row')",
     "+        raise ValueError('GO record fields do not bind memory/M5 code protocol/k=1/row')",
     "-    manifest = (W/'docs/reports/memory-m4b/MANIFEST.md').read_text()",
+    "+    fly_dir = W/'upstream/fly-gym'",
+    "+    fly = (subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=fly_dir, text=True).strip()",
+    "+           if (fly_dir/'.git').exists() else None)  # an uninitialised submodule is invisible to git status",
+    "+    if fly != UPSTREAM_PIN or subprocess.check_output(['git', 'status', '--porcelain'], cwd=fly_dir, text=True).strip():",
+    "+        halt('upstream fly-gym not initialised and clean at its pin', head=fly)",
     "+    manifest = (W/'docs/reports/memory-m5/MANIFEST.md').read_text()",
     "-    path = EB/('memory-m4b-r%d' % row)/'receipt/receipt.json'",
     "+    path = EB/('memory-m5-r%d' % row)/'receipt/receipt.json'",
@@ -160,6 +167,11 @@ class M5CodeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             batch.row_go({}, Path(__file__), 4)
 
+    def test_launcher_pins_the_upstream_commit(self):
+        from palimpsest.assets import UPSTREAM_COMMIT
+        from scripts import run_memory_m5_batch as batch
+        self.assertEqual(batch.UPSTREAM_PIN, UPSTREAM_COMMIT)
+
     def test_committed_screen_names_the_m5_rows(self):
         screen = json.loads((ROOT/'docs/reports/memory-m5/escape-screen.json').read_text())
         self.assertEqual(screen['diverging_rows'], [12, 20, 22, 40])
@@ -187,8 +199,9 @@ class M5EvidenceTests(unittest.TestCase):
             with mock.patch.object(a5.m5, 'PROTOCOL_SHA256', a4.EXPECTED_PROTOCOL_SHA256), \
                     mock.patch.object(a5.m5, 'STAGE', a4.EXPECTED_STAGE):
                 result = a5.analyze(probe, screen, tmp)
-        self.assertEqual(result['support'], {'S': False, 'I': True, 'C': False, 'P': True})
-        self.assertFalse(result['fix_supported'])
+        # No escape anywhere: S fails (the premise), so the verdict is inconclusive; P cannot be all six (rows 12, 22).
+        self.assertEqual(result['support'], {'S': False, 'I': True, 'C': False, 'P': False})
+        self.assertEqual(result['verdict'], 'inconclusive')
         self.assertEqual(result['readings'], {12: 'incomplete: descriptive only', 20: 'complete',
                                               22: 'incomplete: descriptive only', 40: 'complete'})
 

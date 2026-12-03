@@ -63,8 +63,10 @@ recorded in `docs/plans/research-run-2026-12.md`. The GO decision itself is stil
   - **Divergence.** The trigger is met in **18 owners, all in rows 12, 20, 22 and 40**. It names each owner and the
     tick at which it should first diverge.
 - **Why the other rows don't need to run.** The escape runtime emits exactly the memory-M2 command until its trigger
-  first fires, and the simulation is deterministic. So the other 44 rows, and the 42 non-diverging owners within the
-  four rows, are provably unchanged.
+  first fires. Given deterministic native replay, the other 44 rows, and the 42 non-diverging owners within the four
+  rows, are therefore unchanged.
+  - That premise is not assumed: I tests it on those 42 owners. No row has yet been run natively twice under the same
+    runtime.
 - **Native set.** The native set is fixed as every row with a diverging owner: rows **12, 20, 22 and 40**, launched
   in that order.
 
@@ -75,20 +77,30 @@ recorded in `docs/plans/research-run-2026-12.md`. The GO decision itself is stil
 - **I, identity.** Every non-diverging owner has the same `trace_digest`, continuation ticks, capped ticks and goal
   as its M4/M4b run.
 - **C, completion.** Rows 12 and 22 read complete, and rows 20 and 40 still read complete.
-- **P, predictions.** Every checked signed prediction in the four rows is met. These are the memory-M4 per-row
-  change-kind predictions, unchanged:
+- **P, predictions.** All six signed (< 0) predictions in the four rows are checked and met. These are the
+  memory-M4 per-row change-kind predictions, unchanged:
   - row 12: own − no-U < 0 and own − swapped < 0;
-  - row 20: own − no-U = 0 and own − swapped < 0;
+  - row 20: own − swapped < 0;
   - row 22: own − no-U < 0 and own − swapped < 0;
-  - row 40: own − no-U = 0 and own − swapped < 0.
-- **Verdict.** The fix is **supported** only if S, I, C and P all hold. Otherwise it is **not supported**, and the
-  RESULT says which part failed.
-  - A row never launched reads "not run", and a launched row without a report reads "launched, no report". Both fail
-    C.
+  - row 40: own − swapped < 0.
+  - The "= 0" determinism checks (own − no-U in rows 20 and 40) are reported separately, and I covers them.
+- **Verdict.** S and I are the premise: the screen, and deterministic replay.
+  - **Inconclusive** if either fails, or if any row has no report or an infrastructure stop. A row never launched reads
+    "not run", and a launched row without a report reads "launched, no report".
+  - **Supported** if the premise holds and C and P both hold.
+  - **Not supported** if the premise holds but C or P fails. The RESULT says which part failed.
+- **Effective sample (disclosed).**
+  - The 18 diverging owners are about 7 distinct trajectories. The failing owners that C depends on are 3:
+    - row 12 null/own and null/sham;
+    - row 22's null and no-event owners, which share one exit approach.
+  - The only signed prediction the escape can change is row 12's change kind: own changes, so own − no-U and
+    own − swapped must stay < 0.
+  - In rows 20 and 22, I decides P. Row 40's prediction cannot realistically flip: own does not diverge, so swapped would have
+    to lose more than 480 ticks, and the orbit accounts for about 204 of them.
 - **Descriptive.** For each diverging owner, the RESULT reports its goal, continuation ticks and escape starts next to
   its M4/M4b run, plus the four rows' contrasts next to M4/M4b.
 - **Test.** The analysis was run with the M4/M4b runs standing in for M5, where no escape occurs. It reads S false,
-  I true, C false and P true, and the fix not supported, as it should.
+  I true, C false, P false and the verdict inconclusive, as it should.
 
 ## Launcher, host and budget
 
@@ -108,7 +120,10 @@ recorded in `docs/plans/research-run-2026-12.md`. The GO decision itself is stil
   - In the fast regime a row costs about 540–720 CPU-s, so about 2.4–2.9k for the four.
   - The runner reserves 1,800 per row and admits a row only if the charged total plus 1,800 is at most 43,200. All
     four rows are admitted at fast-regime costs.
-  - Aggregate: about 12.5 of 24 CPU-h now, rising to about 13.3.
+  - Admission: rows 12, 20 and 22 together must charge at most 4,193 CPU-s for row 40 to be admitted. Both the fast
+    and the slow regimes fit that.
+  - Aggregate: the ledger stands at 11.24 CPU-h. With about 1.29 CPU-h of report-based audit and final charges, the
+    total is about 12.5 of 24 CPU-h, rising to about 13.3.
 - **Time box.** Run by 2026-12-07. The paper is not touched.
 
 ## Audit

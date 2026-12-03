@@ -10,10 +10,11 @@ Pre-registered measures (EVIDENCE_ROOT/memory-m5-rNN/family/ against the memory-
   I  identity: every non-diverging owner has the same trace_digest, continuation_ticks, capped_ticks and goal as its
      memory-M4/M4b run;
   C  completion: rows 12 and 22 (incomplete in memory-M4) read complete; rows 20 and 40 still read complete;
-  P  signed predictions: the memory-M4 per-row predictions (analyze_memory_m4 measures, M5 binding), checked and met.
-The fix is supported iff S, I and C hold and every checked signed prediction in the four rows is met. Otherwise it
-is not supported, and the RESULT says which part failed. A row never launched reads 'not run' and a launched row
-without a report 'launched, no report'; both count as failing C.
+  P  signed predictions: all six memory-M4 signed (< 0) change-kind predictions of the four rows (analyze_memory_m4
+     measures, M5 binding) are checked and met. The '= 0' determinism checks are reported separately; I covers them.
+Verdict. S and I are the premise (the screen and deterministic replay). If either fails, or a row has no report or an
+infrastructure stop, the verdict is 'inconclusive'. Otherwise the fix is 'supported' iff C and P hold, and 'not
+supported' if not; the RESULT says which part failed.
 
 Descriptive (reported whatever it shows): for each diverging owner, goal, continuation ticks and escape starts, next
 to its memory-M4/M4b run; the change-kind contrasts of the four rows, next to memory-M4/M4b.
@@ -32,11 +33,15 @@ from scripts import memory_m5_family as m5  # noqa: E402
 
 ROWS = (12, 20, 22, 40)
 BASE_PREFIX = {12: 'memory-m4', 20: 'memory-m4', 22: 'memory-m4', 40: 'memory-m4b'}
-IDENTITY_FIELDS = ('trace_digest', 'continuation_ticks', 'capped_ticks', 'goal')
+IDENTITY_FIELDS = ('trace_digest', 'continuation_ticks', 'capped_ticks', 'goal', 'acquisition_ticks')
+SIGNED_PREDICTIONS = 6  # rows 12 (2), 20 (1), 22 (2), 40 (1)
 
 
 def first_escape_tick(family, run_id):
-    for line in open(Path(family)/'runs'/run_id/'recording/events.jsonl'):
+    path = Path(family)/'runs'/run_id/'recording/events.jsonl'
+    if not path.exists():
+        return 'no recording'
+    for line in open(path):
         if '"memory_escape"' in line:
             event = json.loads(line)
             if event['kind'] == 'memory_decision' and event['detail'].get('kind') == 'memory_escape':
@@ -48,16 +53,19 @@ def analyze(probe, screen, evidence_root):
     if screen.get('diverging_rows') != list(ROWS):
         raise ValueError('Screen does not name the M5 rows')
     reports, launched, rows = {}, set(), []
-    support = {'S': True, 'I': True, 'C': True}
+    support, premise_broken = {'S': True, 'I': True, 'C': True}, []
     for row in ROWS:
         stage_dir = Path(evidence_root)/('memory-m5-r%d' % row)
         family = stage_dir/'family'
         if stage_dir.exists():
             launched.add(row)
         if not (family/'report.json').exists():
-            support.update(S=False, I=False, C=False)
+            support['C'] = False
+            premise_broken.append('row %d has no report' % row)
             continue
         report = reports[row] = json.loads((family/'report.json').read_text())
+        if report.get('infrastructure_stop') is not None:
+            premise_broken.append('row %d infrastructure stop' % row)
         base = json.loads((Path(evidence_root)/('%s-r%d' % (BASE_PREFIX[row], row))/'family/report.json').read_text())
         base_owners = {o['label']: o for o in base['owners']}
         predicted = {d['label']: d['tick'] for d in screen['diverging_owners'][str(row)]}
@@ -85,9 +93,12 @@ def analyze(probe, screen, evidence_root):
     readings = {r['row']: r['reading'] for r in measures['rows']}
     support['C'] &= all(readings.get(row) == 'complete' for row in ROWS)
     checked = measures['substantive_predictions']
-    support['P'] = checked['checked'] > 0 and checked['met'] == checked['checked']
-    return {'schema': 'memory-m5-analysis-v1', 'rows': list(ROWS), 'support': support,
-            'fix_supported': all(support.values()), 'readings': readings, 'measures': measures, 'owners': rows}
+    support['P'] = (checked['specified'] == checked['checked'] == checked['met'] == SIGNED_PREDICTIONS)
+    if not (support['S'] and support['I']):
+        premise_broken.append('screen agreement (S) or identity (I) failed')
+    verdict = ('inconclusive' if premise_broken else 'supported' if support['C'] and support['P'] else 'not supported')
+    return {'schema': 'memory-m5-analysis-v1', 'rows': list(ROWS), 'support': support, 'verdict': verdict,
+            'premise_broken': premise_broken, 'readings': readings, 'measures': measures, 'owners': rows}
 
 
 def main(argv=None):
@@ -100,7 +111,11 @@ def main(argv=None):
     raw = Path(args.probe).read_bytes()
     if hashlib.sha256(raw).hexdigest() != m4.PROBE_SHA256:
         raise SystemExit('Probe file sha256 differs from the pinned block-1 probe')
-    result = analyze(json.loads(raw), json.loads(Path(args.screen).read_text()), args.evidence_root)
+    screen_raw = Path(args.screen).read_bytes()
+    pinned = json.loads((Path(__file__).resolve().parents[1]/'docs/plans/memory-m5-exit-orbit-protocol.json').read_text())
+    if hashlib.sha256(screen_raw).hexdigest() != pinned['escape_screen']['sha256']:
+        raise SystemExit('Screen file sha256 differs from the protocol pin')
+    result = analyze(json.loads(raw), json.loads(screen_raw), args.evidence_root)
     text = json.dumps(result, indent=1, sort_keys=True)+'\n'
     if args.output:
         with open(args.output, 'x') as stream:

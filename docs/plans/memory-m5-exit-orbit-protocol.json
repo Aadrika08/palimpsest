@@ -192,10 +192,10 @@
  },
  "measures": {
   "S": "owners with any memory_escape == screen diverging owners, first escape tick == predicted tick",
-  "I": "every non-diverging owner: trace_digest, continuation_ticks, capped_ticks, goal equal to its M4/M4b run",
+  "I": "every non-diverging owner: trace_digest, continuation_ticks, capped_ticks, goal, acquisition_ticks equal to its M4/M4b run",
   "C": "rows 12 and 22 read complete; rows 20 and 40 still read complete",
-  "P": "every checked signed change-kind prediction in the four rows met",
-  "verdict": "fix supported iff S, I, C and P all hold; otherwise not supported, naming the failing part"
+  "P": "all six signed (<0) change-kind predictions of the four rows checked and met; =0 determinism checks reported separately (covered by I)",
+  "verdict": "premise = S and I; 'inconclusive' if the premise fails or a row has no report or an infrastructure stop; else 'supported' iff C and P, otherwise 'not supported' naming the failing part"
  },
  "analysis": "scripts/analyze_memory_m5.py",
  "launcher": "scripts/run_memory_m5_batch.py",
@@ -212,5 +212,7 @@
   "the registered v3 development phase",
   "population, biological, physical, capability or qualification claims",
   "any workshop-paper result"
- ]
+ ],
+ "effective_sample": "18 diverging owners ~7 distinct trajectories; C depends on 3 failing trajectories; only row 12 change-kind signed predictions can be changed by the escape",
+ "upstream_fly_gym": "8d964599119b420de67ee259434d273651a1a76d (launcher preflight checks it)"
 }

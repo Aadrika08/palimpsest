@@ -4,7 +4,8 @@ DECLARED-EDIT COPY of scripts/run_memory_m4b_batch.py (untouched); tests/test_me
 Edits: ROWS = (12, 20, 22, 40), the rows the exact replay screen (docs/reports/memory-m5/escape-screen.json) says
 diverge; stage memory-M5-rNN, evidence memory-m5-rNN, batch dir memory-m5-batch, decision stage memory-M5; HASHED
 paths of the M5 protocol, manifest, escape runtime, analysis and launcher; driver scripts/memory_m5_family.py and its
-code protocol. The host stop rules of memory-M4b are kept unchanged.
+code protocol; preflight also requires the upstream/fly-gym submodule initialised and clean at UPSTREAM_PIN. The
+host stop rules of memory-M4b are kept unchanged.
 
     python scripts/run_memory_m5_batch.py --decision EVIDENCE/memory-m5-batch/go-decision.json [--dry-run]
 
@@ -90,6 +91,7 @@ def ledger_rows(stage):
 
 
 MIN_FREE_BYTES = int(11.5*2**30)  # driver start floor 10 GiB + one row's ~1.2 GiB raw evidence
+UPSTREAM_PIN = '8d964599119b420de67ee259434d273651a1a76d'  # palimpsest.assets.UPSTREAM_COMMIT
 CODE_PROTOCOL_SHA256 = '19c3ac2f2f0eea17303f08e785f6753f7a162ad112b05c83ec2c632cb4e68879'
 
 
@@ -121,6 +123,11 @@ def preflight(decision):
     dirty = subprocess.check_output(['git', 'status', '--porcelain'], cwd=W, text=True).strip()
     if head != decision['current_tree_head'] or dirty:
         halt('tree not clean at decision head', head=head, dirty=dirty[:500])
+    fly_dir = W/'upstream/fly-gym'
+    fly = (subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=fly_dir, text=True).strip()
+           if (fly_dir/'.git').exists() else None)  # an uninitialised submodule is invisible to git status
+    if fly != UPSTREAM_PIN or subprocess.check_output(['git', 'status', '--porcelain'], cwd=fly_dir, text=True).strip():
+        halt('upstream fly-gym not initialised and clean at its pin', head=fly)
     manifest = (W/'docs/reports/memory-m5/MANIFEST.md').read_text()
     bad = [p for p, s in re.findall(r'\| `([^`]+)` \| `([0-9a-f]{64})` \|', manifest) if sha(p) != s]
     if bad:
