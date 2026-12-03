@@ -1,6 +1,6 @@
 # Research run, December 2026: findings
 
-Written 2026-12-02. The run covers stages v5–v10 (navigation) and memory M0, M1-smoke, M1, M2, M3, M4 and M4b (M2–M4 added the same day; M4b on 2026-12-03).
+Written 2026-12-02. The run covers stages v5–v10 (navigation) and memory M0, M1-smoke, M1, M2, M3, M4, M4b and M5 (M2–M4 added the same day; M4b and M5 on 2026-12-03).
 
 **Governance.** Stage decisions up to v5-S1 were the owner's. From 2026-12-01 they were Claude's, under the owner's
 delegation ("decide yourself for go and no-go this point onwards"). Every stage had:
@@ -229,6 +229,27 @@ audited, PASS WITH NOTES; `docs/reports/memory-m4/`).**
     met.
   - n = 1 per cell. There is no pooled test, and no claim is made beyond the rows run.
 
+**M5: an exit-orbit escape for the reacquire rule (2,661 CPU-s; audited, PASS WITH NOTES; `docs/reports/memory-m5/`).
+Verdict, pre-registered: not supported.**
+
+- **Rule.** When a target is lost abeam (≥ 70°) late in its leg (leg age ≥ 125 ticks), the fly goes straight for 15
+  ticks, then turns hard on the lost side.
+  - The rule reads only the controller's own decisions and its leg clock.
+  - The constants were chosen on the M4 and M4b data, so this is a within-sample fix test.
+- **Exact replay screen.** The recorded commands of all 720 block-1 owners reproduce bit for bit. The trigger diverges
+  in 18 owners, all in rows 12, 20, 22 and 40, and only those rows were run natively.
+- **Result.**
+  - The premise held exactly: the 18 owners escaped at their predicted ticks (S), and the 42 non-diverging owners were
+    bit-identical to M4 and M4b (I).
+  - **Row 22 was rescued:** 6 owners that timed out now reach the goal.
+  - **Row 12 was not:** both of its null owners still time out. C fails, and P fails only because row 12's two
+    predictions could not be checked.
+- **Mechanism (audit).** The escape works through controller lag, which widens the next lap, not through the modelled
+  geometry. A full cycle takes about 88 ticks.
+  - Row 12's first abeam loss came at leg age 114, just under the threshold. The escape fired one lap later, with 81
+    ticks left, and pursuit was cut off about 6–7 ticks short.
+  - An earlier trigger is the obvious next step. That suggestion is post hoc, and it would diverge in many more rows.
+
 ## Budget
 
 Totals from the ledger, plus the earlier report-based charges:
@@ -236,12 +257,12 @@ Totals from the ledger, plus the earlier report-based charges:
 | Lane | Used | Cap |
 | --- | ---: | ---: |
 | navigation | 3,076.9 | 14,400 |
-| memory | 37,207.0 | 43,200 |
+| memory | 39,868.1 | 43,200 |
 | puck | 173.2 | 18,000 |
 | audit (report-based) | 1,222.5 | 3,600 |
 | final (report-based) | 3,450.8 | 7,200 |
 
-Total: about 45,130 CPU-s, or 12.54 of 24 CPU-hours (ledger-charged stages alone: 40,457.1 CPU-s, 11.24 CPU-h).
+Total: about 47,790 CPU-s, or 13.28 of 24 CPU-hours (ledger-charged stages alone: 43,118.2 CPU-s, 11.98 CPU-h).
 
 ## What remains open
 
@@ -253,8 +274,9 @@ Total: about 45,130 CPU-s, or 12.54 of 24 CPU-hours (ledger-charged stages alone
     blocks, two things are needed:
     - a better non-privileged hand-off rule. The current one takes the long way on goal searches with the goal
       behind-left (12 of 58 distinct searches in the block-1 census). It also orbits north exits, which was fatal in
-      2 M4 rows and came within 22 ticks of a timeout in M4b row 40;
-    - lower per-owner overhead, since the v3 block is about 51k CPU-s against the 43.2k lane (5,993 CPU-s are left in it).
+      2 M4 rows and came within 22 ticks of a timeout in M4b row 40. The M5 escape rescued one of the two failing
+      geometries; an earlier trigger is untested;
+    - lower per-owner overhead, since the v3 block is about 51k CPU-s against the 43.2k lane (3,332 CPU-s are left in it).
 - **Puck v4:** stopped after scene-ID admission (173 CPU-s charged); no training. It uses the same analytic teacher, so the navigation findings likely apply.
 - **Owner and co-author gates:** the paper submission (due 2026-12-10), the Apache-2.0 attestations, the six-artwork
   review, second-machine reproduction and a public archive.

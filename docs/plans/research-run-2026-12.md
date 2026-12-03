@@ -146,9 +146,20 @@ The paper is merged and belongs to the owner. Do not touch it.
        - It needs its own manifest, AI review and GO, made by Claude under the delegation, and it is planned for
          2026-12-04 to 07.
        - It does not touch the paper.
+- **memory-M5 complete and audited (2026-12-03, PASS WITH NOTES).** `docs/reports/memory-m5/RESULT.md`.
+  - **Stage.** Protocol in PR #210. The pre-GO review was NO-GO until the fly-gym submodule was fixed, then APPROVE
+    WITH CHANGES. The delta review was APPROVE WITH CHANGES. GO at `07f1305`; decision sha `10cfe2d9`.
+  - **Run.** 19:11–20:27 IST, 2,661.086 CPU-s, with no HALT.
+  - **Verdict: not supported.** S and I held exactly. C failed because row 12 still times out; P failed only because
+    row 12's two predictions were unchecked.
+  - **Rows.** Row 22 was rescued (6 owners). Row 40 went from 800 to 747 ticks. Row 20 added 2 ticks.
+  - **Mechanism (audit).** The escape works through controller lag. Row 12's escape fired too late: first abeam loss
+    at leg age 114, escape at age 219, 81 ticks left.
+  - **Budget.** Memory lane 39,868.087 of 43,200 (3,332 left). Ledger 11.98 CPU-h; about 13.28 aggregate.
+  - **No further native memory stage in this run.** An earlier trigger would diverge in far more rows than the lane can
+    fund.
 - **Next action:**
-  1. Draft the memory-M5 protocol: diagnose the orbit, define the rule change, build the zero-CPU screen, set the
-     pass rule.
+  1. Merge PR #210 only when every check is completed and successful on the exact head.
   2. Refresh the final follow-up report by 2026-12-11.
   3. Owner actions: confirm Aadrika's reviews, read the paper, submit by 2026-12-09, and close the co-author gates.
 
