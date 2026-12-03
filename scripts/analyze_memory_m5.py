@@ -7,13 +7,13 @@ block-1 row is provably unchanged by the escape runtime and is not rerun.
 Pre-registered measures (EVIDENCE_ROOT/memory-m5-rNN/family/ against the memory-M4/M4b runs of the same rows):
   S  screen agreement: in each row, the owners with any memory_escape decision are exactly the screen's diverging
      owners, and each one's first memory_escape tick equals the screen's predicted tick;
-  I  identity: every non-diverging owner has the same trace_digest, continuation_ticks, capped_ticks and goal as its
-     memory-M4/M4b run;
+  I  identity: every non-diverging owner has the same trace_digest, continuation_ticks, capped_ticks, goal and
+     acquisition_ticks as its memory-M4/M4b run;
   C  completion: rows 12 and 22 (incomplete in memory-M4) read complete; rows 20 and 40 still read complete;
   P  signed predictions: all six memory-M4 signed (< 0) change-kind predictions of the four rows (analyze_memory_m4
      measures, M5 binding) are checked and met. The '= 0' determinism checks are reported separately; I covers them.
 Verdict. S and I are the premise (the screen and deterministic replay). If either fails, or a row has no report or an
-infrastructure stop, the verdict is 'inconclusive'. Otherwise the fix is 'supported' iff C and P hold, and 'not
+infrastructure stop, a status other than complete or unattempted owners, the verdict is 'inconclusive'. Otherwise the fix is 'supported' iff C and P hold, and 'not
 supported' if not; the RESULT says which part failed.
 
 Descriptive (reported whatever it shows): for each diverging owner, goal, continuation ticks and escape starts, next
@@ -38,6 +38,8 @@ SIGNED_PREDICTIONS = 6  # rows 12 (2), 20 (1), 22 (2), 40 (1)
 
 
 def first_escape_tick(family, run_id):
+    if run_id is None:  # an unattempted owner has no run
+        return 'no recording'
     path = Path(family)/'runs'/run_id/'recording/events.jsonl'
     if not path.exists():
         return 'no recording'
@@ -64,8 +66,9 @@ def analyze(probe, screen, evidence_root):
             premise_broken.append('row %d has no report' % row)
             continue
         report = reports[row] = json.loads((family/'report.json').read_text())
-        if report.get('infrastructure_stop') is not None:
-            premise_broken.append('row %d infrastructure stop' % row)
+        if (report.get('infrastructure_stop') is not None or report.get('status') != 'complete'
+                or report.get('unattempted')):
+            premise_broken.append('row %d infrastructure stop, incomplete status or unattempted owners' % row)
         base = json.loads((Path(evidence_root)/('%s-r%d' % (BASE_PREFIX[row], row))/'family/report.json').read_text())
         base_owners = {o['label']: o for o in base['owners']}
         predicted = {d['label']: d['tick'] for d in screen['diverging_owners'][str(row)]}

@@ -172,6 +172,10 @@ class M5CodeTests(unittest.TestCase):
         from scripts import run_memory_m5_batch as batch
         self.assertEqual(batch.UPSTREAM_PIN, UPSTREAM_COMMIT)
 
+    def test_unattempted_owner_has_no_recording(self):
+        self.assertEqual(a5.first_escape_tick('/nonexistent', None), 'no recording')
+        self.assertEqual(a5.first_escape_tick('/nonexistent', 'run'), 'no recording')
+
     def test_committed_screen_names_the_m5_rows(self):
         screen = json.loads((ROOT/'docs/reports/memory-m5/escape-screen.json').read_text())
         self.assertEqual(screen['diverging_rows'], [12, 20, 22, 40])

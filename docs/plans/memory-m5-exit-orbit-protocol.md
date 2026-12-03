@@ -74,8 +74,8 @@ recorded in `docs/plans/research-run-2026-12.md`. The GO decision itself is stil
 
 - **S, screen agreement.** In each row, the owners that record any `memory_escape` are exactly the screen's
   diverging owners. Each one's first `memory_escape` tick equals the predicted tick.
-- **I, identity.** Every non-diverging owner has the same `trace_digest`, continuation ticks, capped ticks and goal
-  as its M4/M4b run.
+- **I, identity.** Every non-diverging owner has the same `trace_digest`, continuation ticks, capped ticks, goal and
+  acquisition ticks as its M4/M4b run.
 - **C, completion.** Rows 12 and 22 read complete, and rows 20 and 40 still read complete.
 - **P, predictions.** All six signed (< 0) predictions in the four rows are checked and met. These are the
   memory-M4 per-row change-kind predictions, unchanged:
@@ -85,7 +85,8 @@ recorded in `docs/plans/research-run-2026-12.md`. The GO decision itself is stil
   - row 40: own − swapped < 0.
   - The "= 0" determinism checks (own − no-U in rows 20 and 40) are reported separately, and I covers them.
 - **Verdict.** S and I are the premise: the screen, and deterministic replay.
-  - **Inconclusive** if either fails, or if any row has no report or an infrastructure stop. A row never launched reads
+  - **Inconclusive** if either fails, or if any row has no report, an infrastructure stop, a status other than
+    complete, or unattempted owners. A row never launched reads
     "not run", and a launched row without a report reads "launched, no report".
   - **Supported** if the premise holds and C and P both hold.
   - **Not supported** if the premise holds but C or P fails. The RESULT says which part failed.
