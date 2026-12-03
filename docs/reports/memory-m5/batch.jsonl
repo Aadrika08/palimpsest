@@ -1,0 +1,14 @@
+{"event": "dry-run", "row": 12, "command": ["/home/utkarsh/Work/shraddha/palimpsest/.venv/bin/python", "/home/utkarsh/Work/shraddha/palimpsest/.worktrees/memory-m5/scripts/run_research_stage.py", "--lane", "memory", "--stage", "memory-M5-r12", "--cpu-quota-k", "1", "--runtime-max-sec", "1795", "--worst-case-cpu", "1800", "--ledger", "/home/utkarsh/.local/state/palimpsest/research-ledger.jsonl", "--go-record", "/home/utkarsh/Work/shraddha/palimpsest-authored-test-evidence/memory-m5-r12/go-M5-r12.json", "--receipt-dir", "/home/utkarsh/Work/shraddha/palimpsest-authored-test-evidence/memory-m5-r12/receipt", "--", "/usr/bin/env", "PYTHONDONTWRITEBYTECODE=1", "CUDA_VISIBLE_DEVICES=", "MUJOCO_GL=egl", "OMP_NUM_THREADS=1", "OPENBLAS_NUM_THREADS=1", "MKL_NUM_THREADS=1", "NUMEXPR_NUM_THREADS=1", "PYTHONPATH=/home/utkarsh/Work/shraddha/palimpsest/.worktrees/memory-m5/src:/home/utkarsh/Work/shraddha/palimpsest/.worktrees/memory-m5/scripts", "/home/utkarsh/Work/shraddha/palimpsest/.venv/bin/python", "-B", "/home/utkarsh/Work/shraddha/palimpsest/.worktrees/memory-m5/scripts/memory_m5_family.py", "--stage", "family", "--row", "12", "--repo", "/home/utkarsh/Work/shraddha/palimpsest/.worktrees/memory-m5", "--assets", "/home/utkarsh/Work/shraddha/palimpsest/data/assets/flynn", "--output", "/home/utkarsh/Work/shraddha/palimpsest-authored-test-evidence/memory-m5-r12/family", "--phase-root", "/home/utkarsh/Work/shraddha/palimpsest-authored-test-evidence/memory-m5-r12"], "at": 1796305242.019001}
+{"event": "launch", "row": 12, "at": 1796305246.5122585}
+{"event": "done", "row": 12, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796306321.7994728}
+{"event": "host-speed", "row": 12, "cpu_ms_per_tick": 50.10740566898197, "at": 1796306321.8017128}
+{"event": "launch", "row": 20, "at": 1796306321.892274}
+{"event": "done", "row": 20, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796307363.0365717}
+{"event": "host-speed", "row": 20, "cpu_ms_per_tick": 43.898296531413614, "at": 1796307363.0388317}
+{"event": "launch", "row": 22, "at": 1796307363.1208146}
+{"event": "done", "row": 22, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796308355.355701}
+{"event": "host-speed", "row": 22, "cpu_ms_per_tick": 45.21972936181683, "at": 1796308355.3572707}
+{"event": "launch", "row": 40, "at": 1796308355.4309292}
+{"event": "done", "row": 40, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796309253.5925655}
+{"event": "host-speed", "row": 40, "cpu_ms_per_tick": 44.72126871628113, "at": 1796309253.5938222}
+{"event": "batch-complete", "at": 1796309253.5938685}
