@@ -1,0 +1,76 @@
+{"event": "dry-run", "row": 4, "command": ["/home/utkarsh/Work/shraddha/palimpsest/.venv/bin/python", "/home/utkarsh/Work/shraddha/palimpsest/.worktrees/memory-m4b/scripts/run_research_stage.py", "--lane", "memory", "--stage", "memory-M4b-r4", "--cpu-quota-k", "1", "--runtime-max-sec", "1795", "--worst-case-cpu", "1800", "--ledger", "/home/utkarsh/.local/state/palimpsest/research-ledger.jsonl", "--go-record", "/home/utkarsh/Work/shraddha/palimpsest-authored-test-evidence/memory-m4b-r4/go-M4b-r4.json", "--receipt-dir", "/home/utkarsh/Work/shraddha/palimpsest-authored-test-evidence/memory-m4b-r4/receipt", "--", "/usr/bin/env", "PYTHONDONTWRITEBYTECODE=1", "CUDA_VISIBLE_DEVICES=", "MUJOCO_GL=egl", "OMP_NUM_THREADS=1", "OPENBLAS_NUM_THREADS=1", "MKL_NUM_THREADS=1", "NUMEXPR_NUM_THREADS=1", "PYTHONPATH=/home/utkarsh/Work/shraddha/palimpsest/.worktrees/memory-m4b/src:/home/utkarsh/Work/shraddha/palimpsest/.worktrees/memory-m4b/scripts", "/home/utkarsh/Work/shraddha/palimpsest/.venv/bin/python", "-B", "/home/utkarsh/Work/shraddha/palimpsest/.worktrees/memory-m4b/scripts/memory_m4_family.py", "--stage", "family", "--row", "4", "--repo", "/home/utkarsh/Work/shraddha/palimpsest/.worktrees/memory-m4b", "--assets", "/home/utkarsh/Work/shraddha/palimpsest/data/assets/flynn", "--output", "/home/utkarsh/Work/shraddha/palimpsest-authored-test-evidence/memory-m4b-r4/family", "--phase-root", "/home/utkarsh/Work/shraddha/palimpsest-authored-test-evidence/memory-m4b-r4"], "at": 1796235469.9035387}
+{"event": "launch", "row": 4, "at": 1796235474.814357}
+{"event": "done", "row": 4, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796236572.7862968}
+{"event": "host-speed", "row": 4, "cpu_ms_per_tick": 64.0676901920083, "at": 1796236572.787714}
+{"event": "halt", "reason": "slow host regime", "row": 4, "cpu_ms_per_tick": 64.0676901920083, "at": 1796236572.7878108}
+{"event": "dry-run", "row": 16, "command": ["/home/utkarsh/Work/shraddha/palimpsest/.venv/bin/python", "/home/utkarsh/Work/shraddha/palimpsest/.worktrees/memory-m4b/scripts/run_research_stage.py", "--lane", "memory", "--stage", "memory-M4b-r16", "--cpu-quota-k", "1", "--runtime-max-sec", "1795", "--worst-case-cpu", "1800", "--ledger", "/home/utkarsh/.local/state/palimpsest/research-ledger.jsonl", "--go-record", "/home/utkarsh/Work/shraddha/palimpsest-authored-test-evidence/memory-m4b-r16/go-M4b-r16.json", "--receipt-dir", "/home/utkarsh/Work/shraddha/palimpsest-authored-test-evidence/memory-m4b-r16/receipt", "--", "/usr/bin/env", "PYTHONDONTWRITEBYTECODE=1", "CUDA_VISIBLE_DEVICES=", "MUJOCO_GL=egl", "OMP_NUM_THREADS=1", "OPENBLAS_NUM_THREADS=1", "MKL_NUM_THREADS=1", "NUMEXPR_NUM_THREADS=1", "PYTHONPATH=/home/utkarsh/Work/shraddha/palimpsest/.worktrees/memory-m4b/src:/home/utkarsh/Work/shraddha/palimpsest/.worktrees/memory-m4b/scripts", "/home/utkarsh/Work/shraddha/palimpsest/.venv/bin/python", "-B", "/home/utkarsh/Work/shraddha/palimpsest/.worktrees/memory-m4b/scripts/memory_m4_family.py", "--stage", "family", "--row", "16", "--repo", "/home/utkarsh/Work/shraddha/palimpsest/.worktrees/memory-m4b", "--assets", "/home/utkarsh/Work/shraddha/palimpsest/data/assets/flynn", "--output", "/home/utkarsh/Work/shraddha/palimpsest-authored-test-evidence/memory-m4b-r16/family", "--phase-root", "/home/utkarsh/Work/shraddha/palimpsest-authored-test-evidence/memory-m4b-r16"], "at": 1796274017.4485552}
+{"event": "launch", "row": 16, "at": 1796274022.3407342}
+{"event": "done", "row": 16, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796274810.9370208}
+{"event": "host-speed", "row": 16, "cpu_ms_per_tick": 40.66697789733896, "at": 1796274810.9379668}
+{"event": "launch", "row": 14, "at": 1796274810.995522}
+{"event": "done", "row": 14, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796275577.0055325}
+{"event": "host-speed", "row": 14, "cpu_ms_per_tick": 41.525723624645124, "at": 1796275577.0064337}
+{"event": "launch", "row": 29, "at": 1796275577.078366}
+{"event": "done", "row": 29, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796276350.262373}
+{"event": "host-speed", "row": 29, "cpu_ms_per_tick": 41.54722075757576, "at": 1796276350.2633998}
+{"event": "launch", "row": 38, "at": 1796276350.3219151}
+{"event": "done", "row": 38, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796277154.524455}
+{"event": "host-speed", "row": 38, "cpu_ms_per_tick": 41.90975009299903, "at": 1796277154.525538}
+{"event": "launch", "row": 43, "at": 1796277154.5914752}
+{"event": "done", "row": 43, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796278020.6121616}
+{"event": "host-speed", "row": 43, "cpu_ms_per_tick": 40.88456713853766, "at": 1796278020.6131027}
+{"event": "launch", "row": 37, "at": 1796278020.6970685}
+{"event": "done", "row": 37, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796278828.4052505}
+{"event": "host-speed", "row": 37, "cpu_ms_per_tick": 41.181303814616754, "at": 1796278828.4075773}
+{"event": "launch", "row": 42, "at": 1796278828.4664805}
+{"event": "done", "row": 42, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796279659.0187874}
+{"event": "host-speed", "row": 42, "cpu_ms_per_tick": 40.82475476493011, "at": 1796279659.0200784}
+{"event": "launch", "row": 35, "at": 1796279659.0775104}
+{"event": "done", "row": 35, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796280453.047125}
+{"event": "host-speed", "row": 35, "cpu_ms_per_tick": 42.151693674856254, "at": 1796280453.0478475}
+{"event": "launch", "row": 9, "at": 1796280453.1041167}
+{"event": "done", "row": 9, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796281258.8569689}
+{"event": "host-speed", "row": 9, "cpu_ms_per_tick": 40.616424126172205, "at": 1796281258.8580263}
+{"event": "launch", "row": 28, "at": 1796281258.919552}
+{"event": "done", "row": 28, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796282029.2006762}
+{"event": "host-speed", "row": 28, "cpu_ms_per_tick": 45.355954050982305, "at": 1796282029.2023377}
+{"event": "launch", "row": 27, "at": 1796282029.319584}
+{"event": "done", "row": 27, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796282852.6044896}
+{"event": "host-speed", "row": 27, "cpu_ms_per_tick": 40.92459380730709, "at": 1796282852.6057274}
+{"event": "launch", "row": 40, "at": 1796282852.7106423}
+{"event": "done", "row": 40, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796283752.7123146}
+{"event": "host-speed", "row": 40, "cpu_ms_per_tick": 45.008512882803295, "at": 1796283752.7134774}
+{"event": "launch", "row": 41, "at": 1796283752.8044767}
+{"event": "done", "row": 41, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796284607.1794734}
+{"event": "host-speed", "row": 41, "cpu_ms_per_tick": 44.744375840447226, "at": 1796284607.1804805}
+{"event": "launch", "row": 47, "at": 1796284607.296851}
+{"event": "done", "row": 47, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796285374.98059}
+{"event": "host-speed", "row": 47, "cpu_ms_per_tick": 43.70336115062431, "at": 1796285374.9816716}
+{"event": "launch", "row": 23, "at": 1796285375.050131}
+{"event": "done", "row": 23, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796286185.858829}
+{"event": "host-speed", "row": 23, "cpu_ms_per_tick": 42.71827004313551, "at": 1796286185.86016}
+{"event": "launch", "row": 34, "at": 1796286185.928622}
+{"event": "done", "row": 34, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796286974.7657325}
+{"event": "host-speed", "row": 34, "cpu_ms_per_tick": 42.601559013282724, "at": 1796286974.7665124}
+{"event": "launch", "row": 5, "at": 1796286974.8785129}
+{"event": "done", "row": 5, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796287804.948956}
+{"event": "host-speed", "row": 5, "cpu_ms_per_tick": 42.51576590066716, "at": 1796287804.9500175}
+{"event": "launch", "row": 44, "at": 1796287805.0178683}
+{"event": "done", "row": 44, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796288659.3212197}
+{"event": "host-speed", "row": 44, "cpu_ms_per_tick": 44.68339190636475, "at": 1796288659.3224118}
+{"event": "launch", "row": 17, "at": 1796288659.3935096}
+{"event": "done", "row": 17, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796289476.5276031}
+{"event": "host-speed", "row": 17, "cpu_ms_per_tick": 40.34189163097917, "at": 1796289476.528874}
+{"event": "launch", "row": 19, "at": 1796289476.5927584}
+{"event": "done", "row": 19, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796290360.288068}
+{"event": "host-speed", "row": 19, "cpu_ms_per_tick": 45.884296007138076, "at": 1796290360.2897105}
+{"event": "launch", "row": 11, "at": 1796290360.424529}
+{"event": "done", "row": 11, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796291306.2861636}
+{"event": "host-speed", "row": 11, "cpu_ms_per_tick": 50.574685711996146, "at": 1796291306.287834}
+{"event": "launch", "row": 2, "at": 1796291306.3962727}
+{"event": "done", "row": 2, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796292269.5907283}
+{"event": "host-speed", "row": 2, "cpu_ms_per_tick": 47.9385693654267, "at": 1796292269.5931919}
+{"event": "launch", "row": 8, "at": 1796292269.6946619}
+{"event": "done", "row": 8, "rc": 0, "receipt_ok": true, "detail": {"complete": true, "drained": true, "returncode": 0, "survivors_killed": [], "charged_rows": 1}, "at": 1796293329.948676}
+{"event": "host-speed", "row": 8, "cpu_ms_per_tick": 53.786475014872096, "at": 1796293329.9505656}
+{"event": "batch-complete", "at": 1796293329.950682}
