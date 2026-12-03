@@ -1,0 +1,29 @@
+{
+ "decision": "GO",
+ "lane": "memory",
+ "stage": "memory-M4b-r8",
+ "current_tree_head": "84c3b02cd7841118ada765e1d64d92af911c06f4",
+ "cpu_quota_k": 1,
+ "scientific_attempt": true,
+ "label": "feasibility (the remaining 24 rows of unregistered development block 1, completing its census; not the registered v3 development phase)",
+ "granted_by": "Claude (AI) under owner delegation of 2026-12-01",
+ "owner_delegation_words": "decide yourself for go and no-go this point onwards",
+ "owner_context": {
+  "claude_offer": "If you want the other 24 block-1 rows run, switch the laptop's power profile to balanced first and tell me.",
+  "owner_reply": "switched to performance",
+  "note": "the reply meets the revisit condition of the PR #206 NO-GO; the GO itself is Claude's under the delegation"
+ },
+ "basis": "pre-GO review APPROVE WITH CHANGES (10f8c739), fixes applied, delta review APPROVE (84c3b02); CI green on the exact head; targeted tests 22 passed",
+ "ai_review_note": "AI review is recorded as AI review, not human acceptance",
+ "granted_at": "2026-12-02",
+ "code_protocol_sha256": "e0e73aa5756dfb0a11f54fd856fd0fa1f33ecc779aebb0fe791bd8dc65420b36",
+ "protocol_sha256": "221f48364d5be521d846811495c636c46d8685a784fb27bc683fd43168750661",
+ "protocol_md_sha256": "a060a8c7f0e8df40358c0800ba2df3f84fc11f00dbacb27715f716136e89e6bf",
+ "manifest_sha256": "303f4aa779e23f350d6d324ca0f6287ef235ce8aa0176fd633e9627360a0bc23",
+ "runtime_sha256": "55d4cdf5e4e1e2860e910d35188ceee9e31ac23bbc20f235852dd1efb50eaa0a",
+ "analysis_sha256": "15f7b8d9bb029a5670723c6c26e55b51a79b2a0c645ea1723423dd20dec3ea2f",
+ "probe_sha256": "1f9e30070aec9388f3379a5d0f3bf0b13f5fd4839e0ed3fe6bbf775af81463c7",
+ "launcher_sha256": "67453067f364f4811b0ed7015c3e30b07b6a42ff3e2e07e5b311da0639ee6972",
+ "row": 8,
+ "batch_decision_sha256": "525041c9f6b203590ff1703003d187ddf3d42a1294df04541f536de39166e069"
+}

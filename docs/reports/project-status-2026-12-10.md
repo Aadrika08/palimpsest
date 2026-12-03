@@ -1,4 +1,4 @@
-# Palimpsest: closing status (first written 2 December 2026; updated the same evening after the research run's navigation v8–v10 and memory M0–M4 stages; for the 10 December 2026 deadline)
+# Palimpsest: closing status (first written 2 December 2026; updated the same evening after the research run's navigation v8–v10 and memory M0–M4 stages, and on 3 December after memory-M4b; for the 10 December 2026 deadline)
 
 This report records what the project shows, what it does not show, and which gates remain open. It closes the
 research work scoped by the owner on 1 December 2026: submit the paper, and run navigation v5 to a pass or fail.
@@ -63,11 +63,18 @@ It also covers the 10-day research run that followed: navigation v8–v10 and me
   - the zero-CPU probe matched **288/288** native first commitments;
   - every checked signed prediction was met, in **22/22** rows;
   - **11/11** determinism checks.
-- **Across M2–M4:** 28 families from two development blocks have run, and 26 are complete.
+- **M4b (2026-12-03).** The remaining 24 rows of block 1, which completes the census:
+  - **24/24** complete (95% CI 0.858–1.000);
+  - the probe matched **288/288** commitments;
+  - **35/35** signed predictions were met, in **24/24** rows;
+  - **13/13** determinism checks.
+  - Census of all 48 rows: **46/48** complete, **576/576** agreement, and **68/68** checked predictions met.
+  - Row 40, on a north exit that was not pre-named, orbited its exit and arrived 22 ticks before a timeout.
+- **Across M2–M4b:** 52 families from two development blocks have run, and 50 are complete.
 - **Caveats:**
   - n = 1 per cell, and there is no pooled test.
   - Predictions within a row are not independent.
-  - The reacquire rule still goes the long way on some goal searches (7 of 32 distinct searches in M4).
+  - The reacquire rule still goes the long way on some goal searches (12 of 58 physically distinct searches in the block-1 census), and it orbits north exits.
   - M4's two incomplete rows share one exit geometry.
 - **Not claimed:** the registered v3 phases, a population effect, or any capability or qualification.
 
@@ -85,10 +92,10 @@ It also covers the 10-day research run that followed: navigation v8–v10 and me
   - Measured cost: the v3 development block would take about 51k CPU-s, 1.19 times the 43.2k memory lane. Fixed
     per-owner overhead is about 83% of that.
   - A warm-fork or reused-owner contract would be needed first. So would a better non-privileged hand-off rule.
-  - The remaining 24 block-1 rows were not run: Claude decided NO-GO under the delegation, on lane headroom and the
-    host's power profile.
+  - The remaining 24 block-1 rows were first held back by a NO-GO. After the owner restored the performance profile,
+    they ran as memory-M4b.
 - **Owner decisions on memory:**
-  - whether M2–M4 enter the paper (freeze 2026-12-08);
+  - whether M2–M4b enter the paper (freeze 2026-12-08);
   - whether a registered phase excludes block-0 rows 4, 9, 17 and 42, which M1–M3 ran under a different runtime and
     4 of 9 conditions.
 - **Owner and co-author gates (only the owner or Aadrika can close these):**
@@ -107,10 +114,10 @@ It also covers the 10-day research run that followed: navigation v8–v10 and me
 | puck | 18,000 | 173.2 |
 | audit | 3,600 | 1,222.5 (report-based) |
 | final | 7,200 | 3,450.8 (report-based) |
-| memory | 43,200 | 22,870.0 |
+| memory | 43,200 | 37,207.0 |
 
-The total is about 30,793 CPU-s, or 8.55 of the 24 aggregate CPU-hours. Ledger-charged stages alone come to
-26,120.1 CPU-s. No paid compute was used.
+The total is about 45,130 CPU-s, or 12.54 of the 24 aggregate CPU-hours. Ledger-charged stages alone come to
+40,457.1 CPU-s. No paid compute was used.
 
 ## Governance record
 
@@ -134,3 +141,8 @@ The total is about 30,793 CPU-s, or 8.55 of the 24 aggregate CPU-hours. Ledger-c
     clean runner is the gate.
   - The M4 batch ran partly on battery, with a low-battery suspend. Its cost rose 45%, but its results did not change,
     because the simulation is deterministic.
+  - **M4b halted after row 4** on its pre-registered host rule, because the CPU was clamped at 3.2 GHz.
+    - It was resumed once after the clamp cleared. The resume met the rule in substance but not its letter: the cause
+      was seen in sysfs, not in the journal or upower history, and the clamp's source is unidentified.
+    - The decision note's timestamps are wrong. The RESULT gives the correct ones.
+    - Whether the deviation is acceptable is the owner's call.
