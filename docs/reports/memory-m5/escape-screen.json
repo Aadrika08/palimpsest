@@ -1,0 +1,5257 @@
+{
+ "constants": {
+  "escape_ticks": 15,
+  "lost_bearing_deg": 70.0,
+  "min_leg_ticks": 125
+ },
+ "diverging_owner_count": 18,
+ "diverging_owners": {
+  "12": [
+   {
+    "label": "change/own",
+    "leg_age": 166,
+    "target": "z-exit",
+    "tick": 985
+   },
+   {
+    "label": "change/sham",
+    "leg_age": 166,
+    "target": "z-exit",
+    "tick": 985
+   },
+   {
+    "label": "null/own",
+    "leg_age": 219,
+    "target": "z-exit",
+    "tick": 1037
+   },
+   {
+    "label": "null/sham",
+    "leg_age": 219,
+    "target": "z-exit",
+    "tick": 1037
+   }
+  ],
+  "20": [
+   {
+    "label": "no-event/no-U",
+    "leg_age": 136,
+    "target": "z-exit",
+    "tick": 998
+   },
+   {
+    "label": "no-event/own",
+    "leg_age": 136,
+    "target": "z-exit",
+    "tick": 998
+   },
+   {
+    "label": "no-event/sham",
+    "leg_age": 136,
+    "target": "z-exit",
+    "tick": 998
+   },
+   {
+    "label": "no-event/swapped",
+    "leg_age": 136,
+    "target": "z-exit",
+    "tick": 998
+   },
+   {
+    "label": "null/no-U",
+    "leg_age": 136,
+    "target": "z-exit",
+    "tick": 998
+   },
+   {
+    "label": "null/own",
+    "leg_age": 136,
+    "target": "z-exit",
+    "tick": 998
+   },
+   {
+    "label": "null/sham",
+    "leg_age": 136,
+    "target": "z-exit",
+    "tick": 998
+   }
+  ],
+  "22": [
+   {
+    "label": "no-event/no-U",
+    "leg_age": 160,
+    "target": "z-exit",
+    "tick": 978
+   },
+   {
+    "label": "no-event/own",
+    "leg_age": 160,
+    "target": "z-exit",
+    "tick": 978
+   },
+   {
+    "label": "no-event/sham",
+    "leg_age": 160,
+    "target": "z-exit",
+    "tick": 978
+   },
+   {
+    "label": "no-event/swapped",
+    "leg_age": 160,
+    "target": "z-exit",
+    "tick": 978
+   },
+   {
+    "label": "null/no-U",
+    "leg_age": 160,
+    "target": "z-exit",
+    "tick": 978
+   },
+   {
+    "label": "null/swapped",
+    "leg_age": 160,
+    "target": "z-exit",
+    "tick": 978
+   }
+  ],
+  "40": [
+   {
+    "label": "change/swapped",
+    "leg_age": 184,
+    "target": "a-exit",
+    "tick": 1237
+   }
+  ]
+ },
+ "diverging_rows": [
+  12,
+  20,
+  22,
+  40
+ ],
+ "lost_abeam_onsets": 133,
+ "native_work": false,
+ "onset_leg_age_max_below_threshold": 114,
+ "onset_leg_age_min_at_or_above_threshold": 136,
+ "owners": [
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 0,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 0,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 0,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 0,
+   "row": 0,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 0,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 0,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 0,
+   "row": 0,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 0,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 0,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 0,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 0,
+   "row": 0,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 0,
+   "row": 0,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 0,
+   "row": 0,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 0,
+   "row": 0,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 0,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 1,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 1,
+   "row": 1,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 1,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 1,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 1,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 1,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 1,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 1,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 1,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 1,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 1,
+   "row": 1,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 0,
+   "row": 1,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 0,
+   "row": 1,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 0,
+   "row": 1,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 0,
+   "row": 1,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 10,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 1,
+   "row": 10,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 10,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 10,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 10,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 10,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 0,
+   "row": 10,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 0,
+   "row": 10,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 0,
+   "row": 10,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 10,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 0,
+   "row": 10,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 10,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 0,
+   "row": 10,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 0,
+   "row": 10,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 10,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 12,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 12,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 12,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 12,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 12,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": {
+    "leg_age": 219,
+    "target": "z-exit",
+    "tick": 1037
+   },
+   "label": "null/sham",
+   "lost_abeam_onsets": 2,
+   "row": 12,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": {
+    "leg_age": 166,
+    "target": "z-exit",
+    "tick": 985
+   },
+   "label": "change/own",
+   "lost_abeam_onsets": 2,
+   "row": 12,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": {
+    "leg_age": 219,
+    "target": "z-exit",
+    "tick": 1037
+   },
+   "label": "null/own",
+   "lost_abeam_onsets": 2,
+   "row": 12,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 12,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 0,
+   "row": 12,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 12,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": {
+    "leg_age": 166,
+    "target": "z-exit",
+    "tick": 985
+   },
+   "label": "change/sham",
+   "lost_abeam_onsets": 2,
+   "row": 12,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 12,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 0,
+   "row": 12,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 12,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 13,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 1,
+   "row": 13,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 13,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 13,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 1,
+   "row": 13,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 0,
+   "row": 13,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 1,
+   "row": 13,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 0,
+   "row": 13,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 13,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 13,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 13,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 13,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 13,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 1,
+   "row": 13,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 13,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 15,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 15,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 0,
+   "row": 15,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 15,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 0,
+   "row": 15,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 15,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 1,
+   "row": 15,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 15,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 0,
+   "row": 15,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 15,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 0,
+   "row": 15,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 0,
+   "row": 15,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 15,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 0,
+   "row": 15,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 15,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 0,
+   "row": 18,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 0,
+   "row": 18,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 0,
+   "row": 18,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 18,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 18,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 0,
+   "row": 18,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 18,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 18,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 18,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 18,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 0,
+   "row": 18,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 0,
+   "row": 18,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 18,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 18,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 18,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 20,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 20,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 0,
+   "row": 20,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": {
+    "leg_age": 136,
+    "target": "z-exit",
+    "tick": 998
+   },
+   "label": "null/no-U",
+   "lost_abeam_onsets": 2,
+   "row": 20,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": {
+    "leg_age": 136,
+    "target": "z-exit",
+    "tick": 998
+   },
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 2,
+   "row": 20,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 20,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": {
+    "leg_age": 136,
+    "target": "z-exit",
+    "tick": 998
+   },
+   "label": "null/sham",
+   "lost_abeam_onsets": 2,
+   "row": 20,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 20,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 20,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 0,
+   "row": 20,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": {
+    "leg_age": 136,
+    "target": "z-exit",
+    "tick": 998
+   },
+   "label": "null/own",
+   "lost_abeam_onsets": 2,
+   "row": 20,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 20,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": {
+    "leg_age": 136,
+    "target": "z-exit",
+    "tick": 998
+   },
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 2,
+   "row": 20,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": {
+    "leg_age": 136,
+    "target": "z-exit",
+    "tick": 998
+   },
+   "label": "no-event/own",
+   "lost_abeam_onsets": 2,
+   "row": 20,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": {
+    "leg_age": 136,
+    "target": "z-exit",
+    "tick": 998
+   },
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 2,
+   "row": 20,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 0,
+   "row": 21,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 21,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 21,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 0,
+   "row": 21,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 21,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 0,
+   "row": 21,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 21,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 21,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 21,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 0,
+   "row": 21,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 0,
+   "row": 21,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 0,
+   "row": 21,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 21,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 21,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 21,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 0,
+   "row": 22,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 0,
+   "row": 22,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 22,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 22,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": {
+    "leg_age": 160,
+    "target": "z-exit",
+    "tick": 978
+   },
+   "label": "null/no-U",
+   "lost_abeam_onsets": 3,
+   "row": 22,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 0,
+   "row": 22,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 22,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 22,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": {
+    "leg_age": 160,
+    "target": "z-exit",
+    "tick": 978
+   },
+   "label": "null/swapped",
+   "lost_abeam_onsets": 3,
+   "row": 22,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": {
+    "leg_age": 160,
+    "target": "z-exit",
+    "tick": 978
+   },
+   "label": "no-event/own",
+   "lost_abeam_onsets": 3,
+   "row": 22,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": {
+    "leg_age": 160,
+    "target": "z-exit",
+    "tick": 978
+   },
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 3,
+   "row": 22,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 0,
+   "row": 22,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": {
+    "leg_age": 160,
+    "target": "z-exit",
+    "tick": 978
+   },
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 3,
+   "row": 22,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 22,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": {
+    "leg_age": 160,
+    "target": "z-exit",
+    "tick": 978
+   },
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 3,
+   "row": 22,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 0,
+   "row": 24,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 24,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 24,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 0,
+   "row": 24,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 0,
+   "row": 24,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 24,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 24,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 24,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 0,
+   "row": 24,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 0,
+   "row": 24,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 24,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 24,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 0,
+   "row": 24,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 24,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 24,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 0,
+   "row": 25,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 25,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 25,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 25,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 25,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 0,
+   "row": 25,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 0,
+   "row": 25,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 0,
+   "row": 25,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 0,
+   "row": 25,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 25,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 25,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 0,
+   "row": 25,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 25,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 25,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 25,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 26,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 0,
+   "row": 26,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 0,
+   "row": 26,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 26,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 0,
+   "row": 26,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 26,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 26,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 26,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 26,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 26,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 0,
+   "row": 26,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 26,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 0,
+   "row": 26,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 26,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 0,
+   "row": 26,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 3,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 3,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 3,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 3,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 0,
+   "row": 3,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 3,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 0,
+   "row": 3,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 0,
+   "row": 3,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 3,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 3,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 0,
+   "row": 3,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 3,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 3,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 0,
+   "row": 3,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 0,
+   "row": 3,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 30,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 30,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 30,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 0,
+   "row": 30,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 0,
+   "row": 30,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 30,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 30,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 0,
+   "row": 30,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 0,
+   "row": 30,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 30,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 30,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 30,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 0,
+   "row": 30,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 30,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 0,
+   "row": 30,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 0,
+   "row": 31,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 0,
+   "row": 31,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 31,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 31,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 0,
+   "row": 31,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 31,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 31,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 31,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 31,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 0,
+   "row": 31,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 0,
+   "row": 31,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 31,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 31,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 31,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 0,
+   "row": 31,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 1,
+   "row": 32,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 32,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 1,
+   "row": 32,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 32,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 1,
+   "row": 32,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 0,
+   "row": 32,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 0,
+   "row": 32,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 1,
+   "row": 32,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 1,
+   "row": 32,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 32,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 32,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 32,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 32,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 1,
+   "row": 32,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 32,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 33,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 33,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 33,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 33,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 0,
+   "row": 33,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 33,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 33,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 33,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 33,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 0,
+   "row": 33,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 0,
+   "row": 33,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 0,
+   "row": 33,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 0,
+   "row": 33,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 33,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 0,
+   "row": 33,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 0,
+   "row": 36,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 36,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 36,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 0,
+   "row": 36,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 36,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 36,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 36,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 36,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 0,
+   "row": 36,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 0,
+   "row": 36,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 36,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 36,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 0,
+   "row": 36,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 36,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 0,
+   "row": 36,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 39,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 39,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 0,
+   "row": 39,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 0,
+   "row": 39,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 39,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 39,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 39,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 0,
+   "row": 39,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 0,
+   "row": 39,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 39,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 39,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 0,
+   "row": 39,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 39,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 0,
+   "row": 39,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 39,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 1,
+   "row": 45,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 1,
+   "row": 45,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 1,
+   "row": 45,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 45,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 45,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 1,
+   "row": 45,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 45,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 1,
+   "row": 45,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 1,
+   "row": 45,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 1,
+   "row": 45,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 45,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 1,
+   "row": 45,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 45,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 1,
+   "row": 45,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 1,
+   "row": 45,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 1,
+   "row": 46,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 1,
+   "row": 46,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 46,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 46,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 46,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 46,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 1,
+   "row": 46,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 1,
+   "row": 46,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 0,
+   "row": 46,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 0,
+   "row": 46,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 0,
+   "row": 46,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 46,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 1,
+   "row": 46,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 1,
+   "row": 46,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 0,
+   "row": 46,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 6,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 0,
+   "row": 6,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 0,
+   "row": 6,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 6,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 0,
+   "row": 6,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 6,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 0,
+   "row": 6,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 6,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 0,
+   "row": 6,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 6,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 6,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 6,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 0,
+   "row": 6,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 2,
+   "row": 6,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 6,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 0,
+   "row": 7,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 7,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 7,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 0,
+   "row": 7,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 7,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 7,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 0,
+   "row": 7,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 7,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 1,
+   "row": 7,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 7,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 0,
+   "row": 7,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 7,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 0,
+   "row": 7,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 0,
+   "row": 7,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 7,
+   "stage_prefix": "memory-m4"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 11,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 0,
+   "row": 11,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 11,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 0,
+   "row": 11,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 11,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 1,
+   "row": 11,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 11,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 0,
+   "row": 11,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 11,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 0,
+   "row": 11,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 0,
+   "row": 11,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 11,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 0,
+   "row": 11,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 11,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 11,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 14,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 14,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 14,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 0,
+   "row": 14,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 0,
+   "row": 14,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 14,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 14,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 14,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 14,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 14,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 0,
+   "row": 14,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 0,
+   "row": 14,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 14,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 0,
+   "row": 14,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 0,
+   "row": 14,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 0,
+   "row": 16,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 16,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 0,
+   "row": 16,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 16,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 16,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 0,
+   "row": 16,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 16,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 0,
+   "row": 16,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 16,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 16,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 16,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 0,
+   "row": 16,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 16,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 0,
+   "row": 16,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 16,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 0,
+   "row": 17,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 17,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 0,
+   "row": 17,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 0,
+   "row": 17,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 0,
+   "row": 17,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 17,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 17,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 0,
+   "row": 17,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 0,
+   "row": 17,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 17,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 17,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 17,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 17,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 17,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 17,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 19,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 19,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 0,
+   "row": 19,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 0,
+   "row": 19,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 0,
+   "row": 19,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 19,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 19,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 19,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 0,
+   "row": 19,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 0,
+   "row": 19,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 19,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 19,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 0,
+   "row": 19,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 19,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 19,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 2,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 0,
+   "row": 2,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 0,
+   "row": 2,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 2,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 2,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 2,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 0,
+   "row": 2,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 2,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 0,
+   "row": 2,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 2,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 2,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 2,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 2,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 0,
+   "row": 2,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 0,
+   "row": 2,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 0,
+   "row": 23,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 23,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 0,
+   "row": 23,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 23,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 0,
+   "row": 23,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 23,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 0,
+   "row": 23,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 0,
+   "row": 23,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 23,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 23,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 23,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 23,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 23,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 23,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 0,
+   "row": 23,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 0,
+   "row": 27,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 27,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 27,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 27,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 27,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 0,
+   "row": 27,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 0,
+   "row": 27,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 27,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 27,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 27,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 27,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 0,
+   "row": 27,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 27,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 0,
+   "row": 27,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 0,
+   "row": 27,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 0,
+   "row": 28,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 28,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 28,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 28,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 28,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 28,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 0,
+   "row": 28,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 28,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 0,
+   "row": 28,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 0,
+   "row": 28,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 0,
+   "row": 28,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 28,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 28,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 0,
+   "row": 28,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 28,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 29,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 0,
+   "row": 29,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 29,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 29,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 29,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 29,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 0,
+   "row": 29,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 0,
+   "row": 29,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 29,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 0,
+   "row": 29,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 29,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 0,
+   "row": 29,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 29,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 29,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 0,
+   "row": 29,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 1,
+   "row": 34,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 0,
+   "row": 34,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 0,
+   "row": 34,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 34,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 34,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 0,
+   "row": 34,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 34,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 0,
+   "row": 34,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 34,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 0,
+   "row": 34,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 34,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 34,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 34,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 0,
+   "row": 34,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 34,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 35,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 0,
+   "row": 35,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 35,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 35,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 35,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 0,
+   "row": 35,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 35,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 1,
+   "row": 35,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 35,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 35,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 0,
+   "row": 35,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 0,
+   "row": 35,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 0,
+   "row": 35,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 0,
+   "row": 35,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 35,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 0,
+   "row": 37,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 0,
+   "row": 37,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 37,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 37,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 37,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 37,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 37,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 37,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 0,
+   "row": 37,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 0,
+   "row": 37,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 37,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 37,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 0,
+   "row": 37,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 37,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 0,
+   "row": 37,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 0,
+   "row": 38,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 0,
+   "row": 38,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 38,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 38,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 38,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 38,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 0,
+   "row": 38,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 38,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 1,
+   "row": 38,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 38,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 38,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 0,
+   "row": 38,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 0,
+   "row": 38,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 38,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 0,
+   "row": 38,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 4,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 0,
+   "row": 4,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 0,
+   "row": 4,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 4,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 0,
+   "row": 4,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 0,
+   "row": 4,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 4,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 0,
+   "row": 4,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 4,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 4,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 4,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 0,
+   "row": 4,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 4,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 4,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 4,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 40,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 1,
+   "row": 40,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 2,
+   "row": 40,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 2,
+   "row": 40,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 2,
+   "row": 40,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 1,
+   "row": 40,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 2,
+   "row": 40,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 40,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 2,
+   "row": 40,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 40,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 2,
+   "row": 40,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 1,
+   "row": 40,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": {
+    "leg_age": 184,
+    "target": "a-exit",
+    "tick": 1237
+   },
+   "label": "change/swapped",
+   "lost_abeam_onsets": 2,
+   "row": 40,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 2,
+   "row": 40,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 40,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 41,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 1,
+   "row": 41,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 41,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 2,
+   "row": 41,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 2,
+   "row": 41,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 1,
+   "row": 41,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 41,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 1,
+   "row": 41,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 2,
+   "row": 41,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 2,
+   "row": 41,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 2,
+   "row": 41,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 41,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 2,
+   "row": 41,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 41,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 2,
+   "row": 41,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 42,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 42,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 0,
+   "row": 42,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 0,
+   "row": 42,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 42,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 42,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 42,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 0,
+   "row": 42,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 0,
+   "row": 42,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 42,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 42,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 0,
+   "row": 42,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 42,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 0,
+   "row": 42,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 42,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 0,
+   "row": 43,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 1,
+   "row": 43,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 43,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 1,
+   "row": 43,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 0,
+   "row": 43,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 1,
+   "row": 43,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 43,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 0,
+   "row": 43,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 1,
+   "row": 43,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 43,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 43,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 1,
+   "row": 43,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 0,
+   "row": 43,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 43,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 1,
+   "row": 43,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 1,
+   "row": 44,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 44,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 1,
+   "row": 44,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 44,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 44,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 1,
+   "row": 44,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 1,
+   "row": 44,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 44,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 44,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 1,
+   "row": 44,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 1,
+   "row": 44,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 1,
+   "row": 44,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 1,
+   "row": 44,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 1,
+   "row": 44,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 1,
+   "row": 44,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 47,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 0,
+   "row": 47,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 47,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 0,
+   "row": 47,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 0,
+   "row": 47,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 47,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 47,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 0,
+   "row": 47,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 47,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 47,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 47,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 47,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 0,
+   "row": 47,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 0,
+   "row": 47,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 47,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 5,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 5,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 5,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 5,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 0,
+   "row": 5,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 1,
+   "row": 5,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 5,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 5,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 1,
+   "row": 5,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 1,
+   "row": 5,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 5,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 5,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 0,
+   "row": 5,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 5,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 1,
+   "row": 5,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 0,
+   "row": 8,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 8,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 8,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 0,
+   "row": 8,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 8,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 0,
+   "row": 8,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 8,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 8,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 8,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 0,
+   "row": 8,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 8,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 8,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 0,
+   "row": 8,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 0,
+   "row": 8,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 8,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 9,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 9,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/sham",
+   "lost_abeam_onsets": 0,
+   "row": 9,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/own",
+   "lost_abeam_onsets": 0,
+   "row": 9,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 9,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 9,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/swapped",
+   "lost_abeam_onsets": 0,
+   "row": 9,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/own",
+   "lost_abeam_onsets": 0,
+   "row": 9,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "no-event/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 9,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/acquisition",
+   "lost_abeam_onsets": 0,
+   "row": 9,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/sham",
+   "lost_abeam_onsets": 0,
+   "row": 9,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 9,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "change/sham",
+   "lost_abeam_onsets": 0,
+   "row": 9,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/own",
+   "lost_abeam_onsets": 0,
+   "row": 9,
+   "stage_prefix": "memory-m4b"
+  },
+  {
+   "divergence": null,
+   "label": "null/no-U",
+   "lost_abeam_onsets": 0,
+   "row": 9,
+   "stage_prefix": "memory-m4b"
+  }
+ ],
+ "owners_screened": 720,
+ "replay_check": {
+  "bridge_exact": 249829,
+  "reacquire_exact": 5770
+ },
+ "runtime": "v2-reacquire-escape-v1",
+ "schema": "memory-m5-escape-screen-v1"
+}
