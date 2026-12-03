@@ -66,7 +66,7 @@ The paper is merged and belongs to the owner. Do not touch it.
   - `docs/reports/memory-m3/RESULT.md`.
   - Memory lane 2,956.627 of 43,200.
 - PRs #203 and #204 (M0–M3 and findings) are merged; main `ba76bc9`.
-- **Canonical branch for this state file is now `study/memory-m4`** (worktree `.worktrees/memory-m4`).
+- **Canonical branch for this state file:** `study/memory-m4b` (worktree `.worktrees/memory-m4b`) until PR #208 merges, and `main` after that.
 - **Git identity from 2026-12-02 (owner):** commits are authored by Aadrika Maurya <aadrikamaurya@gmail.com> and pushed
   as Aadrika08, in this project only.
   - Repo-local `user.*`, plus `credential.https://github.com.username=Aadrika08`.
@@ -89,8 +89,7 @@ The paper is merged and belongs to the owner. Do not touch it.
   - whether a registered phase excludes block-0 rows 4, 9, 17 and 42 (run by M1–M3 under a different runtime and 4
     of 9 conditions);
   - lingering is off, so a long batch assumes the owner stays logged in.
-- **Possible next stage (not decided):** the other 24 block-1 rows. btrfs compression made the real disk cost about
-  0.3 GiB per row, so they would likely fit. It needs its own manifest, review and GO, after the host precondition.
+- **Possible next stage:** the other 24 block-1 rows. These ran as memory-M4b; see below.
 - **PR #205 (memory-M4) merged 2026-12-02 20:26 IST; main `b3dd800`.**
   - **Process breach, disclosed.** The merge watcher merged before the `fixtures` check finished: its jq read an
     in-progress check as an empty string. Main's push CI on `b3dd800` then passed (run 46908574161).
@@ -108,10 +107,29 @@ The paper is merged and belongs to the owner. Do not touch it.
     interval but would not change a reading.
   - **When to revisit.** After the owner restores a normal power profile, and if the owner wants it, run it as a new
     stage with its own manifest, review and GO.
+- **That NO-GO was superseded by memory-M4b (2026-12-02/03).** The owner switched the power profile to
+  `performance` in reply to Claude's offer. Protocol: `docs/plans/memory-m4b-census-completion-protocol.md`, with
+  AI review APPROVE WITH CHANGES, delta APPROVE, and CI green on `84c3b02`.
+- **memory-M4b complete and audited (2026-12-03, PASS WITH NOTES).** `docs/reports/memory-m4b/RESULT.md`.
+  - **Primary:** 24/24 complete (95% CI 0.858–1.000), 288/288 agreement, 35/35 signed predictions, 13/13 determinism.
+  - **Block-1 census:** 46/48 complete, 576/576 agreement, 68/68 checked predictions met.
+  - **Halt and resume.** Row 4 halted the batch at 64.07 ms/tick because of a 3.2 GHz CPU clamp. The clamp cleared
+    after suspend, and one resume followed at 10:30:22.
+    - Deviation, disclosed: the cause was observed in sysfs, not in the journal or upower, and its source is unknown.
+    - The decision note's timestamps are wrong; the RESULT gives the correct ones.
+    - Two decision hashes: `80cfa8db…` for row 4, and `525041c9…` for rows 16 onward.
+  - **Row 40** orbited a north exit that was not pre-named, and arrived after 278 of 300 ticks. All exit searches
+    in the census are on north exits.
+  - **Cost:** 14,336.988 CPU-s. Memory lane 37,207.001 of 43,200; ledger 40,457.1 CPU-s (11.24 CPU-h); about
+    12.54 CPU-h aggregate.
 - **Next action:**
-  1. Draft the final follow-up report, `docs/reports/project-status-2026-12-10.md` (due 2026-12-11).
-  2. Wait on owner decisions: whether M2–M4 enter the paper (freeze 2026-12-08), the block-0 exclusion, the
-     OpenReview submission (2026-12-10), and the co-author gates.
+  1. Merge PR #208 (memory-M4b) only when every check is completed and successful on the exact head.
+  2. Final follow-up report: `docs/reports/project-status-2026-12-10.md` is updated through M4b. Refresh it by
+     2026-12-11 if anything else changes.
+  3. Wait on owner decisions: whether M2–M4b enter the paper (freeze 2026-12-08), the block-0 exclusion, acceptance
+     of the M4b resume deviation, the OpenReview submission (2026-12-10), and the co-author gates.
+  4. No new native stage is planned. The memory lane has 5,993 CPU-s left, which is not enough for another 24-row
+     batch.
 
 ## Time boxes (IST)
 - v8-S1 started by 2026-12-04 23:59, otherwise skip v8 (done).
