@@ -108,7 +108,7 @@ class Engine:
                  memory_runtime='v2'):
         import numpy as np
 
-        if memory_runtime not in ('v2', 'v2-reacquire-v1') or (memory_runtime != 'v2' and scenario != 'memory-decision-v2'):
+        if memory_runtime not in ('v2', 'v2-reacquire-v1', 'v2-reacquire-escape-v1') or (memory_runtime != 'v2' and scenario != 'memory-decision-v2'):
             raise ValueError('unknown memory runtime')
         self.memory_runtime = memory_runtime
         if memory_runtime != 'v2':
@@ -1086,6 +1086,8 @@ class Engine:
             runtime = memory_decision
             if self.memory_runtime == 'v2-reacquire-v1':
                 from . import memory_decision_reacquire as runtime
+            elif self.memory_runtime == 'v2-reacquire-escape-v1':
+                from . import memory_decision_escape as runtime
             self.memory,bearing,decisions = runtime.advance_memory(self.memory,packet)
             for decision in decisions:
                 self._event('memory_decision',detail=decision,route_anchor={'stage':'pre-control','xy':pose[:2]})

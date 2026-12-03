@@ -1,4 +1,4 @@
-# Palimpsest: closing status (first written 2 December 2026; updated the same evening after the research run's navigation v8–v10 and memory M0–M4 stages, and on 3 December after memory-M4b; for the 10 December 2026 deadline)
+# Palimpsest: closing status (first written 2 December 2026; updated the same evening after the research run's navigation v8–v10 and memory M0–M4 stages, and on 3 December after memory-M4b and memory-M5; for the 10 December 2026 deadline)
 
 This report records what the project shows, what it does not show, and which gates remain open. It closes the
 research work scoped by the owner on 1 December 2026: submit the paper, and run navigation v5 to a pass or fail.
@@ -70,6 +70,12 @@ It also covers the 10-day research run that followed: navigation v8–v10 and me
   - **13/13** determinism checks.
   - Census of all 48 rows: **46/48** complete, **576/576** agreement, and **68/68** checked predictions met.
   - Row 40, on a north exit that was not pre-named, orbited its exit and arrived 22 ticks before a timeout.
+- **M5 (2026-12-03).** An exit-orbit escape for the reacquire rule, run natively on rows 12, 20, 22 and 40, the only
+  rows an exact replay screen showed it would change. The verdict, pre-registered, is **not supported**.
+  - The screen and identity premises held exactly.
+  - **Row 22 was rescued:** 6 owners that timed out now reach the goal.
+  - **Row 12 still fails.** Its escape fired at leg age 219, with 81 ticks left, after its first abeam loss came at
+    leg age 114, just under the 125 threshold.
 - **Across M2–M4b:** 52 families from two development blocks have run, and 50 are complete.
 - **Caveats:**
   - n = 1 per cell, and there is no pooled test.
@@ -114,10 +120,10 @@ It also covers the 10-day research run that followed: navigation v8–v10 and me
 | puck | 18,000 | 173.2 |
 | audit | 3,600 | 1,222.5 (report-based) |
 | final | 7,200 | 3,450.8 (report-based) |
-| memory | 43,200 | 37,207.0 |
+| memory | 43,200 | 39,868.1 |
 
-The total is about 45,130 CPU-s, or 12.54 of the 24 aggregate CPU-hours. Ledger-charged stages alone come to
-40,457.1 CPU-s. No paid compute was used.
+The total is about 47,790 CPU-s, or 13.28 of the 24 aggregate CPU-hours. Ledger-charged stages alone come to
+43,118.2 CPU-s. No paid compute was used.
 
 ## Governance record
 

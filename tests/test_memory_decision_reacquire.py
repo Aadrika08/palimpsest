@@ -17,7 +17,7 @@ ENGINE_HUNK = [
     '-                 restore_snapshot=None, replace_controller=False, memory_u=None):',
     '+                 restore_snapshot=None, replace_controller=False, memory_u=None,',
     "+                 memory_runtime='v2'):",
-    "+        if memory_runtime not in ('v2', 'v2-reacquire-v1') or (memory_runtime != 'v2' and scenario != 'memory-decision-v2'):",
+    "+        if memory_runtime not in ('v2', 'v2-reacquire-v1', 'v2-reacquire-escape-v1') or (memory_runtime != 'v2' and scenario != 'memory-decision-v2'):",  # memory-M5 adds its runtime
     "+            raise ValueError('unknown memory runtime')",
     '+        self.memory_runtime = memory_runtime',
     "+        if memory_runtime != 'v2':",
@@ -32,6 +32,8 @@ ENGINE_HUNK = [
     '+            runtime = memory_decision',
     "+            if self.memory_runtime == 'v2-reacquire-v1':",
     '+                from . import memory_decision_reacquire as runtime',
+    "+            elif self.memory_runtime == 'v2-reacquire-escape-v1':",  # memory-M5 dispatch (two lines)
+    '+                from . import memory_decision_escape as runtime',
     '+            self.memory,bearing,decisions = runtime.advance_memory(self.memory,packet)',
 ]
 

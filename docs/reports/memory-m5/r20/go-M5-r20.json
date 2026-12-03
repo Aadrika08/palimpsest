@@ -1,0 +1,29 @@
+{
+ "decision": "GO",
+ "lane": "memory",
+ "stage": "memory-M5-r20",
+ "current_tree_head": "07f130552adb93e47e9fb5d247d47a80c14c1cab",
+ "cpu_quota_k": 1,
+ "scientific_attempt": true,
+ "label": "feasibility (exit-orbit escape runtime on the four block-1 rows the exact replay screen says diverge; within-sample fix test; not the registered v3 development phase)",
+ "granted_by": "Claude (AI) under owner delegation of 2026-12-01",
+ "owner_delegation_words": "decide yourself for go and no-go this point onwards",
+ "owner_context": {
+  "claude_recommendation": "One more small research stage, but only after you've submitted ... the north-exit orbit ... a pre-registered change to the reacquire rule ... run natively only the affected rows",
+  "owner_reply": "i go with your recommendation",
+  "note": "the owner approved the stage in principle on 2026-12-03; Claude recommended running it after submission but also offered Dec 4-7 and asked whether to start drafting; the GO itself is Claude's under the delegation; it does not touch the paper"
+ },
+ "basis": "pre-GO review NO-GO as committed / APPROVE WITH CHANGES (eb51176: B1 fly-gym submodule + S1-S8), fixes applied (a1b3d40); delta review APPROVE WITH CHANGES (B2, S9), fixes applied (07f1305); CI green on the exact head; targeted tests passed",
+ "ai_review_note": "AI review is recorded as AI review, not human acceptance",
+ "granted_at": "2026-12-03",
+ "code_protocol_sha256": "19c3ac2f2f0eea17303f08e785f6753f7a162ad112b05c83ec2c632cb4e68879",
+ "protocol_sha256": "6334b20f2ce2fcdde68b80cdcebbd55dac768153828ca5d5e77a9130f331f486",
+ "protocol_md_sha256": "1f5194a1acba06dd5efe0bf8ca1fb276a527b6fe79d8f64bfbf9393073879081",
+ "manifest_sha256": "f2a45fc8c1efeff812d448c2124c273ab1e41d898d99879af3f8a8b249ddb0b4",
+ "runtime_sha256": "8ec99b5ce26bc96f309c059a833122a88fd00afa79a0ceb6c43e37fd88490fab",
+ "analysis_sha256": "d730f0e88d4f90946995ecec653ca2d97882584012bdecd627f004afd06feb33",
+ "probe_sha256": "1f9e30070aec9388f3379a5d0f3bf0b13f5fd4839e0ed3fe6bbf775af81463c7",
+ "launcher_sha256": "2e8ac8f9865a91f330c9adff58bd5f84c3d2abe22bf937b99283f74f4b397898",
+ "row": 20,
+ "batch_decision_sha256": "10cfe2d95f25edb5ac91addfe869c961fa79f413a93ac794540883d6912a7349"
+}

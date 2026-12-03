@@ -1,0 +1,2021 @@
+{
+ "measures": {
+  "block": 1,
+  "completion": {
+   "clopper_pearson_95": [
+    0.19412044968324343,
+    0.9936905367902902
+   ],
+   "complete": 3,
+   "of": 4
+  },
+  "determinism_checks": {
+   "checked": 2,
+   "met": 2
+  },
+  "probe_native_agreement_all_cells": {
+   "agree": 48,
+   "checked": 48,
+   "mismatches": []
+  },
+  "readings": {
+   "complete": 3,
+   "incomplete: descriptive only": 1
+  },
+  "rows": [
+   {
+    "all_cell_agreement": {
+     "agree": 12,
+     "checked": 12,
+     "mismatches": []
+    },
+    "change_pattern": "avoid",
+    "change_predictions": {
+     "own_minus_no_u": {
+      "checked": false,
+      "met": null,
+      "observed": -79,
+      "predicted": "<0",
+      "role": "substantive"
+     },
+     "own_minus_swapped": {
+      "checked": false,
+      "met": null,
+      "observed": -79,
+      "predicted": "<0",
+      "role": "substantive"
+     }
+    },
+    "complete": false,
+    "contrasts": {
+     "change": {
+      "own_minus_no_u": -79,
+      "own_minus_swapped": -79
+     },
+     "no-event": {
+      "own_minus_no_u": 0,
+      "own_minus_swapped": 0
+     },
+     "null": {
+      "own_minus_no_u": 696,
+      "own_minus_swapped": 696
+     }
+    },
+    "controls": {
+     "g_sham": {
+      "change": true,
+      "no-event": true,
+      "null": true
+     },
+     "no_event_identical": true,
+     "passed": true
+    },
+    "failures": {
+     "null/own": {
+      "reason": "waypoint_timeout",
+      "status": "scored"
+     },
+     "null/sham": {
+      "reason": "waypoint_timeout",
+      "status": "scored"
+     }
+    },
+    "infrastructure_stop": null,
+    "probe_native_agreement": {
+     "no-U": true,
+     "own": true,
+     "sham": true,
+     "swapped": true
+    },
+    "reacquire": {
+     "change/own": {
+      "episodes": 2,
+      "first_tick": 901,
+      "last_tick": 1037,
+      "phases": [
+       "follow_route"
+      ],
+      "sides": [
+       -1
+      ],
+      "targets": [
+       "memory-family-v3-25e79a6c0f05d703227cdca9-change-subject-z-exit"
+      ],
+      "ticks": 79
+     },
+     "change/sham": {
+      "episodes": 2,
+      "first_tick": 901,
+      "last_tick": 1037,
+      "phases": [
+       "follow_route"
+      ],
+      "sides": [
+       -1
+      ],
+      "targets": [
+       "memory-family-v3-25e79a6c0f05d703227cdca9-change-subject-z-exit"
+      ],
+      "ticks": 79
+     },
+     "null/own": {
+      "episodes": 2,
+      "first_tick": 932,
+      "last_tick": 1089,
+      "phases": [
+       "follow_route"
+      ],
+      "sides": [
+       -1
+      ],
+      "targets": [
+       "memory-family-v3-25e79a6c0f05d703227cdca9-null-subject-z-exit"
+      ],
+      "ticks": 98
+     },
+     "null/sham": {
+      "episodes": 2,
+      "first_tick": 932,
+      "last_tick": 1089,
+      "phases": [
+       "follow_route"
+      ],
+      "sides": [
+       -1
+      ],
+      "targets": [
+       "memory-family-v3-25e79a6c0f05d703227cdca9-null-subject-z-exit"
+      ],
+      "ticks": 98
+     }
+    },
+    "reading": "incomplete: descriptive only",
+    "regime": "local_cue",
+    "row": 12,
+    "unattempted": []
+   },
+   {
+    "all_cell_agreement": {
+     "agree": 12,
+     "checked": 12,
+     "mismatches": []
+    },
+    "change_pattern": "same",
+    "change_predictions": {
+     "own_minus_no_u": {
+      "checked": true,
+      "met": true,
+      "observed": 0,
+      "predicted": "0",
+      "role": "determinism-check"
+     },
+     "own_minus_swapped": {
+      "checked": true,
+      "met": true,
+      "observed": -318,
+      "predicted": "<0",
+      "role": "substantive"
+     }
+    },
+    "complete": true,
+    "contrasts": {
+     "change": {
+      "own_minus_no_u": 0,
+      "own_minus_swapped": -318
+     },
+     "no-event": {
+      "own_minus_no_u": 0,
+      "own_minus_swapped": 0
+     },
+     "null": {
+      "own_minus_no_u": 0,
+      "own_minus_swapped": 199
+     }
+    },
+    "controls": {
+     "g_sham": {
+      "change": true,
+      "no-event": true,
+      "null": true
+     },
+     "no_event_identical": true,
+     "passed": true
+    },
+    "failures": {},
+    "infrastructure_stop": null,
+    "probe_native_agreement": {
+     "no-U": true,
+     "own": true,
+     "sham": true,
+     "swapped": true
+    },
+    "reacquire": {
+     "no-event/no-U": {
+      "episodes": 3,
+      "first_tick": 902,
+      "last_tick": 1101,
+      "phases": [
+       "follow_route"
+      ],
+      "sides": [
+       -1
+      ],
+      "targets": [
+       "memory-family-v3-e2eef531cb00daeaa1eda52f-no-event-goal",
+       "memory-family-v3-e2eef531cb00daeaa1eda52f-no-event-subject-z-exit"
+      ],
+      "ticks": 94
+     },
+     "no-event/own": {
+      "episodes": 3,
+      "first_tick": 902,
+      "last_tick": 1101,
+      "phases": [
+       "follow_route"
+      ],
+      "sides": [
+       -1
+      ],
+      "targets": [
+       "memory-family-v3-e2eef531cb00daeaa1eda52f-no-event-goal",
+       "memory-family-v3-e2eef531cb00daeaa1eda52f-no-event-subject-z-exit"
+      ],
+      "ticks": 94
+     },
+     "no-event/sham": {
+      "episodes": 3,
+      "first_tick": 902,
+      "last_tick": 1101,
+      "phases": [
+       "follow_route"
+      ],
+      "sides": [
+       -1
+      ],
+      "targets": [
+       "memory-family-v3-e2eef531cb00daeaa1eda52f-no-event-goal",
+       "memory-family-v3-e2eef531cb00daeaa1eda52f-no-event-subject-z-exit"
+      ],
+      "ticks": 94
+     },
+     "no-event/swapped": {
+      "episodes": 3,
+      "first_tick": 902,
+      "last_tick": 1101,
+      "phases": [
+       "follow_route"
+      ],
+      "sides": [
+       -1
+      ],
+      "targets": [
+       "memory-family-v3-e2eef531cb00daeaa1eda52f-no-event-goal",
+       "memory-family-v3-e2eef531cb00daeaa1eda52f-no-event-subject-z-exit"
+      ],
+      "ticks": 94
+     },
+     "null/no-U": {
+      "episodes": 3,
+      "first_tick": 902,
+      "last_tick": 1101,
+      "phases": [
+       "follow_route"
+      ],
+      "sides": [
+       -1
+      ],
+      "targets": [
+       "memory-family-v3-e2eef531cb00daeaa1eda52f-null-goal",
+       "memory-family-v3-e2eef531cb00daeaa1eda52f-null-subject-z-exit"
+      ],
+      "ticks": 94
+     },
+     "null/own": {
+      "episodes": 3,
+      "first_tick": 902,
+      "last_tick": 1101,
+      "phases": [
+       "follow_route"
+      ],
+      "sides": [
+       -1
+      ],
+      "targets": [
+       "memory-family-v3-e2eef531cb00daeaa1eda52f-null-goal",
+       "memory-family-v3-e2eef531cb00daeaa1eda52f-null-subject-z-exit"
+      ],
+      "ticks": 94
+     },
+     "null/sham": {
+      "episodes": 3,
+      "first_tick": 902,
+      "last_tick": 1101,
+      "phases": [
+       "follow_route"
+      ],
+      "sides": [
+       -1
+      ],
+      "targets": [
+       "memory-family-v3-e2eef531cb00daeaa1eda52f-null-goal",
+       "memory-family-v3-e2eef531cb00daeaa1eda52f-null-subject-z-exit"
+      ],
+      "ticks": 94
+     }
+    },
+    "reading": "complete",
+    "regime": "local_cue",
+    "row": 20,
+    "unattempted": []
+   },
+   {
+    "all_cell_agreement": {
+     "agree": 12,
+     "checked": 12,
+     "mismatches": []
+    },
+    "change_pattern": "avoid",
+    "change_predictions": {
+     "own_minus_no_u": {
+      "checked": true,
+      "met": true,
+      "observed": -323,
+      "predicted": "<0",
+      "role": "substantive"
+     },
+     "own_minus_swapped": {
+      "checked": true,
+      "met": true,
+      "observed": -323,
+      "predicted": "<0",
+      "role": "substantive"
+     }
+    },
+    "complete": true,
+    "contrasts": {
+     "change": {
+      "own_minus_no_u": -323,
+      "own_minus_swapped": -323
+     },
+     "no-event": {
+      "own_minus_no_u": 0,
+      "own_minus_swapped": 0
+     },
+     "null": {
+      "own_minus_no_u": -208,
+      "own_minus_swapped": -208
+     }
+    },
+    "controls": {
+     "g_sham": {
+      "change": true,
+      "no-event": true,
+      "null": true
+     },
+     "no_event_identical": true,
+     "passed": true
+    },
+    "failures": {},
+    "infrastructure_stop": null,
+    "probe_native_agreement": {
+     "no-U": true,
+     "own": true,
+     "sham": true,
+     "swapped": true
+    },
+    "reacquire": {
+     "no-event/no-U": {
+      "episodes": 2,
+      "first_tick": 881,
+      "last_tick": 1031,
+      "phases": [
+       "follow_route"
+      ],
+      "sides": [
+       -1
+      ],
+      "targets": [
+       "memory-family-v3-45c6a5b5d81e3df4d1f2a8bb-no-event-subject-z-exit"
+      ],
+      "ticks": 75
+     },
+     "no-event/own": {
+      "episodes": 2,
+      "first_tick": 881,
+      "last_tick": 1031,
+      "phases": [
+       "follow_route"
+      ],
+      "sides": [
+       -1
+      ],
+      "targets": [
+       "memory-family-v3-45c6a5b5d81e3df4d1f2a8bb-no-event-subject-z-exit"
+      ],
+      "ticks": 75
+     },
+     "no-event/sham": {
+      "episodes": 2,
+      "first_tick": 881,
+      "last_tick": 1031,
+      "phases": [
+       "follow_route"
+      ],
+      "sides": [
+       -1
+      ],
+      "targets": [
+       "memory-family-v3-45c6a5b5d81e3df4d1f2a8bb-no-event-subject-z-exit"
+      ],
+      "ticks": 75
+     },
+     "no-event/swapped": {
+      "episodes": 2,
+      "first_tick": 881,
+      "last_tick": 1031,
+      "phases": [
+       "follow_route"
+      ],
+      "sides": [
+       -1
+      ],
+      "targets": [
+       "memory-family-v3-45c6a5b5d81e3df4d1f2a8bb-no-event-subject-z-exit"
+      ],
+      "ticks": 75
+     },
+     "null/no-U": {
+      "episodes": 2,
+      "first_tick": 881,
+      "last_tick": 1031,
+      "phases": [
+       "follow_route"
+      ],
+      "sides": [
+       -1
+      ],
+      "targets": [
+       "memory-family-v3-45c6a5b5d81e3df4d1f2a8bb-null-subject-z-exit"
+      ],
+      "ticks": 75
+     },
+     "null/swapped": {
+      "episodes": 2,
+      "first_tick": 881,
+      "last_tick": 1031,
+      "phases": [
+       "follow_route"
+      ],
+      "sides": [
+       -1
+      ],
+      "targets": [
+       "memory-family-v3-45c6a5b5d81e3df4d1f2a8bb-null-subject-z-exit"
+      ],
+      "ticks": 75
+     }
+    },
+    "reading": "complete",
+    "regime": "local_cue",
+    "row": 22,
+    "unattempted": []
+   },
+   {
+    "all_cell_agreement": {
+     "agree": 12,
+     "checked": 12,
+     "mismatches": []
+    },
+    "change_pattern": "same",
+    "change_predictions": {
+     "own_minus_no_u": {
+      "checked": true,
+      "met": true,
+      "observed": 0,
+      "predicted": "0",
+      "role": "determinism-check"
+     },
+     "own_minus_swapped": {
+      "checked": true,
+      "met": true,
+      "observed": -427,
+      "predicted": "<0",
+      "role": "substantive"
+     }
+    },
+    "complete": true,
+    "contrasts": {
+     "change": {
+      "own_minus_no_u": 0,
+      "own_minus_swapped": -427
+     },
+     "no-event": {
+      "own_minus_no_u": 0,
+      "own_minus_swapped": 0
+     },
+     "null": {
+      "own_minus_no_u": 0,
+      "own_minus_swapped": 58
+     }
+    },
+    "controls": {
+     "g_sham": {
+      "change": true,
+      "no-event": true,
+      "null": true
+     },
+     "no_event_identical": true,
+     "passed": true
+    },
+    "failures": {},
+    "infrastructure_stop": null,
+    "probe_native_agreement": {
+     "no-U": true,
+     "own": true,
+     "sham": true,
+     "swapped": true
+    },
+    "reacquire": {
+     "change/no-U": {
+      "episodes": 2,
+      "first_tick": 790,
+      "last_tick": 894,
+      "phases": [
+       "follow_route"
+      ],
+      "sides": [
+       -1
+      ],
+      "targets": [
+       "memory-family-v3-5b7405a0bea3629886f637e5-change-goal",
+       "memory-family-v3-5b7405a0bea3629886f637e5-change-subject-a-exit"
+      ],
+      "ticks": 69
+     },
+     "change/own": {
+      "episodes": 2,
+      "first_tick": 790,
+      "last_tick": 894,
+      "phases": [
+       "follow_route"
+      ],
+      "sides": [
+       -1
+      ],
+      "targets": [
+       "memory-family-v3-5b7405a0bea3629886f637e5-change-goal",
+       "memory-family-v3-5b7405a0bea3629886f637e5-change-subject-a-exit"
+      ],
+      "ticks": 69
+     },
+     "change/sham": {
+      "episodes": 2,
+      "first_tick": 790,
+      "last_tick": 894,
+      "phases": [
+       "follow_route"
+      ],
+      "sides": [
+       -1
+      ],
+      "targets": [
+       "memory-family-v3-5b7405a0bea3629886f637e5-change-goal",
+       "memory-family-v3-5b7405a0bea3629886f637e5-change-subject-a-exit"
+      ],
+      "ticks": 69
+     },
+     "change/swapped": {
+      "episodes": 2,
+      "first_tick": 1140,
+      "last_tick": 1290,
+      "phases": [
+       "follow_route"
+      ],
+      "sides": [
+       -1
+      ],
+      "targets": [
+       "memory-family-v3-5b7405a0bea3629886f637e5-change-subject-a-exit"
+      ],
+      "ticks": 86
+     },
+     "no-event/no-U": {
+      "episodes": 2,
+      "first_tick": 787,
+      "last_tick": 878,
+      "phases": [
+       "follow_route"
+      ],
+      "sides": [
+       -1,
+       1
+      ],
+      "targets": [
+       "memory-family-v3-5b7405a0bea3629886f637e5-no-event-goal",
+       "memory-family-v3-5b7405a0bea3629886f637e5-no-event-subject-a-exit"
+      ],
+      "ticks": 59
+     },
+     "no-event/own": {
+      "episodes": 2,
+      "first_tick": 787,
+      "last_tick": 878,
+      "phases": [
+       "follow_route"
+      ],
+      "sides": [
+       -1,
+       1
+      ],
+      "targets": [
+       "memory-family-v3-5b7405a0bea3629886f637e5-no-event-goal",
+       "memory-family-v3-5b7405a0bea3629886f637e5-no-event-subject-a-exit"
+      ],
+      "ticks": 59
+     },
+     "no-event/sham": {
+      "episodes": 2,
+      "first_tick": 787,
+      "last_tick": 878,
+      "phases": [
+       "follow_route"
+      ],
+      "sides": [
+       -1,
+       1
+      ],
+      "targets": [
+       "memory-family-v3-5b7405a0bea3629886f637e5-no-event-goal",
+       "memory-family-v3-5b7405a0bea3629886f637e5-no-event-subject-a-exit"
+      ],
+      "ticks": 59
+     },
+     "no-event/swapped": {
+      "episodes": 2,
+      "first_tick": 787,
+      "last_tick": 878,
+      "phases": [
+       "follow_route"
+      ],
+      "sides": [
+       -1,
+       1
+      ],
+      "targets": [
+       "memory-family-v3-5b7405a0bea3629886f637e5-no-event-goal",
+       "memory-family-v3-5b7405a0bea3629886f637e5-no-event-subject-a-exit"
+      ],
+      "ticks": 59
+     },
+     "null/no-U": {
+      "episodes": 2,
+      "first_tick": 787,
+      "last_tick": 878,
+      "phases": [
+       "follow_route"
+      ],
+      "sides": [
+       -1,
+       1
+      ],
+      "targets": [
+       "memory-family-v3-5b7405a0bea3629886f637e5-null-goal",
+       "memory-family-v3-5b7405a0bea3629886f637e5-null-subject-a-exit"
+      ],
+      "ticks": 59
+     },
+     "null/own": {
+      "episodes": 2,
+      "first_tick": 787,
+      "last_tick": 878,
+      "phases": [
+       "follow_route"
+      ],
+      "sides": [
+       -1,
+       1
+      ],
+      "targets": [
+       "memory-family-v3-5b7405a0bea3629886f637e5-null-goal",
+       "memory-family-v3-5b7405a0bea3629886f637e5-null-subject-a-exit"
+      ],
+      "ticks": 59
+     },
+     "null/sham": {
+      "episodes": 2,
+      "first_tick": 787,
+      "last_tick": 878,
+      "phases": [
+       "follow_route"
+      ],
+      "sides": [
+       -1,
+       1
+      ],
+      "targets": [
+       "memory-family-v3-5b7405a0bea3629886f637e5-null-goal",
+       "memory-family-v3-5b7405a0bea3629886f637e5-null-subject-a-exit"
+      ],
+      "ticks": 59
+     }
+    },
+    "reading": "complete",
+    "regime": "local_cue",
+    "row": 40,
+    "unattempted": []
+   }
+  ],
+  "rows_with_all_substantive_met": 3,
+  "rows_with_substantive_checked": 3,
+  "schema": "memory-m4-analysis-v1",
+  "searches": {
+   "distinct_episodes": 0,
+   "distinct_long_way": 0,
+   "distinct_search_ticks": 0,
+   "rows_screen_error": 0,
+   "rows_screened": 0
+  },
+  "substantive_predictions": {
+   "checked": 4,
+   "met": 4,
+   "specified": 6
+  }
+ },
+ "owners": [
+  {
+   "base_stage_prefix": "memory-m4",
+   "owners": [
+    {
+     "base_continuation_ticks": null,
+     "base_failure_reason": null,
+     "base_goal": false,
+     "continuation_ticks": null,
+     "diverged": false,
+     "escape": {
+      "sides": [],
+      "starts": [],
+      "targets": [],
+      "ticks": 0
+     },
+     "failure_reason": null,
+     "first_escape_tick": null,
+     "goal": false,
+     "identical_to_base": true,
+     "label": "change/acquisition",
+     "predicted_tick": null
+    },
+    {
+     "base_continuation_ticks": null,
+     "base_failure_reason": null,
+     "base_goal": false,
+     "continuation_ticks": null,
+     "diverged": false,
+     "escape": {
+      "sides": [],
+      "starts": [],
+      "targets": [],
+      "ticks": 0
+     },
+     "failure_reason": null,
+     "first_escape_tick": null,
+     "goal": false,
+     "identical_to_base": true,
+     "label": "null/acquisition",
+     "predicted_tick": null
+    },
+    {
+     "base_continuation_ticks": null,
+     "base_failure_reason": null,
+     "base_goal": false,
+     "continuation_ticks": null,
+     "diverged": false,
+     "escape": {
+      "sides": [],
+      "starts": [],
+      "targets": [],
+      "ticks": 0
+     },
+     "failure_reason": null,
+     "first_escape_tick": null,
+     "goal": false,
+     "identical_to_base": true,
+     "label": "no-event/acquisition",
+     "predicted_tick": null
+    },
+    {
+     "base_continuation_ticks": 446,
+     "base_failure_reason": null,
+     "base_goal": true,
+     "continuation_ticks": 439,
+     "diverged": true,
+     "escape": {
+      "sides": [
+       -1.0
+      ],
+      "starts": [
+       985
+      ],
+      "targets": [
+       "memory-family-v3-25e79a6c0f05d703227cdca9-change-subject-z-exit"
+      ],
+      "ticks": 15
+     },
+     "failure_reason": null,
+     "first_escape_tick": 985,
+     "goal": true,
+     "label": "change/own",
+     "predicted_tick": 985
+    },
+    {
+     "base_continuation_ticks": 518,
+     "base_failure_reason": null,
+     "base_goal": true,
+     "continuation_ticks": 518,
+     "diverged": false,
+     "escape": {
+      "sides": [],
+      "starts": [],
+      "targets": [],
+      "ticks": 0
+     },
+     "failure_reason": null,
+     "first_escape_tick": null,
+     "goal": true,
+     "identical_to_base": true,
+     "label": "change/no-U",
+     "predicted_tick": null
+    },
+    {
+     "base_continuation_ticks": 518,
+     "base_failure_reason": null,
+     "base_goal": true,
+     "continuation_ticks": 518,
+     "diverged": false,
+     "escape": {
+      "sides": [],
+      "starts": [],
+      "targets": [],
+      "ticks": 0
+     },
+     "failure_reason": null,
+     "first_escape_tick": null,
+     "goal": true,
+     "identical_to_base": true,
+     "label": "change/swapped",
+     "predicted_tick": null
+    },
+    {
+     "base_continuation_ticks": 435,
+     "base_failure_reason": "waypoint_timeout",
+     "base_goal": false,
+     "continuation_ticks": 435,
+     "diverged": true,
+     "escape": {
+      "sides": [
+       -1.0
+      ],
+      "starts": [
+       1037
+      ],
+      "targets": [
+       "memory-family-v3-25e79a6c0f05d703227cdca9-null-subject-z-exit"
+      ],
+      "ticks": 15
+     },
+     "failure_reason": "waypoint_timeout",
+     "first_escape_tick": 1037,
+     "goal": false,
+     "label": "null/own",
+     "predicted_tick": 1037
+    },
+    {
+     "base_continuation_ticks": 204,
+     "base_failure_reason": null,
+     "base_goal": true,
+     "continuation_ticks": 204,
+     "diverged": false,
+     "escape": {
+      "sides": [],
+      "starts": [],
+      "targets": [],
+      "ticks": 0
+     },
+     "failure_reason": null,
+     "first_escape_tick": null,
+     "goal": true,
+     "identical_to_base": true,
+     "label": "null/no-U",
+     "predicted_tick": null
+    },
+    {
+     "base_continuation_ticks": 204,
+     "base_failure_reason": null,
+     "base_goal": true,
+     "continuation_ticks": 204,
+     "diverged": false,
+     "escape": {
+      "sides": [],
+      "starts": [],
+      "targets": [],
+      "ticks": 0
+     },
+     "failure_reason": null,
+     "first_escape_tick": null,
+     "goal": true,
+     "identical_to_base": true,
+     "label": "null/swapped",
+     "predicted_tick": null
+    },
+    {
+     "base_continuation_ticks": 204,
+     "base_failure_reason": null,
+     "base_goal": true,
+     "continuation_ticks": 204,
+     "diverged": false,
+     "escape": {
+      "sides": [],
+      "starts": [],
+      "targets": [],
+      "ticks": 0
+     },
+     "failure_reason": null,
+     "first_escape_tick": null,
+     "goal": true,
+     "identical_to_base": true,
+     "label": "no-event/own",
+     "predicted_tick": null
+    },
+    {
+     "base_continuation_ticks": 204,
+     "base_failure_reason": null,
+     "base_goal": true,
+     "continuation_ticks": 204,
+     "diverged": false,
+     "escape": {
+      "sides": [],
+      "starts": [],
+      "targets": [],
+      "ticks": 0
+     },
+     "failure_reason": null,
+     "first_escape_tick": null,
+     "goal": true,
+     "identical_to_base": true,
+     "label": "no-event/no-U",
+     "predicted_tick": null
+    },
+    {
+     "base_continuation_ticks": 204,
+     "base_failure_reason": null,
+     "base_goal": true,
+     "continuation_ticks": 204,
+     "diverged": false,
+     "escape": {
+      "sides": [],
+      "starts": [],
+      "targets": [],
+      "ticks": 0
+     },
+     "failure_reason": null,
+     "first_escape_tick": null,
+     "goal": true,
+     "identical_to_base": true,
+     "label": "no-event/swapped",
+     "predicted_tick": null
+    },
+    {
+     "base_continuation_ticks": 446,
+     "base_failure_reason": null,
+     "base_goal": true,
+     "continuation_ticks": 439,
+     "diverged": true,
+     "escape": {
+      "sides": [
+       -1.0
+      ],
+      "starts": [
+       985
+      ],
+      "targets": [
+       "memory-family-v3-25e79a6c0f05d703227cdca9-change-subject-z-exit"
+      ],
+      "ticks": 15
+     },
+     "failure_reason": null,
+     "first_escape_tick": 985,
+     "goal": true,
+     "label": "change/sham",
+     "predicted_tick": 985
+    },
+    {
+     "base_continuation_ticks": 435,
+     "base_failure_reason": "waypoint_timeout",
+     "base_goal": false,
+     "continuation_ticks": 435,
+     "diverged": true,
+     "escape": {
+      "sides": [
+       -1.0
+      ],
+      "starts": [
+       1037
+      ],
+      "targets": [
+       "memory-family-v3-25e79a6c0f05d703227cdca9-null-subject-z-exit"
+      ],
+      "ticks": 15
+     },
+     "failure_reason": "waypoint_timeout",
+     "first_escape_tick": 1037,
+     "goal": false,
+     "label": "null/sham",
+     "predicted_tick": 1037
+    },
+    {
+     "base_continuation_ticks": 204,
+     "base_failure_reason": null,
+     "base_goal": true,
+     "continuation_ticks": 204,
+     "diverged": false,
+     "escape": {
+      "sides": [],
+      "starts": [],
+      "targets": [],
+      "ticks": 0
+     },
+     "failure_reason": null,
+     "first_escape_tick": null,
+     "goal": true,
+     "identical_to_base": true,
+     "label": "no-event/sham",
+     "predicted_tick": null
+    }
+   ],
+   "row": 12
+  },
+  {
+   "base_stage_prefix": "memory-m4",
+   "owners": [
+    {
+     "base_continuation_ticks": null,
+     "base_failure_reason": null,
+     "base_goal": false,
+     "continuation_ticks": null,
+     "diverged": false,
+     "escape": {
+      "sides": [],
+      "starts": [],
+      "targets": [],
+      "ticks": 0
+     },
+     "failure_reason": null,
+     "first_escape_tick": null,
+     "goal": false,
+     "identical_to_base": true,
+     "label": "change/acquisition",
+     "predicted_tick": null
+    },
+    {
+     "base_continuation_ticks": null,
+     "base_failure_reason": null,
+     "base_goal": false,
+     "continuation_ticks": null,
+     "diverged": false,
+     "escape": {
+      "sides": [],
+      "starts": [],
+      "targets": [],
+      "ticks": 0
+     },
+     "failure_reason": null,
+     "first_escape_tick": null,
+     "goal": false,
+     "identical_to_base": true,
+     "label": "null/acquisition",
+     "predicted_tick": null
+    },
+    {
+     "base_continuation_ticks": null,
+     "base_failure_reason": null,
+     "base_goal": false,
+     "continuation_ticks": null,
+     "diverged": false,
+     "escape": {
+      "sides": [],
+      "starts": [],
+      "targets": [],
+      "ticks": 0
+     },
+     "failure_reason": null,
+     "first_escape_tick": null,
+     "goal": false,
+     "identical_to_base": true,
+     "label": "no-event/acquisition",
+     "predicted_tick": null
+    },
+    {
+     "base_continuation_ticks": 218,
+     "base_failure_reason": null,
+     "base_goal": true,
+     "continuation_ticks": 218,
+     "diverged": false,
+     "escape": {
+      "sides": [],
+      "starts": [],
+      "targets": [],
+      "ticks": 0
+     },
+     "failure_reason": null,
+     "first_escape_tick": null,
+     "goal": true,
+     "identical_to_base": true,
+     "label": "change/own",
+     "predicted_tick": null
+    },
+    {
+     "base_continuation_ticks": 218,
+     "base_failure_reason": null,
+     "base_goal": true,
+     "continuation_ticks": 218,
+     "diverged": false,
+     "escape": {
+      "sides": [],
+      "starts": [],
+      "targets": [],
+      "ticks": 0
+     },
+     "failure_reason": null,
+     "first_escape_tick": null,
+     "goal": true,
+     "identical_to_base": true,
+     "label": "change/no-U",
+     "predicted_tick": null
+    },
+    {
+     "base_continuation_ticks": 536,
+     "base_failure_reason": null,
+     "base_goal": true,
+     "continuation_ticks": 536,
+     "diverged": false,
+     "escape": {
+      "sides": [],
+      "starts": [],
+      "targets": [],
+      "ticks": 0
+     },
+     "failure_reason": null,
+     "first_escape_tick": null,
+     "goal": true,
+     "identical_to_base": true,
+     "label": "change/swapped",
+     "predicted_tick": null
+    },
+    {
+     "base_continuation_ticks": 421,
+     "base_failure_reason": null,
+     "base_goal": true,
+     "continuation_ticks": 423,
+     "diverged": true,
+     "escape": {
+      "sides": [
+       -1.0
+      ],
+      "starts": [
+       998
+      ],
+      "targets": [
+       "memory-family-v3-e2eef531cb00daeaa1eda52f-null-subject-z-exit"
+      ],
+      "ticks": 15
+     },
+     "failure_reason": null,
+     "first_escape_tick": 998,
+     "goal": true,
+     "label": "null/own",
+     "predicted_tick": 998
+    },
+    {
+     "base_continuation_ticks": 421,
+     "base_failure_reason": null,
+     "base_goal": true,
+     "continuation_ticks": 423,
+     "diverged": true,
+     "escape": {
+      "sides": [
+       -1.0
+      ],
+      "starts": [
+       998
+      ],
+      "targets": [
+       "memory-family-v3-e2eef531cb00daeaa1eda52f-null-subject-z-exit"
+      ],
+      "ticks": 15
+     },
+     "failure_reason": null,
+     "first_escape_tick": 998,
+     "goal": true,
+     "label": "null/no-U",
+     "predicted_tick": 998
+    },
+    {
+     "base_continuation_ticks": 224,
+     "base_failure_reason": null,
+     "base_goal": true,
+     "continuation_ticks": 224,
+     "diverged": false,
+     "escape": {
+      "sides": [],
+      "starts": [],
+      "targets": [],
+      "ticks": 0
+     },
+     "failure_reason": null,
+     "first_escape_tick": null,
+     "goal": true,
+     "identical_to_base": true,
+     "label": "null/swapped",
+     "predicted_tick": null
+    },
+    {
+     "base_continuation_ticks": 421,
+     "base_failure_reason": null,
+     "base_goal": true,
+     "continuation_ticks": 423,
+     "diverged": true,
+     "escape": {
+      "sides": [
+       -1.0
+      ],
+      "starts": [
+       998
+      ],
+      "targets": [
+       "memory-family-v3-e2eef531cb00daeaa1eda52f-no-event-subject-z-exit"
+      ],
+      "ticks": 15
+     },
+     "failure_reason": null,
+     "first_escape_tick": 998,
+     "goal": true,
+     "label": "no-event/own",
+     "predicted_tick": 998
+    },
+    {
+     "base_continuation_ticks": 421,
+     "base_failure_reason": null,
+     "base_goal": true,
+     "continuation_ticks": 423,
+     "diverged": true,
+     "escape": {
+      "sides": [
+       -1.0
+      ],
+      "starts": [
+       998
+      ],
+      "targets": [
+       "memory-family-v3-e2eef531cb00daeaa1eda52f-no-event-subject-z-exit"
+      ],
+      "ticks": 15
+     },
+     "failure_reason": null,
+     "first_escape_tick": 998,
+     "goal": true,
+     "label": "no-event/no-U",
+     "predicted_tick": 998
+    },
+    {
+     "base_continuation_ticks": 421,
+     "base_failure_reason": null,
+     "base_goal": true,
+     "continuation_ticks": 423,
+     "diverged": true,
+     "escape": {
+      "sides": [
+       -1.0
+      ],
+      "starts": [
+       998
+      ],
+      "targets": [
+       "memory-family-v3-e2eef531cb00daeaa1eda52f-no-event-subject-z-exit"
+      ],
+      "ticks": 15
+     },
+     "failure_reason": null,
+     "first_escape_tick": 998,
+     "goal": true,
+     "label": "no-event/swapped",
+     "predicted_tick": 998
+    },
+    {
+     "base_continuation_ticks": 218,
+     "base_failure_reason": null,
+     "base_goal": true,
+     "continuation_ticks": 218,
+     "diverged": false,
+     "escape": {
+      "sides": [],
+      "starts": [],
+      "targets": [],
+      "ticks": 0
+     },
+     "failure_reason": null,
+     "first_escape_tick": null,
+     "goal": true,
+     "identical_to_base": true,
+     "label": "change/sham",
+     "predicted_tick": null
+    },
+    {
+     "base_continuation_ticks": 421,
+     "base_failure_reason": null,
+     "base_goal": true,
+     "continuation_ticks": 423,
+     "diverged": true,
+     "escape": {
+      "sides": [
+       -1.0
+      ],
+      "starts": [
+       998
+      ],
+      "targets": [
+       "memory-family-v3-e2eef531cb00daeaa1eda52f-null-subject-z-exit"
+      ],
+      "ticks": 15
+     },
+     "failure_reason": null,
+     "first_escape_tick": 998,
+     "goal": true,
+     "label": "null/sham",
+     "predicted_tick": 998
+    },
+    {
+     "base_continuation_ticks": 421,
+     "base_failure_reason": null,
+     "base_goal": true,
+     "continuation_ticks": 423,
+     "diverged": true,
+     "escape": {
+      "sides": [
+       -1.0
+      ],
+      "starts": [
+       998
+      ],
+      "targets": [
+       "memory-family-v3-e2eef531cb00daeaa1eda52f-no-event-subject-z-exit"
+      ],
+      "ticks": 15
+     },
+     "failure_reason": null,
+     "first_escape_tick": 998,
+     "goal": true,
+     "label": "no-event/sham",
+     "predicted_tick": 998
+    }
+   ],
+   "row": 20
+  },
+  {
+   "base_stage_prefix": "memory-m4",
+   "owners": [
+    {
+     "base_continuation_ticks": null,
+     "base_failure_reason": null,
+     "base_goal": false,
+     "continuation_ticks": null,
+     "diverged": false,
+     "escape": {
+      "sides": [],
+      "starts": [],
+      "targets": [],
+      "ticks": 0
+     },
+     "failure_reason": null,
+     "first_escape_tick": null,
+     "goal": false,
+     "identical_to_base": true,
+     "label": "change/acquisition",
+     "predicted_tick": null
+    },
+    {
+     "base_continuation_ticks": null,
+     "base_failure_reason": null,
+     "base_goal": false,
+     "continuation_ticks": null,
+     "diverged": false,
+     "escape": {
+      "sides": [],
+      "starts": [],
+      "targets": [],
+      "ticks": 0
+     },
+     "failure_reason": null,
+     "first_escape_tick": null,
+     "goal": false,
+     "identical_to_base": true,
+     "label": "null/acquisition",
+     "predicted_tick": null
+    },
+    {
+     "base_continuation_ticks": null,
+     "base_failure_reason": null,
+     "base_goal": false,
+     "continuation_ticks": null,
+     "diverged": false,
+     "escape": {
+      "sides": [],
+      "starts": [],
+      "targets": [],
+      "ticks": 0
+     },
+     "failure_reason": null,
+     "first_escape_tick": null,
+     "goal": false,
+     "identical_to_base": true,
+     "label": "no-event/acquisition",
+     "predicted_tick": null
+    },
+    {
+     "base_continuation_ticks": 223,
+     "base_failure_reason": null,
+     "base_goal": true,
+     "continuation_ticks": 223,
+     "diverged": false,
+     "escape": {
+      "sides": [],
+      "starts": [],
+      "targets": [],
+      "ticks": 0
+     },
+     "failure_reason": null,
+     "first_escape_tick": null,
+     "goal": true,
+     "identical_to_base": true,
+     "label": "change/own",
+     "predicted_tick": null
+    },
+    {
+     "base_continuation_ticks": 546,
+     "base_failure_reason": null,
+     "base_goal": true,
+     "continuation_ticks": 546,
+     "diverged": false,
+     "escape": {
+      "sides": [],
+      "starts": [],
+      "targets": [],
+      "ticks": 0
+     },
+     "failure_reason": null,
+     "first_escape_tick": null,
+     "goal": true,
+     "identical_to_base": true,
+     "label": "change/no-U",
+     "predicted_tick": null
+    },
+    {
+     "base_continuation_ticks": 546,
+     "base_failure_reason": null,
+     "base_goal": true,
+     "continuation_ticks": 546,
+     "diverged": false,
+     "escape": {
+      "sides": [],
+      "starts": [],
+      "targets": [],
+      "ticks": 0
+     },
+     "failure_reason": null,
+     "first_escape_tick": null,
+     "goal": true,
+     "identical_to_base": true,
+     "label": "change/swapped",
+     "predicted_tick": null
+    },
+    {
+     "base_continuation_ticks": 226,
+     "base_failure_reason": null,
+     "base_goal": true,
+     "continuation_ticks": 226,
+     "diverged": false,
+     "escape": {
+      "sides": [],
+      "starts": [],
+      "targets": [],
+      "ticks": 0
+     },
+     "failure_reason": null,
+     "first_escape_tick": null,
+     "goal": true,
+     "identical_to_base": true,
+     "label": "null/own",
+     "predicted_tick": null
+    },
+    {
+     "base_continuation_ticks": 435,
+     "base_failure_reason": "waypoint_timeout",
+     "base_goal": false,
+     "continuation_ticks": 434,
+     "diverged": true,
+     "escape": {
+      "sides": [
+       -1.0
+      ],
+      "starts": [
+       978
+      ],
+      "targets": [
+       "memory-family-v3-45c6a5b5d81e3df4d1f2a8bb-null-subject-z-exit"
+      ],
+      "ticks": 15
+     },
+     "failure_reason": null,
+     "first_escape_tick": 978,
+     "goal": true,
+     "label": "null/no-U",
+     "predicted_tick": 978
+    },
+    {
+     "base_continuation_ticks": 435,
+     "base_failure_reason": "waypoint_timeout",
+     "base_goal": false,
+     "continuation_ticks": 434,
+     "diverged": true,
+     "escape": {
+      "sides": [
+       -1.0
+      ],
+      "starts": [
+       978
+      ],
+      "targets": [
+       "memory-family-v3-45c6a5b5d81e3df4d1f2a8bb-null-subject-z-exit"
+      ],
+      "ticks": 15
+     },
+     "failure_reason": null,
+     "first_escape_tick": 978,
+     "goal": true,
+     "label": "null/swapped",
+     "predicted_tick": 978
+    },
+    {
+     "base_continuation_ticks": 435,
+     "base_failure_reason": "waypoint_timeout",
+     "base_goal": false,
+     "continuation_ticks": 434,
+     "diverged": true,
+     "escape": {
+      "sides": [
+       -1.0
+      ],
+      "starts": [
+       978
+      ],
+      "targets": [
+       "memory-family-v3-45c6a5b5d81e3df4d1f2a8bb-no-event-subject-z-exit"
+      ],
+      "ticks": 15
+     },
+     "failure_reason": null,
+     "first_escape_tick": 978,
+     "goal": true,
+     "label": "no-event/own",
+     "predicted_tick": 978
+    },
+    {
+     "base_continuation_ticks": 435,
+     "base_failure_reason": "waypoint_timeout",
+     "base_goal": false,
+     "continuation_ticks": 434,
+     "diverged": true,
+     "escape": {
+      "sides": [
+       -1.0
+      ],
+      "starts": [
+       978
+      ],
+      "targets": [
+       "memory-family-v3-45c6a5b5d81e3df4d1f2a8bb-no-event-subject-z-exit"
+      ],
+      "ticks": 15
+     },
+     "failure_reason": null,
+     "first_escape_tick": 978,
+     "goal": true,
+     "label": "no-event/no-U",
+     "predicted_tick": 978
+    },
+    {
+     "base_continuation_ticks": 435,
+     "base_failure_reason": "waypoint_timeout",
+     "base_goal": false,
+     "continuation_ticks": 434,
+     "diverged": true,
+     "escape": {
+      "sides": [
+       -1.0
+      ],
+      "starts": [
+       978
+      ],
+      "targets": [
+       "memory-family-v3-45c6a5b5d81e3df4d1f2a8bb-no-event-subject-z-exit"
+      ],
+      "ticks": 15
+     },
+     "failure_reason": null,
+     "first_escape_tick": 978,
+     "goal": true,
+     "label": "no-event/swapped",
+     "predicted_tick": 978
+    },
+    {
+     "base_continuation_ticks": 223,
+     "base_failure_reason": null,
+     "base_goal": true,
+     "continuation_ticks": 223,
+     "diverged": false,
+     "escape": {
+      "sides": [],
+      "starts": [],
+      "targets": [],
+      "ticks": 0
+     },
+     "failure_reason": null,
+     "first_escape_tick": null,
+     "goal": true,
+     "identical_to_base": true,
+     "label": "change/sham",
+     "predicted_tick": null
+    },
+    {
+     "base_continuation_ticks": 226,
+     "base_failure_reason": null,
+     "base_goal": true,
+     "continuation_ticks": 226,
+     "diverged": false,
+     "escape": {
+      "sides": [],
+      "starts": [],
+      "targets": [],
+      "ticks": 0
+     },
+     "failure_reason": null,
+     "first_escape_tick": null,
+     "goal": true,
+     "identical_to_base": true,
+     "label": "null/sham",
+     "predicted_tick": null
+    },
+    {
+     "base_continuation_ticks": 435,
+     "base_failure_reason": "waypoint_timeout",
+     "base_goal": false,
+     "continuation_ticks": 434,
+     "diverged": true,
+     "escape": {
+      "sides": [
+       -1.0
+      ],
+      "starts": [
+       978
+      ],
+      "targets": [
+       "memory-family-v3-45c6a5b5d81e3df4d1f2a8bb-no-event-subject-z-exit"
+      ],
+      "ticks": 15
+     },
+     "failure_reason": null,
+     "first_escape_tick": 978,
+     "goal": true,
+     "label": "no-event/sham",
+     "predicted_tick": 978
+    }
+   ],
+   "row": 22
+  },
+  {
+   "base_stage_prefix": "memory-m4b",
+   "owners": [
+    {
+     "base_continuation_ticks": null,
+     "base_failure_reason": null,
+     "base_goal": false,
+     "continuation_ticks": null,
+     "diverged": false,
+     "escape": {
+      "sides": [],
+      "starts": [],
+      "targets": [],
+      "ticks": 0
+     },
+     "failure_reason": null,
+     "first_escape_tick": null,
+     "goal": false,
+     "identical_to_base": true,
+     "label": "change/acquisition",
+     "predicted_tick": null
+    },
+    {
+     "base_continuation_ticks": null,
+     "base_failure_reason": null,
+     "base_goal": false,
+     "continuation_ticks": null,
+     "diverged": false,
+     "escape": {
+      "sides": [],
+      "starts": [],
+      "targets": [],
+      "ticks": 0
+     },
+     "failure_reason": null,
+     "first_escape_tick": null,
+     "goal": false,
+     "identical_to_base": true,
+     "label": "null/acquisition",
+     "predicted_tick": null
+    },
+    {
+     "base_continuation_ticks": null,
+     "base_failure_reason": null,
+     "base_goal": false,
+     "continuation_ticks": null,
+     "diverged": false,
+     "escape": {
+      "sides": [],
+      "starts": [],
+      "targets": [],
+      "ticks": 0
+     },
+     "failure_reason": null,
+     "first_escape_tick": null,
+     "goal": false,
+     "identical_to_base": true,
+     "label": "no-event/acquisition",
+     "predicted_tick": null
+    },
+    {
+     "base_continuation_ticks": 320,
+     "base_failure_reason": null,
+     "base_goal": true,
+     "continuation_ticks": 320,
+     "diverged": false,
+     "escape": {
+      "sides": [],
+      "starts": [],
+      "targets": [],
+      "ticks": 0
+     },
+     "failure_reason": null,
+     "first_escape_tick": null,
+     "goal": true,
+     "identical_to_base": true,
+     "label": "change/own",
+     "predicted_tick": null
+    },
+    {
+     "base_continuation_ticks": 320,
+     "base_failure_reason": null,
+     "base_goal": true,
+     "continuation_ticks": 320,
+     "diverged": false,
+     "escape": {
+      "sides": [],
+      "starts": [],
+      "targets": [],
+      "ticks": 0
+     },
+     "failure_reason": null,
+     "first_escape_tick": null,
+     "goal": true,
+     "identical_to_base": true,
+     "label": "change/no-U",
+     "predicted_tick": null
+    },
+    {
+     "base_continuation_ticks": 800,
+     "base_failure_reason": null,
+     "base_goal": true,
+     "continuation_ticks": 747,
+     "diverged": true,
+     "escape": {
+      "sides": [
+       -1.0
+      ],
+      "starts": [
+       1237
+      ],
+      "targets": [
+       "memory-family-v3-5b7405a0bea3629886f637e5-change-subject-a-exit"
+      ],
+      "ticks": 15
+     },
+     "failure_reason": null,
+     "first_escape_tick": 1237,
+     "goal": true,
+     "label": "change/swapped",
+     "predicted_tick": 1237
+    },
+    {
+     "base_continuation_ticks": 289,
+     "base_failure_reason": null,
+     "base_goal": true,
+     "continuation_ticks": 289,
+     "diverged": false,
+     "escape": {
+      "sides": [],
+      "starts": [],
+      "targets": [],
+      "ticks": 0
+     },
+     "failure_reason": null,
+     "first_escape_tick": null,
+     "goal": true,
+     "identical_to_base": true,
+     "label": "null/own",
+     "predicted_tick": null
+    },
+    {
+     "base_continuation_ticks": 289,
+     "base_failure_reason": null,
+     "base_goal": true,
+     "continuation_ticks": 289,
+     "diverged": false,
+     "escape": {
+      "sides": [],
+      "starts": [],
+      "targets": [],
+      "ticks": 0
+     },
+     "failure_reason": null,
+     "first_escape_tick": null,
+     "goal": true,
+     "identical_to_base": true,
+     "label": "null/no-U",
+     "predicted_tick": null
+    },
+    {
+     "base_continuation_ticks": 231,
+     "base_failure_reason": null,
+     "base_goal": true,
+     "continuation_ticks": 231,
+     "diverged": false,
+     "escape": {
+      "sides": [],
+      "starts": [],
+      "targets": [],
+      "ticks": 0
+     },
+     "failure_reason": null,
+     "first_escape_tick": null,
+     "goal": true,
+     "identical_to_base": true,
+     "label": "null/swapped",
+     "predicted_tick": null
+    },
+    {
+     "base_continuation_ticks": 289,
+     "base_failure_reason": null,
+     "base_goal": true,
+     "continuation_ticks": 289,
+     "diverged": false,
+     "escape": {
+      "sides": [],
+      "starts": [],
+      "targets": [],
+      "ticks": 0
+     },
+     "failure_reason": null,
+     "first_escape_tick": null,
+     "goal": true,
+     "identical_to_base": true,
+     "label": "no-event/own",
+     "predicted_tick": null
+    },
+    {
+     "base_continuation_ticks": 289,
+     "base_failure_reason": null,
+     "base_goal": true,
+     "continuation_ticks": 289,
+     "diverged": false,
+     "escape": {
+      "sides": [],
+      "starts": [],
+      "targets": [],
+      "ticks": 0
+     },
+     "failure_reason": null,
+     "first_escape_tick": null,
+     "goal": true,
+     "identical_to_base": true,
+     "label": "no-event/no-U",
+     "predicted_tick": null
+    },
+    {
+     "base_continuation_ticks": 289,
+     "base_failure_reason": null,
+     "base_goal": true,
+     "continuation_ticks": 289,
+     "diverged": false,
+     "escape": {
+      "sides": [],
+      "starts": [],
+      "targets": [],
+      "ticks": 0
+     },
+     "failure_reason": null,
+     "first_escape_tick": null,
+     "goal": true,
+     "identical_to_base": true,
+     "label": "no-event/swapped",
+     "predicted_tick": null
+    },
+    {
+     "base_continuation_ticks": 320,
+     "base_failure_reason": null,
+     "base_goal": true,
+     "continuation_ticks": 320,
+     "diverged": false,
+     "escape": {
+      "sides": [],
+      "starts": [],
+      "targets": [],
+      "ticks": 0
+     },
+     "failure_reason": null,
+     "first_escape_tick": null,
+     "goal": true,
+     "identical_to_base": true,
+     "label": "change/sham",
+     "predicted_tick": null
+    },
+    {
+     "base_continuation_ticks": 289,
+     "base_failure_reason": null,
+     "base_goal": true,
+     "continuation_ticks": 289,
+     "diverged": false,
+     "escape": {
+      "sides": [],
+      "starts": [],
+      "targets": [],
+      "ticks": 0
+     },
+     "failure_reason": null,
+     "first_escape_tick": null,
+     "goal": true,
+     "identical_to_base": true,
+     "label": "null/sham",
+     "predicted_tick": null
+    },
+    {
+     "base_continuation_ticks": 289,
+     "base_failure_reason": null,
+     "base_goal": true,
+     "continuation_ticks": 289,
+     "diverged": false,
+     "escape": {
+      "sides": [],
+      "starts": [],
+      "targets": [],
+      "ticks": 0
+     },
+     "failure_reason": null,
+     "first_escape_tick": null,
+     "goal": true,
+     "identical_to_base": true,
+     "label": "no-event/sham",
+     "predicted_tick": null
+    }
+   ],
+   "row": 40
+  }
+ ],
+ "premise_broken": [],
+ "readings": {
+  "12": "incomplete: descriptive only",
+  "20": "complete",
+  "22": "complete",
+  "40": "complete"
+ },
+ "rows": [
+  12,
+  20,
+  22,
+  40
+ ],
+ "schema": "memory-m5-analysis-v1",
+ "support": {
+  "C": false,
+  "I": true,
+  "P": false,
+  "S": true
+ },
+ "verdict": "not supported"
+}
